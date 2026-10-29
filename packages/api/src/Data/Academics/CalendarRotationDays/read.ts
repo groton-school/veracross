@@ -1,5 +1,6 @@
-import { operations } from '#spec/Data-API.js';
 import { client } from '#Data/client.js';
+import { RequestError } from '#errors/RequestError.js';
+import { operations } from '#spec/Data-API.js';
 import { EndpointOptions } from '#types/EndpointOptions.js';
 import { ResponseData } from '#types/ResponseBody.js'
 
@@ -9,14 +10,20 @@ export type CalendarRotationDay = ResponseData<operations, 'read_academics_calen
 
 /** Read Academics: Calendar Rotation Days */
 export async function read({ 
-    id, 
-    ...rest
+  id, 
+  ...rest
 }: EndpointOptions<operations, 'read_academics_calendar_rotation_days'>): Promise<CalendarRotationDay> {
-    const {data,error} = await client().GET('/academics/calendar_rotation_days/{id}', {
-        params: { path: { id,  }, ...rest }
-    });
-    if (error) {
-        throw new Error('Error retrieving CalendarRotationDay', { cause: error });
-    }
-    return data.data;
+  const {data,error} = await client().GET('/academics/calendar_rotation_days/{id}', {
+    params: { path: { id,  }, ...rest }
+  });
+  if (error) {
+    throw new RequestError(
+      'Error retrieving CalendarRotationDay',
+      {
+        component: READ_SCOPE,
+        cause: error
+      }
+    );
+  }
+  return data.data;
 }

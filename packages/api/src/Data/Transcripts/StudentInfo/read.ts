@@ -1,5 +1,6 @@
-import { operations } from '#spec/Data-API.js';
 import { client } from '#Data/client.js';
+import { RequestError } from '#errors/RequestError.js';
+import { operations } from '#spec/Data-API.js';
 import { EndpointOptions } from '#types/EndpointOptions.js';
 import { ResponseData } from '#types/ResponseBody.js'
 
@@ -9,14 +10,20 @@ export type StudentInformation = ResponseData<operations, 'read_transcripts_stud
 
 /** Read Transcripts: Student Information */
 export async function read({ 
-    person_id, 
-    ...rest
+  person_id, 
+  ...rest
 }: EndpointOptions<operations, 'read_transcripts_student_information'>): Promise<StudentInformation> {
-    const {data,error} = await client().GET('/transcripts/student_info/{person_id}', {
-        params: { path: { person_id,  }, ...rest }
-    });
-    if (error) {
-        throw new Error('Error retrieving StudentInformation', { cause: error });
-    }
-    return data.data;
+  const {data,error} = await client().GET('/transcripts/student_info/{person_id}', {
+    params: { path: { person_id,  }, ...rest }
+  });
+  if (error) {
+    throw new RequestError(
+      'Error retrieving StudentInformation',
+      {
+        component: READ_SCOPE,
+        cause: error
+      }
+    );
+  }
+  return data.data;
 }

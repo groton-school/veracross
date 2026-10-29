@@ -1,5 +1,6 @@
-import { operations } from '#spec/Data-API.js';
 import { client } from '#Data/client.js';
+import { RequestError } from '#errors/RequestError.js';
+import { operations } from '#spec/Data-API.js';
 import { EndpointOptions } from '#types/EndpointOptions.js';
 import { ResponseData } from '#types/ResponseBody.js'
 
@@ -9,14 +10,20 @@ export type ClassAttendanceStatus = ResponseData<operations, 'read_academics_cla
 
 /** Read Academics: Class Attendance Status */
 export async function read({ 
-    id, 
-    ...rest
+  id, 
+  ...rest
 }: EndpointOptions<operations, 'read_academics_class_attendance_status'>): Promise<ClassAttendanceStatus> {
-    const {data,error} = await client().GET('/academics/class_attendance_statuses/{id}', {
-        params: { path: { id,  }, ...rest }
-    });
-    if (error) {
-        throw new Error('Error retrieving ClassAttendanceStatus', { cause: error });
-    }
-    return data.data;
+  const {data,error} = await client().GET('/academics/class_attendance_statuses/{id}', {
+    params: { path: { id,  }, ...rest }
+  });
+  if (error) {
+    throw new RequestError(
+      'Error retrieving ClassAttendanceStatus',
+      {
+        component: READ_SCOPE,
+        cause: error
+      }
+    );
+  }
+  return data.data;
 }

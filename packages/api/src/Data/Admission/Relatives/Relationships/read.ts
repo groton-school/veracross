@@ -1,5 +1,6 @@
-import { operations } from '#spec/Data-API.js';
 import { client } from '#Data/client.js';
+import { RequestError } from '#errors/RequestError.js';
+import { operations } from '#spec/Data-API.js';
 import { EndpointOptions } from '#types/EndpointOptions.js';
 import { ResponseData } from '#types/ResponseBody.js'
 
@@ -9,15 +10,21 @@ export type RelativeRelationship = ResponseData<operations, 'read_admission_rela
 
 /** Read Admission: Relative Relationships */
 export async function read({ 
-    relative_id, 
-    id, 
-    ...rest
+  relative_id, 
+  id, 
+  ...rest
 }: EndpointOptions<operations, 'read_admission_relative_relationships'>): Promise<RelativeRelationship> {
-    const {data,error} = await client().GET('/admission/relatives/{relative_id}/relationships/{id}', {
-        params: { path: { relative_id, id,  }, ...rest }
-    });
-    if (error) {
-        throw new Error('Error retrieving RelativeRelationship', { cause: error });
-    }
-    return data.data;
+  const {data,error} = await client().GET('/admission/relatives/{relative_id}/relationships/{id}', {
+    params: { path: { relative_id, id,  }, ...rest }
+  });
+  if (error) {
+    throw new RequestError(
+      'Error retrieving RelativeRelationship',
+      {
+        component: READ_SCOPE,
+        cause: error
+      }
+    );
+  }
+  return data.data;
 }

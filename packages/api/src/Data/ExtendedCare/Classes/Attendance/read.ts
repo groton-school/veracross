@@ -1,5 +1,6 @@
-import { operations } from '#spec/Data-API.js';
 import { client } from '#Data/client.js';
+import { RequestError } from '#errors/RequestError.js';
+import { operations } from '#spec/Data-API.js';
 import { EndpointOptions } from '#types/EndpointOptions.js';
 import { ResponseData } from '#types/ResponseBody.js'
 
@@ -9,15 +10,21 @@ export type ClassAttendance = ResponseData<operations, 'read_extended_care_class
 
 /** Read Extended Care: Class Attendance */
 export async function read({ 
-    internal_class_id, 
-    id, 
-    ...rest
+  internal_class_id, 
+  id, 
+  ...rest
 }: EndpointOptions<operations, 'read_extended_care_class_attendance'>): Promise<ClassAttendance> {
-    const {data,error} = await client().GET('/extended_care/classes/{internal_class_id}/attendance/{id}', {
-        params: { path: { internal_class_id, id,  }, ...rest }
-    });
-    if (error) {
-        throw new Error('Error retrieving ClassAttendance', { cause: error });
-    }
-    return data.data;
+  const {data,error} = await client().GET('/extended_care/classes/{internal_class_id}/attendance/{id}', {
+    params: { path: { internal_class_id, id,  }, ...rest }
+  });
+  if (error) {
+    throw new RequestError(
+      'Error retrieving ClassAttendance',
+      {
+        component: READ_SCOPE,
+        cause: error
+      }
+    );
+  }
+  return data.data;
 }

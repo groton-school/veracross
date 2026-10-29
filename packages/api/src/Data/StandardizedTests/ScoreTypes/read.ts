@@ -1,5 +1,6 @@
-import { operations } from '#spec/Data-API.js';
 import { client } from '#Data/client.js';
+import { RequestError } from '#errors/RequestError.js';
+import { operations } from '#spec/Data-API.js';
 import { EndpointOptions } from '#types/EndpointOptions.js';
 import { ResponseData } from '#types/ResponseBody.js'
 
@@ -9,14 +10,20 @@ export type ScoreType = ResponseData<operations, 'read_standardized_tests_score_
 
 /** Read Standardized Tests: Score Types */
 export async function read({ 
-    id, 
-    ...rest
+  id, 
+  ...rest
 }: EndpointOptions<operations, 'read_standardized_tests_score_types'>): Promise<ScoreType> {
-    const {data,error} = await client().GET('/standardized_tests/score_types/{id}', {
-        params: { path: { id,  }, ...rest }
-    });
-    if (error) {
-        throw new Error('Error retrieving ScoreType', { cause: error });
-    }
-    return data.data;
+  const {data,error} = await client().GET('/standardized_tests/score_types/{id}', {
+    params: { path: { id,  }, ...rest }
+  });
+  if (error) {
+    throw new RequestError(
+      'Error retrieving ScoreType',
+      {
+        component: READ_SCOPE,
+        cause: error
+      }
+    );
+  }
+  return data.data;
 }

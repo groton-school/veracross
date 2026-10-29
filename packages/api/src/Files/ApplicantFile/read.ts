@@ -1,5 +1,6 @@
-import { operations } from '#spec/Files-API.js';
 import { client } from '#Files/client.js';
+import { RequestError } from '#errors/RequestError.js';
+import { operations } from '#spec/Files-API.js';
 import { EndpointOptions } from '#types/EndpointOptions.js';
 import { ResponseData } from '#types/ResponseBody.js'
 
@@ -9,14 +10,20 @@ export type ApplicantFile = ResponseData<operations, 'read_admissions_applicant_
 
 /** Read Admissions: Applicant Files */
 export async function read({ 
-    id, 
-    ...rest
+  id, 
+  ...rest
 }: EndpointOptions<operations, 'read_admissions_applicant_files'>): Promise<ApplicantFile> {
-    const {data,error} = await client().GET('/applicant_file/{id}', {
-        params: { path: { id,  }, ...rest }
-    });
-    if (error) {
-        throw new Error('Error retrieving ApplicantFile', { cause: error });
-    }
-    return data.data;
+  const {data,error} = await client().GET('/applicant_file/{id}', {
+    params: { path: { id,  }, ...rest }
+  });
+  if (error) {
+    throw new RequestError(
+      'Error retrieving ApplicantFile',
+      {
+        component: READ_SCOPE,
+        cause: error
+      }
+    );
+  }
+  return data.data;
 }

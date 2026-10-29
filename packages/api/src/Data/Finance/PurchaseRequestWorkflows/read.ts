@@ -1,5 +1,6 @@
-import { operations } from '#spec/Data-API.js';
 import { client } from '#Data/client.js';
+import { RequestError } from '#errors/RequestError.js';
+import { operations } from '#spec/Data-API.js';
 import { EndpointOptions } from '#types/EndpointOptions.js';
 import { ResponseData } from '#types/ResponseBody.js'
 
@@ -9,14 +10,20 @@ export type PurchaseRequestWorkflow = ResponseData<operations, 'read_finance_pur
 
 /** Read Finance: Purchase Request Workflow */
 export async function read({ 
-    id, 
-    ...rest
+  id, 
+  ...rest
 }: EndpointOptions<operations, 'read_finance_purchase_request_workflow'>): Promise<PurchaseRequestWorkflow> {
-    const {data,error} = await client().GET('/finance/purchase_request_workflows/{id}', {
-        params: { path: { id,  }, ...rest }
-    });
-    if (error) {
-        throw new Error('Error retrieving PurchaseRequestWorkflow', { cause: error });
-    }
-    return data.data;
+  const {data,error} = await client().GET('/finance/purchase_request_workflows/{id}', {
+    params: { path: { id,  }, ...rest }
+  });
+  if (error) {
+    throw new RequestError(
+      'Error retrieving PurchaseRequestWorkflow',
+      {
+        component: READ_SCOPE,
+        cause: error
+      }
+    );
+  }
+  return data.data;
 }

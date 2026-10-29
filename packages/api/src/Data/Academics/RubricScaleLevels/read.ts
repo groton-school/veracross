@@ -1,5 +1,6 @@
-import { operations } from '#spec/Data-API.js';
 import { client } from '#Data/client.js';
+import { RequestError } from '#errors/RequestError.js';
+import { operations } from '#spec/Data-API.js';
 import { EndpointOptions } from '#types/EndpointOptions.js';
 import { ResponseData } from '#types/ResponseBody.js'
 
@@ -9,14 +10,20 @@ export type RubricScalesLevel = ResponseData<operations, 'read_academics_rubric_
 
 /** Read Academics: Rubric Scales - Levels */
 export async function read({ 
-    id, 
-    ...rest
+  id, 
+  ...rest
 }: EndpointOptions<operations, 'read_academics_rubric_scales_levels'>): Promise<RubricScalesLevel> {
-    const {data,error} = await client().GET('/academics/rubric_scale_levels/{id}', {
-        params: { path: { id,  }, ...rest }
-    });
-    if (error) {
-        throw new Error('Error retrieving RubricScalesLevel', { cause: error });
-    }
-    return data.data;
+  const {data,error} = await client().GET('/academics/rubric_scale_levels/{id}', {
+    params: { path: { id,  }, ...rest }
+  });
+  if (error) {
+    throw new RequestError(
+      'Error retrieving RubricScalesLevel',
+      {
+        component: READ_SCOPE,
+        cause: error
+      }
+    );
+  }
+  return data.data;
 }

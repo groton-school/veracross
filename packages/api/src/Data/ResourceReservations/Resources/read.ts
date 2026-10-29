@@ -1,5 +1,6 @@
-import { operations } from '#spec/Data-API.js';
 import { client } from '#Data/client.js';
+import { RequestError } from '#errors/RequestError.js';
+import { operations } from '#spec/Data-API.js';
 import { EndpointOptions } from '#types/EndpointOptions.js';
 import { ResponseData } from '#types/ResponseBody.js'
 
@@ -9,14 +10,20 @@ export type Resource = ResponseData<operations, 'read_resource_reservations_reso
 
 /** Read Resource Reservations: Resources */
 export async function read({ 
-    resource_id, 
-    ...rest
+  resource_id, 
+  ...rest
 }: EndpointOptions<operations, 'read_resource_reservations_resources'>): Promise<Resource> {
-    const {data,error} = await client().GET('/resource_reservations/resources/{resource_id}', {
-        params: { path: { resource_id,  }, ...rest }
-    });
-    if (error) {
-        throw new Error('Error retrieving Resource', { cause: error });
-    }
-    return data.data;
+  const {data,error} = await client().GET('/resource_reservations/resources/{resource_id}', {
+    params: { path: { resource_id,  }, ...rest }
+  });
+  if (error) {
+    throw new RequestError(
+      'Error retrieving Resource',
+      {
+        component: READ_SCOPE,
+        cause: error
+      }
+    );
+  }
+  return data.data;
 }

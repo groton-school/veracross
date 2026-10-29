@@ -1,5 +1,6 @@
-import { operations } from '#spec/Files-API.js';
 import { client } from '#Files/client.js';
+import { RequestError } from '#errors/RequestError.js';
+import { operations } from '#spec/Files-API.js';
 import { EndpointOptions } from '#types/EndpointOptions.js';
 import { ResponseData } from '#types/ResponseBody.js'
 
@@ -9,14 +10,20 @@ export type ReadPersonPhoto = ResponseData<operations, 'read_person_photo'>;
 
 /** Read Person Photo */
 export async function read({ 
-    id, 
-    ...rest
+  id, 
+  ...rest
 }: EndpointOptions<operations, 'read_person_photo'>): Promise<ReadPersonPhoto> {
-    const {data,error} = await client().GET('/person_photo/{id}', {
-        params: { path: { id,  }, ...rest }
-    });
-    if (error) {
-        throw new Error('Error retrieving ReadPersonPhoto', { cause: error });
-    }
-    return data.data;
+  const {data,error} = await client().GET('/person_photo/{id}', {
+    params: { path: { id,  }, ...rest }
+  });
+  if (error) {
+    throw new RequestError(
+      'Error retrieving ReadPersonPhoto',
+      {
+        component: READ_SCOPE,
+        cause: error
+      }
+    );
+  }
+  return data.data;
 }

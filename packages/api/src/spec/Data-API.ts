@@ -4557,7 +4557,8 @@ export interface paths {
         delete: operations["delete_person_accounts"];
         options?: never;
         head?: never;
-        patch?: never;
+        /** Update Person Accounts */
+        patch: operations["update_person_accounts"];
         trace?: never;
     };
     "/person_accounts": {
@@ -9236,11 +9237,13 @@ export interface operations {
                              * @description Last Modified Date
                              */
                             readonly last_modified_date: string;
+                            /** @description Grading Period Group */
+                            grading_period_group_id: number;
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
                             /** @description An array of field names from `data` that this value list goes with */
-                            fields: ("status" | "school_year" | "school_level" | "course_type" | "subject_id" | "parent_portal_visibility" | "parent_portal_assignment_display" | "student_portal_visibility" | "student_portal_assignment_display")[];
+                            fields: ("status" | "school_year" | "school_level" | "course_type" | "subject_id" | "parent_portal_visibility" | "parent_portal_assignment_display" | "student_portal_visibility" | "student_portal_assignment_display" | "grading_period_group_id")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
                                 id: string;
@@ -9388,6 +9391,8 @@ export interface operations {
                          * @description Last Modified Date
                          */
                         readonly last_modified_date?: string;
+                        /** @description Grading Period Group */
+                        grading_period_group_id?: number;
                     };
                 };
             };
@@ -9546,11 +9551,13 @@ export interface operations {
                              * @description Last Modified Date
                              */
                             readonly last_modified_date: string;
+                            /** @description Grading Period Group */
+                            grading_period_group_id: number;
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
                             /** @description An array of field names from `data` that this value list goes with */
-                            fields: ("status" | "school_year" | "school_level" | "subject_id" | "parent_portal_visibility" | "parent_portal_assignment_display" | "student_portal_visibility" | "student_portal_assignment_display")[];
+                            fields: ("status" | "school_year" | "school_level" | "subject_id" | "parent_portal_visibility" | "parent_portal_assignment_display" | "student_portal_visibility" | "student_portal_assignment_display" | "grading_period_group_id")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
                                 id: string;
@@ -9701,6 +9708,8 @@ export interface operations {
                          * @description Last Modified Date
                          */
                         readonly last_modified_date?: string;
+                        /** @description Grading Period Group */
+                        grading_period_group_id?: number;
                     };
                 };
             };
@@ -11714,6 +11723,8 @@ export interface operations {
             query?: {
                 /** @description ID */
                 group_id?: number;
+                /** @description Is Active */
+                active?: boolean;
                 /** @description School Year */
                 school_year?: number;
                 /** @description Begin Date */
@@ -11780,6 +11791,8 @@ export interface operations {
                                 /** @description Group Type */
                                 type: number;
                             };
+                            /** @description Is Active */
+                            readonly active: boolean;
                             /** @description Major */
                             major: boolean;
                             /** @description Minor */
@@ -11887,6 +11900,8 @@ export interface operations {
                                 /** @description Group Type */
                                 type: number;
                             };
+                            /** @description Is Active */
+                            readonly active: boolean;
                             /** @description Major */
                             major: boolean;
                             /** @description Minor */
@@ -25562,6 +25577,12 @@ export interface operations {
                  *     (Not to be confused with the &quot;Soft Credit Given&quot; field)
                  */
                 soft_credit_type?: number;
+                /**
+                 * @description Gift Reference ID
+                 *
+                 *     Unique ID for gifts that persists across gift refreshes.
+                 */
+                gift_reference_id?: string;
             };
             header?: {
                 /** @description API Revision */
@@ -25734,6 +25755,12 @@ export interface operations {
                             soft_credit_type: number;
                             /** @description Hard Credit Gift ID */
                             readonly hard_credit_gift_id: number;
+                            /**
+                             * @description Gift Reference ID
+                             *
+                             *     Unique ID for gifts that persists across gift refreshes.
+                             */
+                            readonly gift_reference_id: string;
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
@@ -25950,6 +25977,12 @@ export interface operations {
                             soft_credit_type: number;
                             /** @description Hard Credit Gift ID */
                             readonly hard_credit_gift_id: number;
+                            /**
+                             * @description Gift Reference ID
+                             *
+                             *     Unique ID for gifts that persists across gift refreshes.
+                             */
+                            readonly gift_reference_id: string;
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
@@ -28188,6 +28221,12 @@ export interface operations {
                             internal_location_resource_id: number;
                             /** @description Venue Departure Time */
                             venue_departure_time: string;
+                            /**
+                             * @description Internal Location Resource Description
+                             *
+                             *     The description of the internal resource for this event.
+                             */
+                            readonly internal_location_resource_description: string;
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
@@ -28386,6 +28425,12 @@ export interface operations {
                         internal_location_resource_id?: number;
                         /** @description Venue Departure Time */
                         venue_departure_time?: string;
+                        /**
+                         * @description Internal Location Resource Description
+                         *
+                         *     The description of the internal resource for this event.
+                         */
+                        readonly internal_location_resource_description?: string;
                     };
                 };
             };
@@ -28639,6 +28684,12 @@ export interface operations {
                             venue_departure_time: string;
                             /** @description Has Multiple Resources? */
                             readonly has_multiple_resources: boolean;
+                            /**
+                             * @description Internal Location Resource Description
+                             *
+                             *     The description of the internal resource for this event.
+                             */
+                            readonly internal_location_resource_description: string;
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
@@ -28836,6 +28887,12 @@ export interface operations {
                         venue_departure_time?: string;
                         /** @description Has Multiple Resources? */
                         readonly has_multiple_resources?: boolean;
+                        /**
+                         * @description Internal Location Resource Description
+                         *
+                         *     The description of the internal resource for this event.
+                         */
+                        readonly internal_location_resource_description?: string;
                     };
                 };
             };
@@ -32725,6 +32782,12 @@ export interface operations {
                             readonly je_ref_id: string;
                             /** @description Cleared (H)? */
                             cleared: boolean;
+                            /**
+                             * @description Settled?
+                             *
+                             *     Indicates whether the vendor has received the disbursed funds.
+                             */
+                            settled: boolean;
                             /** @description Void? - Read Only */
                             readonly void: boolean;
                             /** @description Entered As Void? - Read Only */
@@ -32821,6 +32884,12 @@ export interface operations {
                         amount?: number;
                         /** @description Cleared (H)? */
                         cleared?: boolean;
+                        /**
+                         * @description Settled?
+                         *
+                         *     Indicates whether the vendor has received the disbursed funds.
+                         */
+                        settled?: boolean;
                     };
                 };
             };
@@ -32920,6 +32989,12 @@ export interface operations {
                             readonly je_ref_id: string;
                             /** @description Cleared (H)? */
                             cleared: boolean;
+                            /**
+                             * @description Settled?
+                             *
+                             *     Indicates whether the vendor has received the disbursed funds.
+                             */
+                            settled: boolean;
                             /** @description Void? - Read Only */
                             readonly void: boolean;
                             /** @description Entered As Void? - Read Only */
@@ -33030,6 +33105,12 @@ export interface operations {
                         readonly je_ref_id?: string;
                         /** @description Cleared (H)? */
                         cleared?: boolean;
+                        /**
+                         * @description Settled?
+                         *
+                         *     Indicates whether the vendor has received the disbursed funds.
+                         */
+                        settled?: boolean;
                         /** @description Void? - Read Only */
                         readonly void?: boolean;
                         /** @description Entered As Void? - Read Only */
@@ -33617,10 +33698,10 @@ export interface operations {
                              * @description Input Date
                              */
                             input_date: string;
-                            /** @description External PO Number */
-                            external_po_number: string;
-                            /** @description External PO Url */
-                            external_po_url: string;
+                            /** @description External Invoice Number */
+                            external_invoice_number: string;
+                            /** @description External Invoice Url */
+                            external_invoice_url: string;
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
@@ -33702,10 +33783,10 @@ export interface operations {
                         vendor_id?: number;
                         /** @description Do Not Pay? */
                         do_not_pay?: boolean;
-                        /** @description External PO Number */
-                        external_po_number?: string;
-                        /** @description External PO Url */
-                        external_po_url?: string;
+                        /** @description External Invoice Number */
+                        external_invoice_number?: string;
+                        /** @description External Invoice Url */
+                        external_invoice_url?: string;
                     };
                 };
             };
@@ -33846,10 +33927,10 @@ export interface operations {
                              * @description Input Date
                              */
                             input_date: string;
-                            /** @description External PO Number */
-                            external_po_number: string;
-                            /** @description External PO Url */
-                            external_po_url: string;
+                            /** @description External Invoice Number */
+                            external_invoice_number: string;
+                            /** @description External Invoice Url */
+                            external_invoice_url: string;
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
@@ -33987,10 +34068,10 @@ export interface operations {
                          * @description Input Date
                          */
                         input_date?: string;
-                        /** @description External PO Number */
-                        external_po_number?: string;
-                        /** @description External PO Url */
-                        external_po_url?: string;
+                        /** @description External Invoice Number */
+                        external_invoice_number?: string;
+                        /** @description External Invoice Url */
+                        external_invoice_url?: string;
                     };
                 };
             };
@@ -35099,6 +35180,8 @@ export interface operations {
                              *     Tax ID that is necessary for government reporting purposes.
                              */
                             federal_tax_id: string;
+                            /** @description Merge Sources */
+                            readonly merged_from: string;
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
@@ -35199,6 +35282,8 @@ export interface operations {
                          *     Tax ID that is necessary for government reporting purposes.
                          */
                         federal_tax_id?: string;
+                        /** @description Merge Sources */
+                        readonly merged_from?: string;
                     };
                 };
             };
@@ -35333,6 +35418,8 @@ export interface operations {
                              *     Tax ID is necessary for vendors that require 1099&#39;s at year end.
                              */
                             federal_tax_id: string;
+                            /** @description Merge Sources */
+                            readonly merged_from: string;
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
@@ -35464,6 +35551,8 @@ export interface operations {
                          *     Tax ID is necessary for vendors that require 1099&#39;s at year end.
                          */
                         federal_tax_id?: string;
+                        /** @description Merge Sources */
+                        readonly merged_from?: string;
                     };
                 };
             };
@@ -39635,7 +39724,7 @@ export interface operations {
                              *
                              *     A person record must exist before creating a user account for the person record.
                              */
-                            person_id: number;
+                            readonly person_id: number;
                             /** @description Username */
                             username: string;
                             /**
@@ -39643,17 +39732,19 @@ export interface operations {
                              *
                              *     The username in your external login provider. If you are not using an external provider, leave blank and the system will generate a username for the user based on username configuration set up in Axiom.
                              */
-                            external_username: string;
+                            readonly external_username: string;
                             /** @description Account Type */
-                            account_type: number;
-                            /** @description Primary Portal */
-                            primary_portal: string;
+                            readonly account_type: number;
                             /**
                              * @description Account Status
                              *
                              *     For Veracross accounts without associated external accounts.
                              */
                             status: number;
+                            /** @description MFA Status */
+                            mfa_status: number;
+                            /** @description Primary Portal */
+                            readonly primary_portal: string;
                             /** @description Security Roles */
                             readonly security_roles: string;
                             /**
@@ -39667,7 +39758,7 @@ export interface operations {
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
                             /** @description An array of field names from `data` that this value list goes with */
-                            fields: ("account_type" | "status" | "role")[];
+                            fields: ("account_type" | "status" | "mfa_status" | "role")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
                                 id: string;
@@ -39724,6 +39815,96 @@ export interface operations {
             cookie?: never;
         };
         requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    /** @description API Revision */
+                    "X-API-Revision": string;
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+        };
+    };
+    update_person_accounts: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description API Revision */
+                "X-API-Revision"?: components["parameters"]["api_revision"];
+            };
+            path: {
+                /**
+                 * @description Person ID
+                 *
+                 *     A person record must exist before creating a user account for the person record.
+                 */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": {
+                    data: {
+                        /**
+                         * @description Person ID
+                         *
+                         *     A person record must exist before creating a user account for the person record.
+                         */
+                        readonly person_id?: number;
+                        /** @description Username */
+                        username?: string;
+                        /**
+                         * @description External Username
+                         *
+                         *     The username in your external login provider. If you are not using an external provider, leave blank and the system will generate a username for the user based on username configuration set up in Axiom.
+                         */
+                        readonly external_username?: string;
+                        /** @description Account Type */
+                        readonly account_type?: number;
+                        /**
+                         * @description Account Status
+                         *
+                         *     For Veracross accounts without associated external accounts.
+                         */
+                        status?: number;
+                        /** @description MFA Status */
+                        mfa_status?: number;
+                        /** @description Primary Portal */
+                        readonly primary_portal?: string;
+                        /** @description Security Roles */
+                        readonly security_roles?: string;
+                        /**
+                         * Format: date-time
+                         * @description Last Login Date
+                         *
+                         *     The last time this user successfully logged in to Veracross (excludes impersonated logins).
+                         */
+                        readonly last_login_date?: string;
+                    };
+                };
+            };
+        };
         responses: {
             /** @description No Content */
             204: {
@@ -39824,7 +40005,7 @@ export interface operations {
                              *
                              *     A person record must exist before creating a user account for the person record.
                              */
-                            person_id: number;
+                            readonly person_id: number;
                             /** @description Username */
                             username: string;
                             /**
@@ -39832,17 +40013,19 @@ export interface operations {
                              *
                              *     The username in your external login provider. If you are not using an external provider, leave blank and the system will generate a username for the user based on username configuration set up in Axiom.
                              */
-                            external_username: string;
+                            readonly external_username: string;
                             /** @description Account Type */
-                            account_type: number;
-                            /** @description Primary Portal */
-                            primary_portal: string;
+                            readonly account_type: number;
                             /**
                              * @description Account Status
                              *
                              *     For Veracross accounts without associated external accounts.
                              */
                             status: number;
+                            /** @description MFA Status */
+                            mfa_status: number;
+                            /** @description Primary Portal */
+                            readonly primary_portal: string;
                             /** @description Security Roles */
                             readonly security_roles: string;
                             /**
@@ -39856,7 +40039,7 @@ export interface operations {
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
                             /** @description An array of field names from `data` that this value list goes with */
-                            fields: ("account_type" | "status" | "role")[];
+                            fields: ("account_type" | "status" | "mfa_status" | "role")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
                                 id: string;
@@ -46830,17 +47013,9 @@ export interface operations {
                 approval_status?: number;
                 /** @description Event Type */
                 event_type?: number;
-                /**
-                 * @description Start Date
-                 *
-                 *     (includes the day abbreviation)
-                 */
+                /** @description Start Date */
                 on_or_after_start_date?: string;
-                /**
-                 * @description Start Date
-                 *
-                 *     (includes the day abbreviation)
-                 */
+                /** @description Start Date */
                 on_or_before_start_date?: string;
                 /** @description Start Time */
                 on_or_after_start_time?: string;
@@ -46883,8 +47058,6 @@ export interface operations {
                             /**
                              * Format: date
                              * @description Start Date
-                             *
-                             *     (includes the day abbreviation)
                              */
                             start_date: string;
                             /**
@@ -46988,8 +47161,6 @@ export interface operations {
                         /**
                          * Format: date
                          * @description Start Date
-                         *
-                         *     (includes the day abbreviation)
                          */
                         start_date?: string;
                         /**
@@ -47093,8 +47264,6 @@ export interface operations {
                             /**
                              * Format: date
                              * @description Start Date
-                             *
-                             *     (includes the day abbreviation)
                              */
                             start_date: string;
                             /**
@@ -47203,8 +47372,6 @@ export interface operations {
                         /**
                          * Format: date
                          * @description Start Date
-                         *
-                         *     (includes the day abbreviation)
                          */
                         start_date?: string;
                         /**

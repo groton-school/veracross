@@ -1,20 +1,27 @@
-import { operations } from '#spec/Data-API.js';
 import { client } from '#Data/client.js';
+import { RequestError } from '#errors/RequestError.js';
+import { operations } from '#spec/Data-API.js';
 import { EndpointOptions } from '#types/EndpointOptions.js';
 
 export const CREATE_SCOPE = 'summer.classes:create';
 
 /** Create Summer: Classes */
 export async function create({ 
-    data,
-    ...rest
+  data,
+  ...rest
 }: EndpointOptions<operations, 'create_summer_classes'>): Promise<number|undefined> {
-    const { data: {data: { id } = {}} = {},  error } = await client().POST('/summer/classes', {
-        params: { ...rest },
-        body: { data }
-    });
-    if (error) {
-        throw new Error('Error creating Class', { cause: error });
-    }
-    return id;
+  const { data: {data: { id } = {}} = {},  error } = await client().POST('/summer/classes', {
+    params: { ...rest },
+    body: { data }
+  });
+  if (error) {
+    throw new RequestError(
+      'Error creating Class',
+      {
+        component: CREATE_SCOPE,
+        cause: error
+      }
+    );
+  }
+  return id;
 }

@@ -1,5 +1,6 @@
-import { operations } from '#spec/Data-API.js';
 import { client } from '#Data/client.js';
+import { RequestError } from '#errors/RequestError.js';
+import { operations } from '#spec/Data-API.js';
 import { EndpointOptions } from '#types/EndpointOptions.js';
 import { ResponseData } from '#types/ResponseBody.js'
 
@@ -9,15 +10,21 @@ export type ConfigurationChecklist = ResponseData<operations, 'read_admission_co
 
 /** Read Admission: Configuration - Checklists */
 export async function read({ 
-    school_year, 
-    id, 
-    ...rest
+  school_year, 
+  id, 
+  ...rest
 }: EndpointOptions<operations, 'read_admission_configuration_checklists'>): Promise<ConfigurationChecklist> {
-    const {data,error} = await client().GET('/admission/config/years/{school_year}/checklists/{id}', {
-        params: { path: { school_year, id,  }, ...rest }
-    });
-    if (error) {
-        throw new Error('Error retrieving ConfigurationChecklist', { cause: error });
-    }
-    return data.data;
+  const {data,error} = await client().GET('/admission/config/years/{school_year}/checklists/{id}', {
+    params: { path: { school_year, id,  }, ...rest }
+  });
+  if (error) {
+    throw new RequestError(
+      'Error retrieving ConfigurationChecklist',
+      {
+        component: READ_SCOPE,
+        cause: error
+      }
+    );
+  }
+  return data.data;
 }
