@@ -1,5 +1,6 @@
-import { operations } from '#spec/{{spec}}';
 import { client } from '#{{api}}/client.js';
+import { RequestError } from '#errors/RequestError.js';
+import { operations } from '#spec/{{spec}}';
 import { EndpointOptions } from '#types/EndpointOptions.js';
 import { ResponseBody } from '#types/ResponseBody.js'
 
@@ -11,14 +12,20 @@ export type {{typeName}} = ResponseBody<operations, '{{operation.operationId}}'>
 
 /** {{operation.summary}} */
 export async function get({ {{#if params.path.length}}{{#each params.path}}
-    {{this}}, {{/each}}{{/if}}
-    ...rest
+  {{this}}, {{/each}}{{/if}}
+  ...rest
 }: EndpointOptions<operations, '{{operation.operationId}}', 'GET'>): Promise<{{typeName}}|undefined> {
-    const {data,error} = await client().GET('{{endpoint}}', {
-        params: { {{#if params.path.length}}path: { {{#each params.path}}{{this}}, {{/each}} }, {{/if}}...rest }
-    });
-    if (error) {
-        throw new Error('Error retrieving {{typeName}}', { cause: error });
-    }
-    return data;
+  const {data,error} = await client().GET('{{endpoint}}', {
+    params: { {{#if params.path.length}}path: { {{#each params.path}}{{this}}, {{/each}} }, {{/if}}...rest }
+  });
+  if (error) {
+    throw new RequestError(
+      'Error retrieving {{typeName}}',
+      {
+        component: {{#if scope}}GET_SCOPE{{else}}'unscoped get'{{/if}},
+        cause: error
+      }
+    );
+  }
+  return data;
 }

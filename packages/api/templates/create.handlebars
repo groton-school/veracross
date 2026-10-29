@@ -1,5 +1,6 @@
-import { operations } from '#spec/{{spec}}';
 import { client } from '#{{api}}/client.js';
+import { RequestError } from '#errors/RequestError.js';
+import { operations } from '#spec/{{spec}}';
 import { EndpointOptions } from '#types/EndpointOptions.js';
 
 {{#if scope}}
@@ -8,16 +9,22 @@ export const CREATE_SCOPE = '{{scope}}';
 
 /** {{operation.summary}} */
 export async function create({ {{#if params.path.length}}{{#each params.path}}
-    {{this}},{{/each}}{{/if}}
-    data,
-    ...rest
+  {{this}},{{/each}}{{/if}}
+  data,
+  ...rest
 }: EndpointOptions<operations, '{{operation.operationId}}'>): Promise<number|undefined> {
-    const { data: {data: { id } = {}} = {},  error } = await client().POST('{{endpoint}}', {
-        params: { {{#if params.path.length}}path: { {{#each params.path}}{{this}}, {{/each}} }, {{/if}}...rest },
-        body: { data }
-    });
-    if (error) {
-        throw new Error('Error creating {{typeName}}', { cause: error });
-    }
-    return id;
+  const { data: {data: { id } = {}} = {},  error } = await client().POST('{{endpoint}}', {
+    params: { {{#if params.path.length}}path: { {{#each params.path}}{{this}},{{/each}} },{{/if}}...rest },
+    body: { data }
+  });
+  if (error) {
+    throw new RequestError(
+      'Error creating {{typeName}}',
+      {
+        component: {{#if scope}}CREATE_SCOPE{{else}}'unscoped create'{{/if}},
+        cause: error
+      }
+    );
+  }
+  return id;
 }

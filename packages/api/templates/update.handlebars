@@ -1,5 +1,6 @@
-import { operations } from '#spec/{{spec}}';
 import { client } from '#{{api}}/client.js';
+import { RequestError } from '#errors/RequestError.js';
+import { operations } from '#spec/{{spec}}';
 import { EndpointOptions } from '#types/EndpointOptions.js';
 import { RequestData } from '#types/RequestBody.js';
 
@@ -11,15 +12,21 @@ export const UPDATE_SCOPE = '{{scope}}';
 
 /** {{operation.summary}} */
 export async function update({ {{#if params.path.length}}{{#each params.path}}
-    {{this}}, {{/each}}{{/if}}
-    data,
-    ...rest
+  {{this}}, {{/each}}{{/if}}
+  data,
+  ...rest
 }: EndpointOptions<operations, '{{operation.operationId}}'>): Promise<void> {
-    const { error } = await client().PATCH('{{endpoint}}', {
-        params: { {{#if params.path.length}}path: { {{#each params.path}}{{this}}, {{/each}} }, {{/if}}...rest },
-        body: { data }
-    });
-    if (error) {
-        throw new Error('Error updating {{typeName}}', { cause: error });
-    }
+  const { error } = await client().PATCH('{{endpoint}}', {
+    params: { {{#if params.path.length}}path: { {{#each params.path}}{{this}}, {{/each}} }, {{/if}}...rest },
+    body: { data }
+  });
+  if (error) {
+    throw new RequestError(
+      'Error updating {{typeName}}',
+      {
+        component: {{#if scope}}UPDATE_SCOPE{{else}}'unscoped update'{{/if}},
+        cause: error
+      }
+    );
+  }
 }

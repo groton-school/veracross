@@ -1,5 +1,6 @@
-import { operations } from '#spec/{{spec}}';
 import { client } from '#{{api}}/client.js';
+import { RequestError } from '#errors/RequestError.js';
+import { operations } from '#spec/{{spec}}';
 import { EndpointOptions } from '#types/EndpointOptions.js';
 
 {{#if scope}}
@@ -8,13 +9,19 @@ export const DELETE_SCOPE = '{{scope}}';
 
 /** {{operation.summary}} */
 export async function delete_({ {{#if params.path.length}}{{#each params.path}}
-    {{this}}, {{/each}}{{/if}}
-    ...rest
+  {{this}}, {{/each}}{{/if}}
+  ...rest
 }: EndpointOptions<operations, '{{operation.operationId}}'>): Promise<void> {
-    const { error } = await client().DELETE('{{endpoint}}', {
-        params: { {{#if params.path.length}}path: { {{#each params.path}}{{this}}, {{/each}} }, {{/if}}...rest }
-    });
-    if (error) {
-        throw new Error('Error deleting {{typeName}}', { cause: error });
-    }
+  const { error } = await client().DELETE('{{endpoint}}', {
+    params: { {{#if params.path.length}}path: { {{#each params.path}}{{this}}, {{/each}} }, {{/if}}...rest }
+  });
+  if (error) {
+    throw new RequestError(
+      'Error deleting {{typeName}}',
+      {
+        component: {{#if scope}}DELETE_SCOPE{{else}}'unscoped delete'{{/if}},
+        cause: error
+      }
+    );
+  }
 }
