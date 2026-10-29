@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [0.0.14](https://github.com/groton-school/veracross-cli/compare/veracross-api/0.0.13...veracross-api/0.0.14) (2026-10-29)
+
+### Features
+
+* class and label errors for easier debugging ([f91b730](https://github.com/groton-school/veracross-cli/commit/f91b730971f96f171bc271494d18ef6d02dafdd5))
+* update Data API spec to 2026-10-29 version ([c4d3890](https://github.com/groton-school/veracross-cli/commit/c4d3890ac3b7bed4ff09c821b51eb1b2c9607d54))
+
 ## [0.0.13](https://github.com/groton-school/veracross-cli/compare/veracross-api/0.0.12...veracross-api/0.0.13) (2026-10-05)
 
 ### Bug Fixes
