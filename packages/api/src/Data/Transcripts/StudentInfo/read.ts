@@ -2,18 +2,36 @@ import { client } from '#Data/client.js';
 import { RequestError } from '#errors/RequestError.js';
 import { operations } from '#spec/Data-API.js';
 import { EndpointOptions } from '#types/EndpointOptions.js';
-import { ResponseData } from '#types/ResponseBody.js'
+import {
+  expandValues,
+  ResponseData,
+  ResponseDataValuesExpanded
+} from '#types/ResponseBody.js'
 
 export const READ_SCOPE = 'transcripts.student_info:read';
 
-export type StudentInformation = ResponseData<operations, 'read_transcripts_student_information'>;
+export type StudentInformation =
+  | ResponseData<operations, 'read_transcripts_student_information'>
+  | ResponseDataValuesExpanded<operations, 'read_transcripts_student_information'>;
 
 /** Read Transcripts: Student Information */
 export async function read({ 
   person_id, 
   ...rest
-}: EndpointOptions<operations, 'read_transcripts_student_information'>): Promise<StudentInformation> {
-  const {data,error} = await client().GET('/transcripts/student_info/{person_id}', {
+}: EndpointOptions<operations, 'read_transcripts_student_information'> & {
+  header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
+}): Promise<ResponseData<operations, 'read_transcripts_student_information'> | undefined>;
+export async function read({ 
+  person_id, 
+  ...rest
+}: EndpointOptions<operations, 'read_transcripts_student_information'> & {
+  header: { 'X-API-Value-Lists': 'include' };
+}): Promise<ResponseDataValuesExpanded<operations, 'read_transcripts_student_information'> | undefined>;
+export async function read({ 
+  person_id, 
+  ...rest
+}: EndpointOptions<operations, 'read_transcripts_student_information'>): Promise<StudentInformation | undefined> {
+  const { data: body, error } = await client().GET('/transcripts/student_info/{person_id}', {
     params: { path: { person_id,  }, ...rest }
   });
   if (error) {
@@ -25,5 +43,6 @@ export async function read({
       }
     );
   }
-  return data.data;
+  const { data, value_lists } = body;
+  return expandValues<operations, 'read_transcripts_student_information'>(data, value_lists);
 }

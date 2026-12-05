@@ -2,13 +2,31 @@ import { client, defaults } from '#Data/client.js';
 import { RequestError } from '#errors/RequestError.js';
 import { operations } from '#spec/Data-API.js';
 import { EndpointOptions } from '#types/EndpointOptions.js';
-import { ResponseData } from '#types/ResponseBody.js';
+import { 
+  expandValues,
+  ResponseData,
+  ResponseDataValuesExpanded
+} from '#types/ResponseBody.js';
 
 export const LIST_SCOPE = 'academics.rubric_criteria:list';
 
-export type RubricCriterionCollection = ResponseData<operations, 'list_academics_rubric_criteria'>;
+export type RubricCriterionCollection = 
+  | ResponseData<operations, 'list_academics_rubric_criteria'>
+  | ResponseDataValuesExpanded<operations, 'list_academics_rubric_criteria'>;
 
 /** List Academics: Rubric Criteria */
+export async function list({ 
+  header,
+  ...rest
+}: EndpointOptions<operations, 'list_academics_rubric_criteria'> & {
+  header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
+}): Promise<ResponseData<operations, 'list_academics_rubric_criteria'>>;
+export async function list({ 
+  header,
+  ...rest
+}: EndpointOptions<operations, 'list_academics_rubric_criteria'> & {
+  header: { 'X-API-Value-Lists': 'include' };
+}): Promise<ResponseDataValuesExpanded<operations, 'list_academics_rubric_criteria'>>;
 export async function list({ 
   header,
   ...rest
@@ -22,7 +40,7 @@ export async function list({
     defaults().DEFAULT_PAGE_SIZE;
   let done: boolean;
   do {
-    const {data,error} = await client().GET('/academics/rubric_criteria', {
+    const { data: body, error } = await client().GET('/academics/rubric_criteria', {
       params: {
                 header: {
           ...header,
@@ -41,9 +59,13 @@ export async function list({
         }
       );
     }
-    collection.push(...data.data);
+    const { data, value_lists } = body;
+    collection.push(...expandValues<operations, 'list_academics_rubric_criteria'>(
+      data,
+      value_lists
+    ));
     page++;
-    done = data.data.length < page_size;
+    done = data.length < page_size;
   } while (!done);
   return collection;
 }

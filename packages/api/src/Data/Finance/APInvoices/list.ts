@@ -2,13 +2,31 @@ import { client, defaults } from '#Data/client.js';
 import { RequestError } from '#errors/RequestError.js';
 import { operations } from '#spec/Data-API.js';
 import { EndpointOptions } from '#types/EndpointOptions.js';
-import { ResponseData } from '#types/ResponseBody.js';
+import { 
+  expandValues,
+  ResponseData,
+  ResponseDataValuesExpanded
+} from '#types/ResponseBody.js';
 
 export const LIST_SCOPE = 'finance.ap_invoices:list';
 
-export type APInvoiceCollection = ResponseData<operations, 'list_finance_ap_invoices'>;
+export type APInvoiceCollection = 
+  | ResponseData<operations, 'list_finance_ap_invoices'>
+  | ResponseDataValuesExpanded<operations, 'list_finance_ap_invoices'>;
 
 /** List Finance: AP Invoices */
+export async function list({ 
+  header,
+  ...rest
+}: EndpointOptions<operations, 'list_finance_ap_invoices'> & {
+  header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
+}): Promise<ResponseData<operations, 'list_finance_ap_invoices'>>;
+export async function list({ 
+  header,
+  ...rest
+}: EndpointOptions<operations, 'list_finance_ap_invoices'> & {
+  header: { 'X-API-Value-Lists': 'include' };
+}): Promise<ResponseDataValuesExpanded<operations, 'list_finance_ap_invoices'>>;
 export async function list({ 
   header,
   ...rest
@@ -22,7 +40,7 @@ export async function list({
     defaults().DEFAULT_PAGE_SIZE;
   let done: boolean;
   do {
-    const {data,error} = await client().GET('/finance/ap_invoices', {
+    const { data: body, error } = await client().GET('/finance/ap_invoices', {
       params: {
                 header: {
           ...header,
@@ -41,9 +59,13 @@ export async function list({
         }
       );
     }
-    collection.push(...data.data);
+    const { data, value_lists } = body;
+    collection.push(...expandValues<operations, 'list_finance_ap_invoices'>(
+      data,
+      value_lists
+    ));
     page++;
-    done = data.data.length < page_size;
+    done = data.length < page_size;
   } while (!done);
   return collection;
 }

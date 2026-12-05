@@ -2,13 +2,33 @@ import { client, defaults } from '#Data/client.js';
 import { RequestError } from '#errors/RequestError.js';
 import { operations } from '#spec/Data-API.js';
 import { EndpointOptions } from '#types/EndpointOptions.js';
-import { ResponseData } from '#types/ResponseBody.js';
+import { 
+  expandValues,
+  ResponseData,
+  ResponseDataValuesExpanded
+} from '#types/ResponseBody.js';
 
 export const LIST_SCOPE = 'programs.classes.meeting_times:list';
 
-export type ClassMeetingTimeCollection = ResponseData<operations, 'list_programs_class_meeting_times'>;
+export type ClassMeetingTimeCollection = 
+  | ResponseData<operations, 'list_programs_class_meeting_times'>
+  | ResponseDataValuesExpanded<operations, 'list_programs_class_meeting_times'>;
 
 /** List Programs: Class Meeting Times */
+export async function list({ 
+  internal_class_id, 
+  header,
+  ...rest
+}: EndpointOptions<operations, 'list_programs_class_meeting_times'> & {
+  header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
+}): Promise<ResponseData<operations, 'list_programs_class_meeting_times'>>;
+export async function list({ 
+  internal_class_id, 
+  header,
+  ...rest
+}: EndpointOptions<operations, 'list_programs_class_meeting_times'> & {
+  header: { 'X-API-Value-Lists': 'include' };
+}): Promise<ResponseDataValuesExpanded<operations, 'list_programs_class_meeting_times'>>;
 export async function list({ 
   internal_class_id, 
   header,
@@ -23,7 +43,7 @@ export async function list({
     defaults().DEFAULT_PAGE_SIZE;
   let done: boolean;
   do {
-    const {data,error} = await client().GET('/programs/classes/{internal_class_id}/meeting_times', {
+    const { data: body, error } = await client().GET('/programs/classes/{internal_class_id}/meeting_times', {
       params: {
         path : { internal_class_id,  },
         header: {
@@ -43,9 +63,13 @@ export async function list({
         }
       );
     }
-    collection.push(...data.data);
+    const { data, value_lists } = body;
+    collection.push(...expandValues<operations, 'list_programs_class_meeting_times'>(
+      data,
+      value_lists
+    ));
     page++;
-    done = data.data.length < page_size;
+    done = data.length < page_size;
   } while (!done);
   return collection;
 }

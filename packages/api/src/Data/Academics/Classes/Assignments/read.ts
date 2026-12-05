@@ -2,19 +2,39 @@ import { client } from '#Data/client.js';
 import { RequestError } from '#errors/RequestError.js';
 import { operations } from '#spec/Data-API.js';
 import { EndpointOptions } from '#types/EndpointOptions.js';
-import { ResponseData } from '#types/ResponseBody.js'
+import {
+  expandValues,
+  ResponseData,
+  ResponseDataValuesExpanded
+} from '#types/ResponseBody.js'
 
 export const READ_SCOPE = 'academics.classes.assignments:read';
 
-export type ClassAssignment = ResponseData<operations, 'read_academics_class_assignments'>;
+export type ClassAssignment =
+  | ResponseData<operations, 'read_academics_class_assignments'>
+  | ResponseDataValuesExpanded<operations, 'read_academics_class_assignments'>;
 
 /** Read Academics: Class Assignments */
 export async function read({ 
   internal_class_id, 
   id, 
   ...rest
-}: EndpointOptions<operations, 'read_academics_class_assignments'>): Promise<ClassAssignment> {
-  const {data,error} = await client().GET('/academics/classes/{internal_class_id}/assignments/{id}', {
+}: EndpointOptions<operations, 'read_academics_class_assignments'> & {
+  header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
+}): Promise<ResponseData<operations, 'read_academics_class_assignments'> | undefined>;
+export async function read({ 
+  internal_class_id, 
+  id, 
+  ...rest
+}: EndpointOptions<operations, 'read_academics_class_assignments'> & {
+  header: { 'X-API-Value-Lists': 'include' };
+}): Promise<ResponseDataValuesExpanded<operations, 'read_academics_class_assignments'> | undefined>;
+export async function read({ 
+  internal_class_id, 
+  id, 
+  ...rest
+}: EndpointOptions<operations, 'read_academics_class_assignments'>): Promise<ClassAssignment | undefined> {
+  const { data: body, error } = await client().GET('/academics/classes/{internal_class_id}/assignments/{id}', {
     params: { path: { internal_class_id, id,  }, ...rest }
   });
   if (error) {
@@ -26,5 +46,6 @@ export async function read({
       }
     );
   }
-  return data.data;
+  const { data, value_lists } = body;
+  return expandValues<operations, 'read_academics_class_assignments'>(data, value_lists);
 }

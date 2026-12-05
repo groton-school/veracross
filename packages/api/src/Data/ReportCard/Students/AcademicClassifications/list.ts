@@ -2,13 +2,33 @@ import { client, defaults } from '#Data/client.js';
 import { RequestError } from '#errors/RequestError.js';
 import { operations } from '#spec/Data-API.js';
 import { EndpointOptions } from '#types/EndpointOptions.js';
-import { ResponseData } from '#types/ResponseBody.js';
+import { 
+  expandValues,
+  ResponseData,
+  ResponseDataValuesExpanded
+} from '#types/ResponseBody.js';
 
 export const LIST_SCOPE = 'report_card.students.academic_classifications:list';
 
-export type AcademicClassificationCollection = ResponseData<operations, 'list_report_cards_academic_classifications'>;
+export type AcademicClassificationCollection = 
+  | ResponseData<operations, 'list_report_cards_academic_classifications'>
+  | ResponseDataValuesExpanded<operations, 'list_report_cards_academic_classifications'>;
 
 /** List Report Cards: Academic Classifications */
+export async function list({ 
+  person_id, 
+  header,
+  ...rest
+}: EndpointOptions<operations, 'list_report_cards_academic_classifications'> & {
+  header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
+}): Promise<ResponseData<operations, 'list_report_cards_academic_classifications'>>;
+export async function list({ 
+  person_id, 
+  header,
+  ...rest
+}: EndpointOptions<operations, 'list_report_cards_academic_classifications'> & {
+  header: { 'X-API-Value-Lists': 'include' };
+}): Promise<ResponseDataValuesExpanded<operations, 'list_report_cards_academic_classifications'>>;
 export async function list({ 
   person_id, 
   header,
@@ -23,7 +43,7 @@ export async function list({
     defaults().DEFAULT_PAGE_SIZE;
   let done: boolean;
   do {
-    const {data,error} = await client().GET('/report_card/students/{person_id}/academic_classifications', {
+    const { data: body, error } = await client().GET('/report_card/students/{person_id}/academic_classifications', {
       params: {
         path : { person_id,  },
         header: {
@@ -43,9 +63,13 @@ export async function list({
         }
       );
     }
-    collection.push(...data.data);
+    const { data, value_lists } = body;
+    collection.push(...expandValues<operations, 'list_report_cards_academic_classifications'>(
+      data,
+      value_lists
+    ));
     page++;
-    done = data.data.length < page_size;
+    done = data.length < page_size;
   } while (!done);
   return collection;
 }

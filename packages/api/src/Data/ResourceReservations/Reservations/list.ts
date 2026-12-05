@@ -2,13 +2,31 @@ import { client, defaults } from '#Data/client.js';
 import { RequestError } from '#errors/RequestError.js';
 import { operations } from '#spec/Data-API.js';
 import { EndpointOptions } from '#types/EndpointOptions.js';
-import { ResponseData } from '#types/ResponseBody.js';
+import { 
+  expandValues,
+  ResponseData,
+  ResponseDataValuesExpanded
+} from '#types/ResponseBody.js';
 
 export const LIST_SCOPE = 'resource_reservations.reservations:list';
 
-export type ReservationCollection = ResponseData<operations, 'list_resource_reservations_reservations'>;
+export type ReservationCollection = 
+  | ResponseData<operations, 'list_resource_reservations_reservations'>
+  | ResponseDataValuesExpanded<operations, 'list_resource_reservations_reservations'>;
 
 /** List Resource Reservations: Reservations */
+export async function list({ 
+  header,
+  ...rest
+}: EndpointOptions<operations, 'list_resource_reservations_reservations'> & {
+  header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
+}): Promise<ResponseData<operations, 'list_resource_reservations_reservations'>>;
+export async function list({ 
+  header,
+  ...rest
+}: EndpointOptions<operations, 'list_resource_reservations_reservations'> & {
+  header: { 'X-API-Value-Lists': 'include' };
+}): Promise<ResponseDataValuesExpanded<operations, 'list_resource_reservations_reservations'>>;
 export async function list({ 
   header,
   ...rest
@@ -22,7 +40,7 @@ export async function list({
     defaults().DEFAULT_PAGE_SIZE;
   let done: boolean;
   do {
-    const {data,error} = await client().GET('/resource_reservations/reservations', {
+    const { data: body, error } = await client().GET('/resource_reservations/reservations', {
       params: {
                 header: {
           ...header,
@@ -41,9 +59,13 @@ export async function list({
         }
       );
     }
-    collection.push(...data.data);
+    const { data, value_lists } = body;
+    collection.push(...expandValues<operations, 'list_resource_reservations_reservations'>(
+      data,
+      value_lists
+    ));
     page++;
-    done = data.data.length < page_size;
+    done = data.length < page_size;
   } while (!done);
   return collection;
 }

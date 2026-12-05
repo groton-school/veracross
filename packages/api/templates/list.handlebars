@@ -2,15 +2,35 @@ import { client, defaults } from '#{{api}}/client.js';
 import { RequestError } from '#errors/RequestError.js';
 import { operations } from '#spec/{{spec}}';
 import { EndpointOptions } from '#types/EndpointOptions.js';
-import { ResponseData } from '#types/ResponseBody.js';
+import { 
+  expandValues,
+  ResponseData,
+  ResponseDataValuesExpanded
+} from '#types/ResponseBody.js';
 
 {{#if scope}}
 export const LIST_SCOPE = '{{scope}}';
 {{/if}}
 
-export type {{typeName}}Collection = ResponseData<operations, '{{operation.operationId}}'>;
+export type {{typeName}}Collection = 
+  | ResponseData<operations, '{{operation.operationId}}'>
+  | ResponseDataValuesExpanded<operations, '{{operation.operationId}}'>;
 
 /** {{operation.summary}} */
+export async function list({ {{#if params.path.length}}{{#each params.path}}
+  {{this}}, {{/each}}{{/if}}
+  header,
+  ...rest
+}: EndpointOptions<operations, '{{operation.operationId}}'> & {
+  header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
+}): Promise<ResponseData<operations, '{{operation.operationId}}'>>;
+export async function list({ {{#if params.path.length}}{{#each params.path}}
+  {{this}}, {{/each}}{{/if}}
+  header,
+  ...rest
+}: EndpointOptions<operations, '{{operation.operationId}}'> & {
+  header: { 'X-API-Value-Lists': 'include' };
+}): Promise<ResponseDataValuesExpanded<operations, '{{operation.operationId}}'>>;
 export async function list({ {{#if params.path.length}}{{#each params.path}}
   {{this}}, {{/each}}{{/if}}
   header,
@@ -25,7 +45,7 @@ export async function list({ {{#if params.path.length}}{{#each params.path}}
     defaults().DEFAULT_PAGE_SIZE;
   let done: boolean;
   do {
-    const {data,error} = await client().GET('{{endpoint}}', {
+    const { data: body, error } = await client().GET('{{endpoint}}', {
       params: {
         {{#if params.path.length}}path : { {{#each params.path}}{{this}}, {{/each}} },
         {{/if}}
@@ -46,9 +66,13 @@ export async function list({ {{#if params.path.length}}{{#each params.path}}
         }
       );
     }
-    collection.push(...data.data);
+    const { data, value_lists } = body;
+    collection.push(...expandValues<operations, '{{operation.operationId}}'>(
+      data,
+      value_lists
+    ));
     page++;
-    done = data.data.length < page_size;
+    done = data.length < page_size;
   } while (!done);
   return collection;
 }

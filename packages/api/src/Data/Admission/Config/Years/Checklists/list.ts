@@ -2,13 +2,33 @@ import { client, defaults } from '#Data/client.js';
 import { RequestError } from '#errors/RequestError.js';
 import { operations } from '#spec/Data-API.js';
 import { EndpointOptions } from '#types/EndpointOptions.js';
-import { ResponseData } from '#types/ResponseBody.js';
+import { 
+  expandValues,
+  ResponseData,
+  ResponseDataValuesExpanded
+} from '#types/ResponseBody.js';
 
 export const LIST_SCOPE = 'admission.config.years.checklists:list';
 
-export type ConfigurationChecklistCollection = ResponseData<operations, 'list_admission_configuration_checklists'>;
+export type ConfigurationChecklistCollection = 
+  | ResponseData<operations, 'list_admission_configuration_checklists'>
+  | ResponseDataValuesExpanded<operations, 'list_admission_configuration_checklists'>;
 
 /** List Admission: Configuration - Checklists */
+export async function list({ 
+  school_year, 
+  header,
+  ...rest
+}: EndpointOptions<operations, 'list_admission_configuration_checklists'> & {
+  header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
+}): Promise<ResponseData<operations, 'list_admission_configuration_checklists'>>;
+export async function list({ 
+  school_year, 
+  header,
+  ...rest
+}: EndpointOptions<operations, 'list_admission_configuration_checklists'> & {
+  header: { 'X-API-Value-Lists': 'include' };
+}): Promise<ResponseDataValuesExpanded<operations, 'list_admission_configuration_checklists'>>;
 export async function list({ 
   school_year, 
   header,
@@ -23,7 +43,7 @@ export async function list({
     defaults().DEFAULT_PAGE_SIZE;
   let done: boolean;
   do {
-    const {data,error} = await client().GET('/admission/config/years/{school_year}/checklists', {
+    const { data: body, error } = await client().GET('/admission/config/years/{school_year}/checklists', {
       params: {
         path : { school_year,  },
         header: {
@@ -43,9 +63,13 @@ export async function list({
         }
       );
     }
-    collection.push(...data.data);
+    const { data, value_lists } = body;
+    collection.push(...expandValues<operations, 'list_admission_configuration_checklists'>(
+      data,
+      value_lists
+    ));
     page++;
-    done = data.data.length < page_size;
+    done = data.length < page_size;
   } while (!done);
   return collection;
 }

@@ -2,13 +2,33 @@ import { client, defaults } from '#Data/client.js';
 import { RequestError } from '#errors/RequestError.js';
 import { operations } from '#spec/Data-API.js';
 import { EndpointOptions } from '#types/EndpointOptions.js';
-import { ResponseData } from '#types/ResponseBody.js';
+import { 
+  expandValues,
+  ResponseData,
+  ResponseDataValuesExpanded
+} from '#types/ResponseBody.js';
 
 export const LIST_SCOPE = 'admission.applications.checklists:list';
 
-export type ApplicationChecklistCollection = ResponseData<operations, 'list_admission_application_checklists'>;
+export type ApplicationChecklistCollection = 
+  | ResponseData<operations, 'list_admission_application_checklists'>
+  | ResponseDataValuesExpanded<operations, 'list_admission_application_checklists'>;
 
 /** List Admission: Application Checklists */
+export async function list({ 
+  application_id, 
+  header,
+  ...rest
+}: EndpointOptions<operations, 'list_admission_application_checklists'> & {
+  header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
+}): Promise<ResponseData<operations, 'list_admission_application_checklists'>>;
+export async function list({ 
+  application_id, 
+  header,
+  ...rest
+}: EndpointOptions<operations, 'list_admission_application_checklists'> & {
+  header: { 'X-API-Value-Lists': 'include' };
+}): Promise<ResponseDataValuesExpanded<operations, 'list_admission_application_checklists'>>;
 export async function list({ 
   application_id, 
   header,
@@ -23,7 +43,7 @@ export async function list({
     defaults().DEFAULT_PAGE_SIZE;
   let done: boolean;
   do {
-    const {data,error} = await client().GET('/admission/applications/{application_id}/checklists', {
+    const { data: body, error } = await client().GET('/admission/applications/{application_id}/checklists', {
       params: {
         path : { application_id,  },
         header: {
@@ -43,9 +63,13 @@ export async function list({
         }
       );
     }
-    collection.push(...data.data);
+    const { data, value_lists } = body;
+    collection.push(...expandValues<operations, 'list_admission_application_checklists'>(
+      data,
+      value_lists
+    ));
     page++;
-    done = data.data.length < page_size;
+    done = data.length < page_size;
   } while (!done);
   return collection;
 }

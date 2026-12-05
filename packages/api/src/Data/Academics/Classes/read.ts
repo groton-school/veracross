@@ -2,18 +2,36 @@ import { client } from '#Data/client.js';
 import { RequestError } from '#errors/RequestError.js';
 import { operations } from '#spec/Data-API.js';
 import { EndpointOptions } from '#types/EndpointOptions.js';
-import { ResponseData } from '#types/ResponseBody.js'
+import {
+  expandValues,
+  ResponseData,
+  ResponseDataValuesExpanded
+} from '#types/ResponseBody.js'
 
 export const READ_SCOPE = 'academics.classes:read';
 
-export type Class = ResponseData<operations, 'read_academics_classes'>;
+export type Class =
+  | ResponseData<operations, 'read_academics_classes'>
+  | ResponseDataValuesExpanded<operations, 'read_academics_classes'>;
 
 /** Read Academics: Classes */
 export async function read({ 
   id, 
   ...rest
-}: EndpointOptions<operations, 'read_academics_classes'>): Promise<Class> {
-  const {data,error} = await client().GET('/academics/classes/{id}', {
+}: EndpointOptions<operations, 'read_academics_classes'> & {
+  header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
+}): Promise<ResponseData<operations, 'read_academics_classes'> | undefined>;
+export async function read({ 
+  id, 
+  ...rest
+}: EndpointOptions<operations, 'read_academics_classes'> & {
+  header: { 'X-API-Value-Lists': 'include' };
+}): Promise<ResponseDataValuesExpanded<operations, 'read_academics_classes'> | undefined>;
+export async function read({ 
+  id, 
+  ...rest
+}: EndpointOptions<operations, 'read_academics_classes'>): Promise<Class | undefined> {
+  const { data: body, error } = await client().GET('/academics/classes/{id}', {
     params: { path: { id,  }, ...rest }
   });
   if (error) {
@@ -25,5 +43,6 @@ export async function read({
       }
     );
   }
-  return data.data;
+  const { data, value_lists } = body;
+  return expandValues<operations, 'read_academics_classes'>(data, value_lists);
 }

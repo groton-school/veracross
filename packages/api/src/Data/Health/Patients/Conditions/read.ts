@@ -2,19 +2,39 @@ import { client } from '#Data/client.js';
 import { RequestError } from '#errors/RequestError.js';
 import { operations } from '#spec/Data-API.js';
 import { EndpointOptions } from '#types/EndpointOptions.js';
-import { ResponseData } from '#types/ResponseBody.js'
+import {
+  expandValues,
+  ResponseData,
+  ResponseDataValuesExpanded
+} from '#types/ResponseBody.js'
 
 export const READ_SCOPE = 'health.patients.conditions:read';
 
-export type PatientCondition = ResponseData<operations, 'read_health_patient_conditions'>;
+export type PatientCondition =
+  | ResponseData<operations, 'read_health_patient_conditions'>
+  | ResponseDataValuesExpanded<operations, 'read_health_patient_conditions'>;
 
 /** Read Health: Patient Conditions */
 export async function read({ 
   patient_id, 
   id, 
   ...rest
-}: EndpointOptions<operations, 'read_health_patient_conditions'>): Promise<PatientCondition> {
-  const {data,error} = await client().GET('/health/patients/{patient_id}/conditions/{id}', {
+}: EndpointOptions<operations, 'read_health_patient_conditions'> & {
+  header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
+}): Promise<ResponseData<operations, 'read_health_patient_conditions'> | undefined>;
+export async function read({ 
+  patient_id, 
+  id, 
+  ...rest
+}: EndpointOptions<operations, 'read_health_patient_conditions'> & {
+  header: { 'X-API-Value-Lists': 'include' };
+}): Promise<ResponseDataValuesExpanded<operations, 'read_health_patient_conditions'> | undefined>;
+export async function read({ 
+  patient_id, 
+  id, 
+  ...rest
+}: EndpointOptions<operations, 'read_health_patient_conditions'>): Promise<PatientCondition | undefined> {
+  const { data: body, error } = await client().GET('/health/patients/{patient_id}/conditions/{id}', {
     params: { path: { patient_id, id,  }, ...rest }
   });
   if (error) {
@@ -26,5 +46,6 @@ export async function read({
       }
     );
   }
-  return data.data;
+  const { data, value_lists } = body;
+  return expandValues<operations, 'read_health_patient_conditions'>(data, value_lists);
 }

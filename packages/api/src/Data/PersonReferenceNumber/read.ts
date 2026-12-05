@@ -2,18 +2,36 @@ import { client } from '#Data/client.js';
 import { RequestError } from '#errors/RequestError.js';
 import { operations } from '#spec/Data-API.js';
 import { EndpointOptions } from '#types/EndpointOptions.js';
-import { ResponseData } from '#types/ResponseBody.js'
+import {
+  expandValues,
+  ResponseData,
+  ResponseDataValuesExpanded
+} from '#types/ResponseBody.js'
 
 export const READ_SCOPE = 'person_reference_number:read';
 
-export type ReadPersonReferenceNumber = ResponseData<operations, 'read_person_reference_number'>;
+export type ReadPersonReferenceNumber =
+  | ResponseData<operations, 'read_person_reference_number'>
+  | ResponseDataValuesExpanded<operations, 'read_person_reference_number'>;
 
 /** Read Person Reference Number */
 export async function read({ 
   id, 
   ...rest
-}: EndpointOptions<operations, 'read_person_reference_number'>): Promise<ReadPersonReferenceNumber> {
-  const {data,error} = await client().GET('/person_reference_number/{id}', {
+}: EndpointOptions<operations, 'read_person_reference_number'> & {
+  header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
+}): Promise<ResponseData<operations, 'read_person_reference_number'> | undefined>;
+export async function read({ 
+  id, 
+  ...rest
+}: EndpointOptions<operations, 'read_person_reference_number'> & {
+  header: { 'X-API-Value-Lists': 'include' };
+}): Promise<ResponseDataValuesExpanded<operations, 'read_person_reference_number'> | undefined>;
+export async function read({ 
+  id, 
+  ...rest
+}: EndpointOptions<operations, 'read_person_reference_number'>): Promise<ReadPersonReferenceNumber | undefined> {
+  const { data: body, error } = await client().GET('/person_reference_number/{id}', {
     params: { path: { id,  }, ...rest }
   });
   if (error) {
@@ -25,5 +43,6 @@ export async function read({
       }
     );
   }
-  return data.data;
+  const { data, value_lists } = body;
+  return expandValues<operations, 'read_person_reference_number'>(data, value_lists);
 }

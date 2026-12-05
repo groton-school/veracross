@@ -2,13 +2,31 @@ import { client, defaults } from '#Data/client.js';
 import { RequestError } from '#errors/RequestError.js';
 import { operations } from '#spec/Data-API.js';
 import { EndpointOptions } from '#types/EndpointOptions.js';
-import { ResponseData } from '#types/ResponseBody.js';
+import { 
+  expandValues,
+  ResponseData,
+  ResponseDataValuesExpanded
+} from '#types/ResponseBody.js';
 
 export const LIST_SCOPE = 'emergency_contacts:list';
 
-export type ListEmergencyContactCollection = ResponseData<operations, 'list_emergency_contacts'>;
+export type ListEmergencyContactCollection = 
+  | ResponseData<operations, 'list_emergency_contacts'>
+  | ResponseDataValuesExpanded<operations, 'list_emergency_contacts'>;
 
 /** List Emergency Contacts */
+export async function list({ 
+  header,
+  ...rest
+}: EndpointOptions<operations, 'list_emergency_contacts'> & {
+  header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
+}): Promise<ResponseData<operations, 'list_emergency_contacts'>>;
+export async function list({ 
+  header,
+  ...rest
+}: EndpointOptions<operations, 'list_emergency_contacts'> & {
+  header: { 'X-API-Value-Lists': 'include' };
+}): Promise<ResponseDataValuesExpanded<operations, 'list_emergency_contacts'>>;
 export async function list({ 
   header,
   ...rest
@@ -22,7 +40,7 @@ export async function list({
     defaults().DEFAULT_PAGE_SIZE;
   let done: boolean;
   do {
-    const {data,error} = await client().GET('/emergency_contacts', {
+    const { data: body, error } = await client().GET('/emergency_contacts', {
       params: {
                 header: {
           ...header,
@@ -41,9 +59,13 @@ export async function list({
         }
       );
     }
-    collection.push(...data.data);
+    const { data, value_lists } = body;
+    collection.push(...expandValues<operations, 'list_emergency_contacts'>(
+      data,
+      value_lists
+    ));
     page++;
-    done = data.data.length < page_size;
+    done = data.length < page_size;
   } while (!done);
   return collection;
 }

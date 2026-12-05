@@ -2,13 +2,31 @@ import { client, defaults } from '#Data/client.js';
 import { RequestError } from '#errors/RequestError.js';
 import { operations } from '#spec/Data-API.js';
 import { EndpointOptions } from '#types/EndpointOptions.js';
-import { ResponseData } from '#types/ResponseBody.js';
+import { 
+  expandValues,
+  ResponseData,
+  ResponseDataValuesExpanded
+} from '#types/ResponseBody.js';
 
 export const LIST_SCOPE = 'transportation.bus_trips:list';
 
-export type BusTripCollection = ResponseData<operations, 'list_transportation_bus_trips'>;
+export type BusTripCollection = 
+  | ResponseData<operations, 'list_transportation_bus_trips'>
+  | ResponseDataValuesExpanded<operations, 'list_transportation_bus_trips'>;
 
 /** List Transportation: Bus Trips */
+export async function list({ 
+  header,
+  ...rest
+}: EndpointOptions<operations, 'list_transportation_bus_trips'> & {
+  header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
+}): Promise<ResponseData<operations, 'list_transportation_bus_trips'>>;
+export async function list({ 
+  header,
+  ...rest
+}: EndpointOptions<operations, 'list_transportation_bus_trips'> & {
+  header: { 'X-API-Value-Lists': 'include' };
+}): Promise<ResponseDataValuesExpanded<operations, 'list_transportation_bus_trips'>>;
 export async function list({ 
   header,
   ...rest
@@ -22,7 +40,7 @@ export async function list({
     defaults().DEFAULT_PAGE_SIZE;
   let done: boolean;
   do {
-    const {data,error} = await client().GET('/transportation/bus_trips', {
+    const { data: body, error } = await client().GET('/transportation/bus_trips', {
       params: {
                 header: {
           ...header,
@@ -41,9 +59,13 @@ export async function list({
         }
       );
     }
-    collection.push(...data.data);
+    const { data, value_lists } = body;
+    collection.push(...expandValues<operations, 'list_transportation_bus_trips'>(
+      data,
+      value_lists
+    ));
     page++;
-    done = data.data.length < page_size;
+    done = data.length < page_size;
   } while (!done);
   return collection;
 }

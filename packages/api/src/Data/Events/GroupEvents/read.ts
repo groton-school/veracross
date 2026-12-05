@@ -2,18 +2,36 @@ import { client } from '#Data/client.js';
 import { RequestError } from '#errors/RequestError.js';
 import { operations } from '#spec/Data-API.js';
 import { EndpointOptions } from '#types/EndpointOptions.js';
-import { ResponseData } from '#types/ResponseBody.js'
+import {
+  expandValues,
+  ResponseData,
+  ResponseDataValuesExpanded
+} from '#types/ResponseBody.js'
 
 export const READ_SCOPE = 'events.group_events:read';
 
-export type ReadEvent = ResponseData<operations, 'read_events'>;
+export type ReadEvent =
+  | ResponseData<operations, 'read_events'>
+  | ResponseDataValuesExpanded<operations, 'read_events'>;
 
 /** Read Events */
 export async function read({ 
   event_id, 
   ...rest
-}: EndpointOptions<operations, 'read_events'>): Promise<ReadEvent> {
-  const {data,error} = await client().GET('/events/group_events/{event_id}', {
+}: EndpointOptions<operations, 'read_events'> & {
+  header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
+}): Promise<ResponseData<operations, 'read_events'> | undefined>;
+export async function read({ 
+  event_id, 
+  ...rest
+}: EndpointOptions<operations, 'read_events'> & {
+  header: { 'X-API-Value-Lists': 'include' };
+}): Promise<ResponseDataValuesExpanded<operations, 'read_events'> | undefined>;
+export async function read({ 
+  event_id, 
+  ...rest
+}: EndpointOptions<operations, 'read_events'>): Promise<ReadEvent | undefined> {
+  const { data: body, error } = await client().GET('/events/group_events/{event_id}', {
     params: { path: { event_id,  }, ...rest }
   });
   if (error) {
@@ -25,5 +43,6 @@ export async function read({
       }
     );
   }
-  return data.data;
+  const { data, value_lists } = body;
+  return expandValues<operations, 'read_events'>(data, value_lists);
 }

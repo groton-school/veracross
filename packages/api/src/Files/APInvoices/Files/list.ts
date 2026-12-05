@@ -2,13 +2,33 @@ import { client, defaults } from '#Files/client.js';
 import { RequestError } from '#errors/RequestError.js';
 import { operations } from '#spec/Files-API.js';
 import { EndpointOptions } from '#types/EndpointOptions.js';
-import { ResponseData } from '#types/ResponseBody.js';
+import { 
+  expandValues,
+  ResponseData,
+  ResponseDataValuesExpanded
+} from '#types/ResponseBody.js';
 
 export const LIST_SCOPE = 'files:ap_invoices.files:list';
 
-export type APInvoiceFileCollection = ResponseData<operations, 'list_finance_ap_invoice_files'>;
+export type APInvoiceFileCollection = 
+  | ResponseData<operations, 'list_finance_ap_invoice_files'>
+  | ResponseDataValuesExpanded<operations, 'list_finance_ap_invoice_files'>;
 
 /** List Finance: AP Invoice Files */
+export async function list({ 
+  invoice_id, 
+  header,
+  ...rest
+}: EndpointOptions<operations, 'list_finance_ap_invoice_files'> & {
+  header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
+}): Promise<ResponseData<operations, 'list_finance_ap_invoice_files'>>;
+export async function list({ 
+  invoice_id, 
+  header,
+  ...rest
+}: EndpointOptions<operations, 'list_finance_ap_invoice_files'> & {
+  header: { 'X-API-Value-Lists': 'include' };
+}): Promise<ResponseDataValuesExpanded<operations, 'list_finance_ap_invoice_files'>>;
 export async function list({ 
   invoice_id, 
   header,
@@ -23,7 +43,7 @@ export async function list({
     defaults().DEFAULT_PAGE_SIZE;
   let done: boolean;
   do {
-    const {data,error} = await client().GET('/ap_invoices/{invoice_id}/files', {
+    const { data: body, error } = await client().GET('/ap_invoices/{invoice_id}/files', {
       params: {
         path : { invoice_id,  },
         header: {
@@ -43,9 +63,13 @@ export async function list({
         }
       );
     }
-    collection.push(...data.data);
+    const { data, value_lists } = body;
+    collection.push(...expandValues<operations, 'list_finance_ap_invoice_files'>(
+      data,
+      value_lists
+    ));
     page++;
-    done = data.data.length < page_size;
+    done = data.length < page_size;
   } while (!done);
   return collection;
 }
