@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [0.0.15](https://github.com/groton-school/veracross-cli/compare/veracross-api/0.0.14...veracross-api/0.0.15) (2026-12-06)
+
+### Features
+
+* making a request with `X-API-Value-Lists` header expands affected properties ([62e1dbd](https://github.com/groton-school/veracross-cli/commit/62e1dbd93885228b418fe1f97d1939d23d59a9b0))
+
 ## [0.0.14](https://github.com/groton-school/veracross-cli/compare/veracross-api/0.0.13...veracross-api/0.0.14) (2026-10-29)
 
 ### Features
