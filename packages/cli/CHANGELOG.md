@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [0.2.2](https://github.com/groton-school/veracross-cli/compare/veracross-cli/0.2.1...veracross-cli/0.2.2) (2026-12-06)
+
+### Features
+
+* scan source code for used API scopes with vc scopes ([4674cb4](https://github.com/groton-school/veracross-cli/commit/4674cb4c99dda8032c07784c4146383ee99d6592))
+
+### Bug Fixes
+
+* set positionals configuration only once ([f068829](https://github.com/groton-school/veracross-cli/commit/f068829798fb5007bee6a90b1c04ab47df093f9f))
+* strip BOM (thanks Excel!) if necessary ([8e2cc17](https://github.com/groton-school/veracross-cli/commit/8e2cc17fd0e0049257111b279e9758a5959af636))
+
 ## [0.2.1](https://github.com/groton-school/veracross-cli/compare/veracross-cli/0.2.0...veracross-cli/0.2.1) (2026-10-05)
 
 ### Bug Fixes
