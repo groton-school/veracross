@@ -10,9 +10,8 @@ import {
 
 export const READ_SCOPE = 'finance.ap_invoice_items:read';
 
-export type APInvoiceItem =
-  | ResponseData<operations, 'read_finance_ap_invoice_items'>
-  | ResponseDataValuesExpanded<operations, 'read_finance_ap_invoice_items'>;
+export type APInvoiceItem = ResponseData<operations, 'read_finance_ap_invoice_items'>;
+export type APInvoiceItemExpanded = ResponseDataValuesExpanded<operations, 'read_finance_ap_invoice_items'>;
 
 /** Read Finance: AP Invoice Items */
 export async function read({ 
@@ -20,17 +19,17 @@ export async function read({
   ...rest
 }: EndpointOptions<operations, 'read_finance_ap_invoice_items'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'read_finance_ap_invoice_items'> | undefined>;
+}): Promise<APInvoiceItem | undefined>;
 export async function read({ 
   id, 
   ...rest
 }: EndpointOptions<operations, 'read_finance_ap_invoice_items'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'read_finance_ap_invoice_items'> | undefined>;
+}): Promise<APInvoiceItemExpanded | undefined>;
 export async function read({ 
   id, 
   ...rest
-}: EndpointOptions<operations, 'read_finance_ap_invoice_items'>): Promise<APInvoiceItem | undefined> {
+}: EndpointOptions<operations, 'read_finance_ap_invoice_items'>): Promise<APInvoiceItem|APInvoiceItemExpanded|undefined> {
   const { data: body, error } = await client().GET('/finance/ap_invoice_items/{id}', {
     params: { path: { id,  }, ...rest }
   });

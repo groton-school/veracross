@@ -10,9 +10,8 @@ import {
 
 export const READ_SCOPE = 'households:read';
 
-export type ReadHousehold =
-  | ResponseData<operations, 'read_households'>
-  | ResponseDataValuesExpanded<operations, 'read_households'>;
+export type ReadHousehold = ResponseData<operations, 'read_households'>;
+export type ReadHouseholdExpanded = ResponseDataValuesExpanded<operations, 'read_households'>;
 
 /** Read Households */
 export async function read({ 
@@ -20,17 +19,17 @@ export async function read({
   ...rest
 }: EndpointOptions<operations, 'read_households'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'read_households'> | undefined>;
+}): Promise<ReadHousehold | undefined>;
 export async function read({ 
   id, 
   ...rest
 }: EndpointOptions<operations, 'read_households'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'read_households'> | undefined>;
+}): Promise<ReadHouseholdExpanded | undefined>;
 export async function read({ 
   id, 
   ...rest
-}: EndpointOptions<operations, 'read_households'>): Promise<ReadHousehold | undefined> {
+}: EndpointOptions<operations, 'read_households'>): Promise<ReadHousehold|ReadHouseholdExpanded|undefined> {
   const { data: body, error } = await client().GET('/households/{id}', {
     params: { path: { id,  }, ...rest }
   });

@@ -10,9 +10,8 @@ import {
 
 export const READ_SCOPE = 'transportation.bus_stops:read';
 
-export type BusStop =
-  | ResponseData<operations, 'read_transportation_bus_stops'>
-  | ResponseDataValuesExpanded<operations, 'read_transportation_bus_stops'>;
+export type BusStop = ResponseData<operations, 'read_transportation_bus_stops'>;
+export type BusStopExpanded = ResponseDataValuesExpanded<operations, 'read_transportation_bus_stops'>;
 
 /** Read Transportation: Bus Stops */
 export async function read({ 
@@ -20,17 +19,17 @@ export async function read({
   ...rest
 }: EndpointOptions<operations, 'read_transportation_bus_stops'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'read_transportation_bus_stops'> | undefined>;
+}): Promise<BusStop | undefined>;
 export async function read({ 
   id, 
   ...rest
 }: EndpointOptions<operations, 'read_transportation_bus_stops'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'read_transportation_bus_stops'> | undefined>;
+}): Promise<BusStopExpanded | undefined>;
 export async function read({ 
   id, 
   ...rest
-}: EndpointOptions<operations, 'read_transportation_bus_stops'>): Promise<BusStop | undefined> {
+}: EndpointOptions<operations, 'read_transportation_bus_stops'>): Promise<BusStop|BusStopExpanded|undefined> {
   const { data: body, error } = await client().GET('/transportation/bus_stops/{id}', {
     params: { path: { id,  }, ...rest }
   });

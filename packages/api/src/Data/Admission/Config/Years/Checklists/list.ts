@@ -10,9 +10,8 @@ import {
 
 export const LIST_SCOPE = 'admission.config.years.checklists:list';
 
-export type ConfigurationChecklistCollection = 
-  | ResponseData<operations, 'list_admission_configuration_checklists'>
-  | ResponseDataValuesExpanded<operations, 'list_admission_configuration_checklists'>;
+export type ConfigurationChecklistCollection = ResponseData<operations, 'list_admission_configuration_checklists'>;
+export type ConfigurationChecklistExpandedCollection = ResponseDataValuesExpanded<operations, 'list_admission_configuration_checklists'>;
 
 /** List Admission: Configuration - Checklists */
 export async function list({ 
@@ -21,20 +20,20 @@ export async function list({
   ...rest
 }: EndpointOptions<operations, 'list_admission_configuration_checklists'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'list_admission_configuration_checklists'>>;
+}): Promise<ConfigurationChecklistCollection>;
 export async function list({ 
   school_year, 
   header,
   ...rest
 }: EndpointOptions<operations, 'list_admission_configuration_checklists'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'list_admission_configuration_checklists'>>;
+}): Promise<ConfigurationChecklistExpandedCollection>;
 export async function list({ 
   school_year, 
   header,
   ...rest
-}: EndpointOptions<operations, 'list_admission_configuration_checklists'>): Promise<ConfigurationChecklistCollection> {
-  const collection: ConfigurationChecklistCollection = [];
+}: EndpointOptions<operations, 'list_admission_configuration_checklists'>): Promise<ConfigurationChecklistCollection|ConfigurationChecklistExpandedCollection> {
+  const collection = [];
   let page = !!header && header['X-Page-Number'] ?
     header['X-Page-Number'] :
     1;
@@ -71,5 +70,5 @@ export async function list({
     page++;
     done = data.length < page_size;
   } while (!done);
-  return collection;
+  return collection as ConfigurationChecklistCollection|ConfigurationChecklistExpandedCollection;
 }

@@ -10,9 +10,8 @@ import {
 
 export const LIST_SCOPE = 'admission.relatives:list';
 
-export type RelativeCollection = 
-  | ResponseData<operations, 'list_admission_relatives'>
-  | ResponseDataValuesExpanded<operations, 'list_admission_relatives'>;
+export type RelativeCollection = ResponseData<operations, 'list_admission_relatives'>;
+export type RelativeExpandedCollection = ResponseDataValuesExpanded<operations, 'list_admission_relatives'>;
 
 /** List Admission: Relatives */
 export async function list({ 
@@ -20,18 +19,18 @@ export async function list({
   ...rest
 }: EndpointOptions<operations, 'list_admission_relatives'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'list_admission_relatives'>>;
+}): Promise<RelativeCollection>;
 export async function list({ 
   header,
   ...rest
 }: EndpointOptions<operations, 'list_admission_relatives'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'list_admission_relatives'>>;
+}): Promise<RelativeExpandedCollection>;
 export async function list({ 
   header,
   ...rest
-}: EndpointOptions<operations, 'list_admission_relatives'>): Promise<RelativeCollection> {
-  const collection: RelativeCollection = [];
+}: EndpointOptions<operations, 'list_admission_relatives'>): Promise<RelativeCollection|RelativeExpandedCollection> {
+  const collection = [];
   let page = !!header && header['X-Page-Number'] ?
     header['X-Page-Number'] :
     1;
@@ -67,5 +66,5 @@ export async function list({
     page++;
     done = data.length < page_size;
   } while (!done);
-  return collection;
+  return collection as RelativeCollection|RelativeExpandedCollection;
 }

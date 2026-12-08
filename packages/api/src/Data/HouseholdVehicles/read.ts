@@ -10,9 +10,8 @@ import {
 
 export const READ_SCOPE = 'household_vehicles:read';
 
-export type ReadHouseholdVehicle =
-  | ResponseData<operations, 'read_household_vehicles'>
-  | ResponseDataValuesExpanded<operations, 'read_household_vehicles'>;
+export type ReadHouseholdVehicle = ResponseData<operations, 'read_household_vehicles'>;
+export type ReadHouseholdVehicleExpanded = ResponseDataValuesExpanded<operations, 'read_household_vehicles'>;
 
 /** Read Household Vehicles */
 export async function read({ 
@@ -20,17 +19,17 @@ export async function read({
   ...rest
 }: EndpointOptions<operations, 'read_household_vehicles'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'read_household_vehicles'> | undefined>;
+}): Promise<ReadHouseholdVehicle | undefined>;
 export async function read({ 
   id, 
   ...rest
 }: EndpointOptions<operations, 'read_household_vehicles'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'read_household_vehicles'> | undefined>;
+}): Promise<ReadHouseholdVehicleExpanded | undefined>;
 export async function read({ 
   id, 
   ...rest
-}: EndpointOptions<operations, 'read_household_vehicles'>): Promise<ReadHouseholdVehicle | undefined> {
+}: EndpointOptions<operations, 'read_household_vehicles'>): Promise<ReadHouseholdVehicle|ReadHouseholdVehicleExpanded|undefined> {
   const { data: body, error } = await client().GET('/household_vehicles/{id}', {
     params: { path: { id,  }, ...rest }
   });

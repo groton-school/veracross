@@ -10,9 +10,8 @@ import {
 
 export const READ_SCOPE = 'finance.projects:read';
 
-export type Project =
-  | ResponseData<operations, 'read_finance_projects'>
-  | ResponseDataValuesExpanded<operations, 'read_finance_projects'>;
+export type Project = ResponseData<operations, 'read_finance_projects'>;
+export type ProjectExpanded = ResponseDataValuesExpanded<operations, 'read_finance_projects'>;
 
 /** Read Finance: Projects */
 export async function read({ 
@@ -20,17 +19,17 @@ export async function read({
   ...rest
 }: EndpointOptions<operations, 'read_finance_projects'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'read_finance_projects'> | undefined>;
+}): Promise<Project | undefined>;
 export async function read({ 
   id, 
   ...rest
 }: EndpointOptions<operations, 'read_finance_projects'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'read_finance_projects'> | undefined>;
+}): Promise<ProjectExpanded | undefined>;
 export async function read({ 
   id, 
   ...rest
-}: EndpointOptions<operations, 'read_finance_projects'>): Promise<Project | undefined> {
+}: EndpointOptions<operations, 'read_finance_projects'>): Promise<Project|ProjectExpanded|undefined> {
   const { data: body, error } = await client().GET('/finance/projects/{id}', {
     params: { path: { id,  }, ...rest }
   });

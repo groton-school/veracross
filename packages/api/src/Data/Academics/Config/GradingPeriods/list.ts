@@ -10,9 +10,8 @@ import {
 
 export const LIST_SCOPE = 'academics.config.grading_periods:list';
 
-export type GradingPeriodCollection = 
-  | ResponseData<operations, 'list_academics_grading_periods'>
-  | ResponseDataValuesExpanded<operations, 'list_academics_grading_periods'>;
+export type GradingPeriodCollection = ResponseData<operations, 'list_academics_grading_periods'>;
+export type GradingPeriodExpandedCollection = ResponseDataValuesExpanded<operations, 'list_academics_grading_periods'>;
 
 /** List Academics: Grading Periods */
 export async function list({ 
@@ -20,18 +19,18 @@ export async function list({
   ...rest
 }: EndpointOptions<operations, 'list_academics_grading_periods'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'list_academics_grading_periods'>>;
+}): Promise<GradingPeriodCollection>;
 export async function list({ 
   header,
   ...rest
 }: EndpointOptions<operations, 'list_academics_grading_periods'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'list_academics_grading_periods'>>;
+}): Promise<GradingPeriodExpandedCollection>;
 export async function list({ 
   header,
   ...rest
-}: EndpointOptions<operations, 'list_academics_grading_periods'>): Promise<GradingPeriodCollection> {
-  const collection: GradingPeriodCollection = [];
+}: EndpointOptions<operations, 'list_academics_grading_periods'>): Promise<GradingPeriodCollection|GradingPeriodExpandedCollection> {
+  const collection = [];
   let page = !!header && header['X-Page-Number'] ?
     header['X-Page-Number'] :
     1;
@@ -67,5 +66,5 @@ export async function list({
     page++;
     done = data.length < page_size;
   } while (!done);
-  return collection;
+  return collection as GradingPeriodCollection|GradingPeriodExpandedCollection;
 }

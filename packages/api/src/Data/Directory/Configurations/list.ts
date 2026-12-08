@@ -10,9 +10,8 @@ import {
 
 export const LIST_SCOPE = 'directory.configurations:list';
 
-export type ListDirectoryTypeConfigurationCollection = 
-  | ResponseData<operations, 'list_directory_type_configurations'>
-  | ResponseDataValuesExpanded<operations, 'list_directory_type_configurations'>;
+export type ListDirectoryTypeConfigurationCollection = ResponseData<operations, 'list_directory_type_configurations'>;
+export type ListDirectoryTypeConfigurationExpandedCollection = ResponseDataValuesExpanded<operations, 'list_directory_type_configurations'>;
 
 /** List Directory Type Configurations */
 export async function list({ 
@@ -20,18 +19,18 @@ export async function list({
   ...rest
 }: EndpointOptions<operations, 'list_directory_type_configurations'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'list_directory_type_configurations'>>;
+}): Promise<ListDirectoryTypeConfigurationCollection>;
 export async function list({ 
   header,
   ...rest
 }: EndpointOptions<operations, 'list_directory_type_configurations'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'list_directory_type_configurations'>>;
+}): Promise<ListDirectoryTypeConfigurationExpandedCollection>;
 export async function list({ 
   header,
   ...rest
-}: EndpointOptions<operations, 'list_directory_type_configurations'>): Promise<ListDirectoryTypeConfigurationCollection> {
-  const collection: ListDirectoryTypeConfigurationCollection = [];
+}: EndpointOptions<operations, 'list_directory_type_configurations'>): Promise<ListDirectoryTypeConfigurationCollection|ListDirectoryTypeConfigurationExpandedCollection> {
+  const collection = [];
   let page = !!header && header['X-Page-Number'] ?
     header['X-Page-Number'] :
     1;
@@ -67,5 +66,5 @@ export async function list({
     page++;
     done = data.length < page_size;
   } while (!done);
-  return collection;
+  return collection as ListDirectoryTypeConfigurationCollection|ListDirectoryTypeConfigurationExpandedCollection;
 }

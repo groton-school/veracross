@@ -10,9 +10,8 @@ import {
 
 export const LIST_SCOPE = 'files:applicant_file:list';
 
-export type ApplicantFileCollection = 
-  | ResponseData<operations, 'list_admissions_applicant_files'>
-  | ResponseDataValuesExpanded<operations, 'list_admissions_applicant_files'>;
+export type ApplicantFileCollection = ResponseData<operations, 'list_admissions_applicant_files'>;
+export type ApplicantFileExpandedCollection = ResponseDataValuesExpanded<operations, 'list_admissions_applicant_files'>;
 
 /** List Admissions: Applicant Files */
 export async function list({ 
@@ -20,18 +19,18 @@ export async function list({
   ...rest
 }: EndpointOptions<operations, 'list_admissions_applicant_files'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'list_admissions_applicant_files'>>;
+}): Promise<ApplicantFileCollection>;
 export async function list({ 
   header,
   ...rest
 }: EndpointOptions<operations, 'list_admissions_applicant_files'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'list_admissions_applicant_files'>>;
+}): Promise<ApplicantFileExpandedCollection>;
 export async function list({ 
   header,
   ...rest
-}: EndpointOptions<operations, 'list_admissions_applicant_files'>): Promise<ApplicantFileCollection> {
-  const collection: ApplicantFileCollection = [];
+}: EndpointOptions<operations, 'list_admissions_applicant_files'>): Promise<ApplicantFileCollection|ApplicantFileExpandedCollection> {
+  const collection = [];
   let page = !!header && header['X-Page-Number'] ?
     header['X-Page-Number'] :
     1;
@@ -67,5 +66,5 @@ export async function list({
     page++;
     done = data.length < page_size;
   } while (!done);
-  return collection;
+  return collection as ApplicantFileCollection|ApplicantFileExpandedCollection;
 }

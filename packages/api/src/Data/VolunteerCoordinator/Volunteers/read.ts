@@ -10,9 +10,8 @@ import {
 
 export const READ_SCOPE = 'volunteer_coordinator.volunteers:read';
 
-export type Volunteer =
-  | ResponseData<operations, 'read_volunteer_coordinator_volunteers'>
-  | ResponseDataValuesExpanded<operations, 'read_volunteer_coordinator_volunteers'>;
+export type Volunteer = ResponseData<operations, 'read_volunteer_coordinator_volunteers'>;
+export type VolunteerExpanded = ResponseDataValuesExpanded<operations, 'read_volunteer_coordinator_volunteers'>;
 
 /** Read Volunteer Coordinator: Volunteers */
 export async function read({ 
@@ -20,17 +19,17 @@ export async function read({
   ...rest
 }: EndpointOptions<operations, 'read_volunteer_coordinator_volunteers'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'read_volunteer_coordinator_volunteers'> | undefined>;
+}): Promise<Volunteer | undefined>;
 export async function read({ 
   id, 
   ...rest
 }: EndpointOptions<operations, 'read_volunteer_coordinator_volunteers'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'read_volunteer_coordinator_volunteers'> | undefined>;
+}): Promise<VolunteerExpanded | undefined>;
 export async function read({ 
   id, 
   ...rest
-}: EndpointOptions<operations, 'read_volunteer_coordinator_volunteers'>): Promise<Volunteer | undefined> {
+}: EndpointOptions<operations, 'read_volunteer_coordinator_volunteers'>): Promise<Volunteer|VolunteerExpanded|undefined> {
   const { data: body, error } = await client().GET('/volunteer_coordinator/volunteers/{id}', {
     params: { path: { id,  }, ...rest }
   });

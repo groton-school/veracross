@@ -10,9 +10,8 @@ import {
 
 export const LIST_SCOPE = 'programs.classes:list';
 
-export type ClassCollection = 
-  | ResponseData<operations, 'list_programs_classes'>
-  | ResponseDataValuesExpanded<operations, 'list_programs_classes'>;
+export type ClassCollection = ResponseData<operations, 'list_programs_classes'>;
+export type ClassExpandedCollection = ResponseDataValuesExpanded<operations, 'list_programs_classes'>;
 
 /** List Programs: Classes */
 export async function list({ 
@@ -20,18 +19,18 @@ export async function list({
   ...rest
 }: EndpointOptions<operations, 'list_programs_classes'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'list_programs_classes'>>;
+}): Promise<ClassCollection>;
 export async function list({ 
   header,
   ...rest
 }: EndpointOptions<operations, 'list_programs_classes'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'list_programs_classes'>>;
+}): Promise<ClassExpandedCollection>;
 export async function list({ 
   header,
   ...rest
-}: EndpointOptions<operations, 'list_programs_classes'>): Promise<ClassCollection> {
-  const collection: ClassCollection = [];
+}: EndpointOptions<operations, 'list_programs_classes'>): Promise<ClassCollection|ClassExpandedCollection> {
+  const collection = [];
   let page = !!header && header['X-Page-Number'] ?
     header['X-Page-Number'] :
     1;
@@ -67,5 +66,5 @@ export async function list({
     page++;
     done = data.length < page_size;
   } while (!done);
-  return collection;
+  return collection as ClassCollection|ClassExpandedCollection;
 }

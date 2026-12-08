@@ -10,9 +10,8 @@ import {
 
 export const LIST_SCOPE = 'admission.languages:list';
 
-export type LanguageCollection = 
-  | ResponseData<operations, 'list_admission_languages'>
-  | ResponseDataValuesExpanded<operations, 'list_admission_languages'>;
+export type LanguageCollection = ResponseData<operations, 'list_admission_languages'>;
+export type LanguageExpandedCollection = ResponseDataValuesExpanded<operations, 'list_admission_languages'>;
 
 /** List Admission: Languages */
 export async function list({ 
@@ -20,18 +19,18 @@ export async function list({
   ...rest
 }: EndpointOptions<operations, 'list_admission_languages'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'list_admission_languages'>>;
+}): Promise<LanguageCollection>;
 export async function list({ 
   header,
   ...rest
 }: EndpointOptions<operations, 'list_admission_languages'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'list_admission_languages'>>;
+}): Promise<LanguageExpandedCollection>;
 export async function list({ 
   header,
   ...rest
-}: EndpointOptions<operations, 'list_admission_languages'>): Promise<LanguageCollection> {
-  const collection: LanguageCollection = [];
+}: EndpointOptions<operations, 'list_admission_languages'>): Promise<LanguageCollection|LanguageExpandedCollection> {
+  const collection = [];
   let page = !!header && header['X-Page-Number'] ?
     header['X-Page-Number'] :
     1;
@@ -67,5 +66,5 @@ export async function list({
     page++;
     done = data.length < page_size;
   } while (!done);
-  return collection;
+  return collection as LanguageCollection|LanguageExpandedCollection;
 }

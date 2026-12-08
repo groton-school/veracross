@@ -10,9 +10,8 @@ import {
 
 export const READ_SCOPE = 'admission.config.years:read';
 
-export type ConfigurationYear =
-  | ResponseData<operations, 'read_admission_configuration_years'>
-  | ResponseDataValuesExpanded<operations, 'read_admission_configuration_years'>;
+export type ConfigurationYear = ResponseData<operations, 'read_admission_configuration_years'>;
+export type ConfigurationYearExpanded = ResponseDataValuesExpanded<operations, 'read_admission_configuration_years'>;
 
 /** Read Admission: Configuration - Years */
 export async function read({ 
@@ -20,17 +19,17 @@ export async function read({
   ...rest
 }: EndpointOptions<operations, 'read_admission_configuration_years'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'read_admission_configuration_years'> | undefined>;
+}): Promise<ConfigurationYear | undefined>;
 export async function read({ 
   id, 
   ...rest
 }: EndpointOptions<operations, 'read_admission_configuration_years'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'read_admission_configuration_years'> | undefined>;
+}): Promise<ConfigurationYearExpanded | undefined>;
 export async function read({ 
   id, 
   ...rest
-}: EndpointOptions<operations, 'read_admission_configuration_years'>): Promise<ConfigurationYear | undefined> {
+}: EndpointOptions<operations, 'read_admission_configuration_years'>): Promise<ConfigurationYear|ConfigurationYearExpanded|undefined> {
   const { data: body, error } = await client().GET('/admission/config/years/{id}', {
     params: { path: { id,  }, ...rest }
   });

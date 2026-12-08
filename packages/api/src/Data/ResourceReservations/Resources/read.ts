@@ -10,9 +10,8 @@ import {
 
 export const READ_SCOPE = 'resource_reservations.resources:read';
 
-export type Resource =
-  | ResponseData<operations, 'read_resource_reservations_resources'>
-  | ResponseDataValuesExpanded<operations, 'read_resource_reservations_resources'>;
+export type Resource = ResponseData<operations, 'read_resource_reservations_resources'>;
+export type ResourceExpanded = ResponseDataValuesExpanded<operations, 'read_resource_reservations_resources'>;
 
 /** Read Resource Reservations: Resources */
 export async function read({ 
@@ -20,17 +19,17 @@ export async function read({
   ...rest
 }: EndpointOptions<operations, 'read_resource_reservations_resources'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'read_resource_reservations_resources'> | undefined>;
+}): Promise<Resource | undefined>;
 export async function read({ 
   resource_id, 
   ...rest
 }: EndpointOptions<operations, 'read_resource_reservations_resources'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'read_resource_reservations_resources'> | undefined>;
+}): Promise<ResourceExpanded | undefined>;
 export async function read({ 
   resource_id, 
   ...rest
-}: EndpointOptions<operations, 'read_resource_reservations_resources'>): Promise<Resource | undefined> {
+}: EndpointOptions<operations, 'read_resource_reservations_resources'>): Promise<Resource|ResourceExpanded|undefined> {
   const { data: body, error } = await client().GET('/resource_reservations/resources/{resource_id}', {
     params: { path: { resource_id,  }, ...rest }
   });

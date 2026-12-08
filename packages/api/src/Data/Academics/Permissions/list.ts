@@ -10,9 +10,8 @@ import {
 
 export const LIST_SCOPE = 'academics.permissions:list';
 
-export type ClassesPermissionCollection = 
-  | ResponseData<operations, 'list_academics_classes_permissions'>
-  | ResponseDataValuesExpanded<operations, 'list_academics_classes_permissions'>;
+export type ClassesPermissionCollection = ResponseData<operations, 'list_academics_classes_permissions'>;
+export type ClassesPermissionExpandedCollection = ResponseDataValuesExpanded<operations, 'list_academics_classes_permissions'>;
 
 /** List Academics: Classes - Permissions */
 export async function list({ 
@@ -20,18 +19,18 @@ export async function list({
   ...rest
 }: EndpointOptions<operations, 'list_academics_classes_permissions'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'list_academics_classes_permissions'>>;
+}): Promise<ClassesPermissionCollection>;
 export async function list({ 
   header,
   ...rest
 }: EndpointOptions<operations, 'list_academics_classes_permissions'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'list_academics_classes_permissions'>>;
+}): Promise<ClassesPermissionExpandedCollection>;
 export async function list({ 
   header,
   ...rest
-}: EndpointOptions<operations, 'list_academics_classes_permissions'>): Promise<ClassesPermissionCollection> {
-  const collection: ClassesPermissionCollection = [];
+}: EndpointOptions<operations, 'list_academics_classes_permissions'>): Promise<ClassesPermissionCollection|ClassesPermissionExpandedCollection> {
+  const collection = [];
   let page = !!header && header['X-Page-Number'] ?
     header['X-Page-Number'] :
     1;
@@ -67,5 +66,5 @@ export async function list({
     page++;
     done = data.length < page_size;
   } while (!done);
-  return collection;
+  return collection as ClassesPermissionCollection|ClassesPermissionExpandedCollection;
 }

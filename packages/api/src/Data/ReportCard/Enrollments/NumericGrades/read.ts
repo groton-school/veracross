@@ -10,9 +10,8 @@ import {
 
 export const READ_SCOPE = 'report_card.enrollments.numeric_grades:read';
 
-export type NumericGrade =
-  | ResponseData<operations, 'read_report_cards_numeric_grades'>
-  | ResponseDataValuesExpanded<operations, 'read_report_cards_numeric_grades'>;
+export type NumericGrade = ResponseData<operations, 'read_report_cards_numeric_grades'>;
+export type NumericGradeExpanded = ResponseDataValuesExpanded<operations, 'read_report_cards_numeric_grades'>;
 
 /** Read Report Cards: Numeric Grades */
 export async function read({ 
@@ -21,19 +20,19 @@ export async function read({
   ...rest
 }: EndpointOptions<operations, 'read_report_cards_numeric_grades'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'read_report_cards_numeric_grades'> | undefined>;
+}): Promise<NumericGrade | undefined>;
 export async function read({ 
   enrollment_id, 
   id, 
   ...rest
 }: EndpointOptions<operations, 'read_report_cards_numeric_grades'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'read_report_cards_numeric_grades'> | undefined>;
+}): Promise<NumericGradeExpanded | undefined>;
 export async function read({ 
   enrollment_id, 
   id, 
   ...rest
-}: EndpointOptions<operations, 'read_report_cards_numeric_grades'>): Promise<NumericGrade | undefined> {
+}: EndpointOptions<operations, 'read_report_cards_numeric_grades'>): Promise<NumericGrade|NumericGradeExpanded|undefined> {
   const { data: body, error } = await client().GET('/report_card/enrollments/{enrollment_id}/numeric_grades/{id}', {
     params: { path: { enrollment_id, id,  }, ...rest }
   });

@@ -10,9 +10,8 @@ import {
 
 export const LIST_SCOPE = 'news:list';
 
-export type ListNewCollection = 
-  | ResponseData<operations, 'list_news'>
-  | ResponseDataValuesExpanded<operations, 'list_news'>;
+export type ListNewCollection = ResponseData<operations, 'list_news'>;
+export type ListNewExpandedCollection = ResponseDataValuesExpanded<operations, 'list_news'>;
 
 /** List News */
 export async function list({ 
@@ -20,18 +19,18 @@ export async function list({
   ...rest
 }: EndpointOptions<operations, 'list_news'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'list_news'>>;
+}): Promise<ListNewCollection>;
 export async function list({ 
   header,
   ...rest
 }: EndpointOptions<operations, 'list_news'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'list_news'>>;
+}): Promise<ListNewExpandedCollection>;
 export async function list({ 
   header,
   ...rest
-}: EndpointOptions<operations, 'list_news'>): Promise<ListNewCollection> {
-  const collection: ListNewCollection = [];
+}: EndpointOptions<operations, 'list_news'>): Promise<ListNewCollection|ListNewExpandedCollection> {
+  const collection = [];
   let page = !!header && header['X-Page-Number'] ?
     header['X-Page-Number'] :
     1;
@@ -67,5 +66,5 @@ export async function list({
     page++;
     done = data.length < page_size;
   } while (!done);
-  return collection;
+  return collection as ListNewCollection|ListNewExpandedCollection;
 }

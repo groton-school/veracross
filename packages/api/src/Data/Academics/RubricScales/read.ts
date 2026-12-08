@@ -10,9 +10,8 @@ import {
 
 export const READ_SCOPE = 'academics.rubric_scales:read';
 
-export type RubricScale =
-  | ResponseData<operations, 'read_academics_rubric_scales'>
-  | ResponseDataValuesExpanded<operations, 'read_academics_rubric_scales'>;
+export type RubricScale = ResponseData<operations, 'read_academics_rubric_scales'>;
+export type RubricScaleExpanded = ResponseDataValuesExpanded<operations, 'read_academics_rubric_scales'>;
 
 /** Read Academics: Rubric Scales */
 export async function read({ 
@@ -20,17 +19,17 @@ export async function read({
   ...rest
 }: EndpointOptions<operations, 'read_academics_rubric_scales'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'read_academics_rubric_scales'> | undefined>;
+}): Promise<RubricScale | undefined>;
 export async function read({ 
   id, 
   ...rest
 }: EndpointOptions<operations, 'read_academics_rubric_scales'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'read_academics_rubric_scales'> | undefined>;
+}): Promise<RubricScaleExpanded | undefined>;
 export async function read({ 
   id, 
   ...rest
-}: EndpointOptions<operations, 'read_academics_rubric_scales'>): Promise<RubricScale | undefined> {
+}: EndpointOptions<operations, 'read_academics_rubric_scales'>): Promise<RubricScale|RubricScaleExpanded|undefined> {
   const { data: body, error } = await client().GET('/academics/rubric_scales/{id}', {
     params: { path: { id,  }, ...rest }
   });

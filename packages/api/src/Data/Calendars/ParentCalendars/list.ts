@@ -10,9 +10,8 @@ import {
 
 export const LIST_SCOPE = 'calendars.parent_calendars:list';
 
-export type ParentCalendarCollection = 
-  | ResponseData<operations, 'list_calendars_parent_calendars'>
-  | ResponseDataValuesExpanded<operations, 'list_calendars_parent_calendars'>;
+export type ParentCalendarCollection = ResponseData<operations, 'list_calendars_parent_calendars'>;
+export type ParentCalendarExpandedCollection = ResponseDataValuesExpanded<operations, 'list_calendars_parent_calendars'>;
 
 /** List Calendars: Parent Calendars */
 export async function list({ 
@@ -21,20 +20,20 @@ export async function list({
   ...rest
 }: EndpointOptions<operations, 'list_calendars_parent_calendars'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'list_calendars_parent_calendars'>>;
+}): Promise<ParentCalendarCollection>;
 export async function list({ 
   parent_id, 
   header,
   ...rest
 }: EndpointOptions<operations, 'list_calendars_parent_calendars'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'list_calendars_parent_calendars'>>;
+}): Promise<ParentCalendarExpandedCollection>;
 export async function list({ 
   parent_id, 
   header,
   ...rest
-}: EndpointOptions<operations, 'list_calendars_parent_calendars'>): Promise<ParentCalendarCollection> {
-  const collection: ParentCalendarCollection = [];
+}: EndpointOptions<operations, 'list_calendars_parent_calendars'>): Promise<ParentCalendarCollection|ParentCalendarExpandedCollection> {
+  const collection = [];
   let page = !!header && header['X-Page-Number'] ?
     header['X-Page-Number'] :
     1;
@@ -71,5 +70,5 @@ export async function list({
     page++;
     done = data.length < page_size;
   } while (!done);
-  return collection;
+  return collection as ParentCalendarCollection|ParentCalendarExpandedCollection;
 }

@@ -10,9 +10,8 @@ import {
 
 export const LIST_SCOPE = 'resource_reservations.resources:list';
 
-export type ResourceCollection = 
-  | ResponseData<operations, 'list_resource_reservations_resources'>
-  | ResponseDataValuesExpanded<operations, 'list_resource_reservations_resources'>;
+export type ResourceCollection = ResponseData<operations, 'list_resource_reservations_resources'>;
+export type ResourceExpandedCollection = ResponseDataValuesExpanded<operations, 'list_resource_reservations_resources'>;
 
 /** List Resource Reservations: Resources */
 export async function list({ 
@@ -20,18 +19,18 @@ export async function list({
   ...rest
 }: EndpointOptions<operations, 'list_resource_reservations_resources'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'list_resource_reservations_resources'>>;
+}): Promise<ResourceCollection>;
 export async function list({ 
   header,
   ...rest
 }: EndpointOptions<operations, 'list_resource_reservations_resources'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'list_resource_reservations_resources'>>;
+}): Promise<ResourceExpandedCollection>;
 export async function list({ 
   header,
   ...rest
-}: EndpointOptions<operations, 'list_resource_reservations_resources'>): Promise<ResourceCollection> {
-  const collection: ResourceCollection = [];
+}: EndpointOptions<operations, 'list_resource_reservations_resources'>): Promise<ResourceCollection|ResourceExpandedCollection> {
+  const collection = [];
   let page = !!header && header['X-Page-Number'] ?
     header['X-Page-Number'] :
     1;
@@ -67,5 +66,5 @@ export async function list({
     page++;
     done = data.length < page_size;
   } while (!done);
-  return collection;
+  return collection as ResourceCollection|ResourceExpandedCollection;
 }

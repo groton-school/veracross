@@ -10,9 +10,8 @@ import {
 
 export const READ_SCOPE = 'athletics.teams:read';
 
-export type Team =
-  | ResponseData<operations, 'read_athletics_teams'>
-  | ResponseDataValuesExpanded<operations, 'read_athletics_teams'>;
+export type Team = ResponseData<operations, 'read_athletics_teams'>;
+export type TeamExpanded = ResponseDataValuesExpanded<operations, 'read_athletics_teams'>;
 
 /** Read Athletics: Teams */
 export async function read({ 
@@ -20,17 +19,17 @@ export async function read({
   ...rest
 }: EndpointOptions<operations, 'read_athletics_teams'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'read_athletics_teams'> | undefined>;
+}): Promise<Team | undefined>;
 export async function read({ 
   id, 
   ...rest
 }: EndpointOptions<operations, 'read_athletics_teams'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'read_athletics_teams'> | undefined>;
+}): Promise<TeamExpanded | undefined>;
 export async function read({ 
   id, 
   ...rest
-}: EndpointOptions<operations, 'read_athletics_teams'>): Promise<Team | undefined> {
+}: EndpointOptions<operations, 'read_athletics_teams'>): Promise<Team|TeamExpanded|undefined> {
   const { data: body, error } = await client().GET('/athletics/teams/{id}', {
     params: { path: { id,  }, ...rest }
   });

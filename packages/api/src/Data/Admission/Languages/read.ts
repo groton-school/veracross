@@ -10,9 +10,8 @@ import {
 
 export const READ_SCOPE = 'admission.languages:read';
 
-export type Language =
-  | ResponseData<operations, 'read_admission_languages'>
-  | ResponseDataValuesExpanded<operations, 'read_admission_languages'>;
+export type Language = ResponseData<operations, 'read_admission_languages'>;
+export type LanguageExpanded = ResponseDataValuesExpanded<operations, 'read_admission_languages'>;
 
 /** Read Admission: Languages */
 export async function read({ 
@@ -20,17 +19,17 @@ export async function read({
   ...rest
 }: EndpointOptions<operations, 'read_admission_languages'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'read_admission_languages'> | undefined>;
+}): Promise<Language | undefined>;
 export async function read({ 
   id, 
   ...rest
 }: EndpointOptions<operations, 'read_admission_languages'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'read_admission_languages'> | undefined>;
+}): Promise<LanguageExpanded | undefined>;
 export async function read({ 
   id, 
   ...rest
-}: EndpointOptions<operations, 'read_admission_languages'>): Promise<Language | undefined> {
+}: EndpointOptions<operations, 'read_admission_languages'>): Promise<Language|LanguageExpanded|undefined> {
   const { data: body, error } = await client().GET('/admission/languages/{id}', {
     params: { path: { id,  }, ...rest }
   });

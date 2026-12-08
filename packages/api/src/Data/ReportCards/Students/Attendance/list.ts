@@ -10,9 +10,8 @@ import {
 
 export const LIST_SCOPE = 'report_cards.students.attendance:list';
 
-export type DailyAttendanceCollection = 
-  | ResponseData<operations, 'list_report_cards_daily_attendance'>
-  | ResponseDataValuesExpanded<operations, 'list_report_cards_daily_attendance'>;
+export type DailyAttendanceCollection = ResponseData<operations, 'list_report_cards_daily_attendance'>;
+export type DailyAttendanceExpandedCollection = ResponseDataValuesExpanded<operations, 'list_report_cards_daily_attendance'>;
 
 /** List Report Cards: Daily Attendance */
 export async function list({ 
@@ -21,20 +20,20 @@ export async function list({
   ...rest
 }: EndpointOptions<operations, 'list_report_cards_daily_attendance'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'list_report_cards_daily_attendance'>>;
+}): Promise<DailyAttendanceCollection>;
 export async function list({ 
   person_id, 
   header,
   ...rest
 }: EndpointOptions<operations, 'list_report_cards_daily_attendance'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'list_report_cards_daily_attendance'>>;
+}): Promise<DailyAttendanceExpandedCollection>;
 export async function list({ 
   person_id, 
   header,
   ...rest
-}: EndpointOptions<operations, 'list_report_cards_daily_attendance'>): Promise<DailyAttendanceCollection> {
-  const collection: DailyAttendanceCollection = [];
+}: EndpointOptions<operations, 'list_report_cards_daily_attendance'>): Promise<DailyAttendanceCollection|DailyAttendanceExpandedCollection> {
+  const collection = [];
   let page = !!header && header['X-Page-Number'] ?
     header['X-Page-Number'] :
     1;
@@ -71,5 +70,5 @@ export async function list({
     page++;
     done = data.length < page_size;
   } while (!done);
-  return collection;
+  return collection as DailyAttendanceCollection|DailyAttendanceExpandedCollection;
 }

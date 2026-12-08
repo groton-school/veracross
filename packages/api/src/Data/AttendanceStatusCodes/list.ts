@@ -10,9 +10,8 @@ import {
 
 export const LIST_SCOPE = 'attendance_status_codes:list';
 
-export type ListAttendanceStatusCodeCollection = 
-  | ResponseData<operations, 'list_attendance_status_codes'>
-  | ResponseDataValuesExpanded<operations, 'list_attendance_status_codes'>;
+export type ListAttendanceStatusCodeCollection = ResponseData<operations, 'list_attendance_status_codes'>;
+export type ListAttendanceStatusCodeExpandedCollection = ResponseDataValuesExpanded<operations, 'list_attendance_status_codes'>;
 
 /** List Attendance Status Codes */
 export async function list({ 
@@ -20,18 +19,18 @@ export async function list({
   ...rest
 }: EndpointOptions<operations, 'list_attendance_status_codes'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'list_attendance_status_codes'>>;
+}): Promise<ListAttendanceStatusCodeCollection>;
 export async function list({ 
   header,
   ...rest
 }: EndpointOptions<operations, 'list_attendance_status_codes'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'list_attendance_status_codes'>>;
+}): Promise<ListAttendanceStatusCodeExpandedCollection>;
 export async function list({ 
   header,
   ...rest
-}: EndpointOptions<operations, 'list_attendance_status_codes'>): Promise<ListAttendanceStatusCodeCollection> {
-  const collection: ListAttendanceStatusCodeCollection = [];
+}: EndpointOptions<operations, 'list_attendance_status_codes'>): Promise<ListAttendanceStatusCodeCollection|ListAttendanceStatusCodeExpandedCollection> {
+  const collection = [];
   let page = !!header && header['X-Page-Number'] ?
     header['X-Page-Number'] :
     1;
@@ -67,5 +66,5 @@ export async function list({
     page++;
     done = data.length < page_size;
   } while (!done);
-  return collection;
+  return collection as ListAttendanceStatusCodeCollection|ListAttendanceStatusCodeExpandedCollection;
 }

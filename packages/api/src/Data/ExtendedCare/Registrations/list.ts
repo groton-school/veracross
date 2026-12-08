@@ -10,9 +10,8 @@ import {
 
 export const LIST_SCOPE = 'extended_care.registrations:list';
 
-export type RegistrationCollection = 
-  | ResponseData<operations, 'list_extended_care_registrations'>
-  | ResponseDataValuesExpanded<operations, 'list_extended_care_registrations'>;
+export type RegistrationCollection = ResponseData<operations, 'list_extended_care_registrations'>;
+export type RegistrationExpandedCollection = ResponseDataValuesExpanded<operations, 'list_extended_care_registrations'>;
 
 /** List Extended Care: Registrations */
 export async function list({ 
@@ -20,18 +19,18 @@ export async function list({
   ...rest
 }: EndpointOptions<operations, 'list_extended_care_registrations'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'list_extended_care_registrations'>>;
+}): Promise<RegistrationCollection>;
 export async function list({ 
   header,
   ...rest
 }: EndpointOptions<operations, 'list_extended_care_registrations'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'list_extended_care_registrations'>>;
+}): Promise<RegistrationExpandedCollection>;
 export async function list({ 
   header,
   ...rest
-}: EndpointOptions<operations, 'list_extended_care_registrations'>): Promise<RegistrationCollection> {
-  const collection: RegistrationCollection = [];
+}: EndpointOptions<operations, 'list_extended_care_registrations'>): Promise<RegistrationCollection|RegistrationExpandedCollection> {
+  const collection = [];
   let page = !!header && header['X-Page-Number'] ?
     header['X-Page-Number'] :
     1;
@@ -67,5 +66,5 @@ export async function list({
     page++;
     done = data.length < page_size;
   } while (!done);
-  return collection;
+  return collection as RegistrationCollection|RegistrationExpandedCollection;
 }

@@ -10,9 +10,8 @@ import {
 
 export const READ_SCOPE = 'person_profile_codes:read';
 
-export type ReadPersonProfileCode =
-  | ResponseData<operations, 'read_person_profile_codes'>
-  | ResponseDataValuesExpanded<operations, 'read_person_profile_codes'>;
+export type ReadPersonProfileCode = ResponseData<operations, 'read_person_profile_codes'>;
+export type ReadPersonProfileCodeExpanded = ResponseDataValuesExpanded<operations, 'read_person_profile_codes'>;
 
 /** Read Person Profile Codes */
 export async function read({ 
@@ -20,17 +19,17 @@ export async function read({
   ...rest
 }: EndpointOptions<operations, 'read_person_profile_codes'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'read_person_profile_codes'> | undefined>;
+}): Promise<ReadPersonProfileCode | undefined>;
 export async function read({ 
   id, 
   ...rest
 }: EndpointOptions<operations, 'read_person_profile_codes'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'read_person_profile_codes'> | undefined>;
+}): Promise<ReadPersonProfileCodeExpanded | undefined>;
 export async function read({ 
   id, 
   ...rest
-}: EndpointOptions<operations, 'read_person_profile_codes'>): Promise<ReadPersonProfileCode | undefined> {
+}: EndpointOptions<operations, 'read_person_profile_codes'>): Promise<ReadPersonProfileCode|ReadPersonProfileCodeExpanded|undefined> {
   const { data: body, error } = await client().GET('/person_profile_codes/{id}', {
     params: { path: { id,  }, ...rest }
   });

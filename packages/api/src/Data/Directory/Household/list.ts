@@ -10,9 +10,8 @@ import {
 
 export const LIST_SCOPE = 'directory.household:list';
 
-export type HouseholdCollection = 
-  | ResponseData<operations, 'list_directory_household'>
-  | ResponseDataValuesExpanded<operations, 'list_directory_household'>;
+export type HouseholdCollection = ResponseData<operations, 'list_directory_household'>;
+export type HouseholdExpandedCollection = ResponseDataValuesExpanded<operations, 'list_directory_household'>;
 
 /** List Directory: Household */
 export async function list({ 
@@ -20,18 +19,18 @@ export async function list({
   ...rest
 }: EndpointOptions<operations, 'list_directory_household'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'list_directory_household'>>;
+}): Promise<HouseholdCollection>;
 export async function list({ 
   header,
   ...rest
 }: EndpointOptions<operations, 'list_directory_household'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'list_directory_household'>>;
+}): Promise<HouseholdExpandedCollection>;
 export async function list({ 
   header,
   ...rest
-}: EndpointOptions<operations, 'list_directory_household'>): Promise<HouseholdCollection> {
-  const collection: HouseholdCollection = [];
+}: EndpointOptions<operations, 'list_directory_household'>): Promise<HouseholdCollection|HouseholdExpandedCollection> {
+  const collection = [];
   let page = !!header && header['X-Page-Number'] ?
     header['X-Page-Number'] :
     1;
@@ -67,5 +66,5 @@ export async function list({
     page++;
     done = data.length < page_size;
   } while (!done);
-  return collection;
+  return collection as HouseholdCollection|HouseholdExpandedCollection;
 }

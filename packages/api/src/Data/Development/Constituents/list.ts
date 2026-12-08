@@ -10,9 +10,8 @@ import {
 
 export const LIST_SCOPE = 'development.constituents:list';
 
-export type ConstituentCollection = 
-  | ResponseData<operations, 'list_development_constituents'>
-  | ResponseDataValuesExpanded<operations, 'list_development_constituents'>;
+export type ConstituentCollection = ResponseData<operations, 'list_development_constituents'>;
+export type ConstituentExpandedCollection = ResponseDataValuesExpanded<operations, 'list_development_constituents'>;
 
 /** List Development: Constituents */
 export async function list({ 
@@ -20,18 +19,18 @@ export async function list({
   ...rest
 }: EndpointOptions<operations, 'list_development_constituents'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'list_development_constituents'>>;
+}): Promise<ConstituentCollection>;
 export async function list({ 
   header,
   ...rest
 }: EndpointOptions<operations, 'list_development_constituents'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'list_development_constituents'>>;
+}): Promise<ConstituentExpandedCollection>;
 export async function list({ 
   header,
   ...rest
-}: EndpointOptions<operations, 'list_development_constituents'>): Promise<ConstituentCollection> {
-  const collection: ConstituentCollection = [];
+}: EndpointOptions<operations, 'list_development_constituents'>): Promise<ConstituentCollection|ConstituentExpandedCollection> {
+  const collection = [];
   let page = !!header && header['X-Page-Number'] ?
     header['X-Page-Number'] :
     1;
@@ -67,5 +66,5 @@ export async function list({
     page++;
     done = data.length < page_size;
   } while (!done);
-  return collection;
+  return collection as ConstituentCollection|ConstituentExpandedCollection;
 }

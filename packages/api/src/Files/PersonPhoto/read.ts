@@ -10,9 +10,8 @@ import {
 
 export const READ_SCOPE = 'files:person_photo:read';
 
-export type ReadPersonPhoto =
-  | ResponseData<operations, 'read_person_photo'>
-  | ResponseDataValuesExpanded<operations, 'read_person_photo'>;
+export type ReadPersonPhoto = ResponseData<operations, 'read_person_photo'>;
+export type ReadPersonPhotoExpanded = ResponseDataValuesExpanded<operations, 'read_person_photo'>;
 
 /** Read Person Photo */
 export async function read({ 
@@ -20,17 +19,17 @@ export async function read({
   ...rest
 }: EndpointOptions<operations, 'read_person_photo'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'read_person_photo'> | undefined>;
+}): Promise<ReadPersonPhoto | undefined>;
 export async function read({ 
   id, 
   ...rest
 }: EndpointOptions<operations, 'read_person_photo'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'read_person_photo'> | undefined>;
+}): Promise<ReadPersonPhotoExpanded | undefined>;
 export async function read({ 
   id, 
   ...rest
-}: EndpointOptions<operations, 'read_person_photo'>): Promise<ReadPersonPhoto | undefined> {
+}: EndpointOptions<operations, 'read_person_photo'>): Promise<ReadPersonPhoto|ReadPersonPhotoExpanded|undefined> {
   const { data: body, error } = await client().GET('/person_photo/{id}', {
     params: { path: { id,  }, ...rest }
   });

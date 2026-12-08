@@ -10,9 +10,8 @@ import {
 
 export const READ_SCOPE = 'academics.config.blocks:read';
 
-export type ConfigurationBlocksPeriod =
-  | ResponseData<operations, 'read_academics_configuration_blocks_periods'>
-  | ResponseDataValuesExpanded<operations, 'read_academics_configuration_blocks_periods'>;
+export type ConfigurationBlocksPeriod = ResponseData<operations, 'read_academics_configuration_blocks_periods'>;
+export type ConfigurationBlocksPeriodExpanded = ResponseDataValuesExpanded<operations, 'read_academics_configuration_blocks_periods'>;
 
 /** Read Academics: Configuration - Blocks/Periods */
 export async function read({ 
@@ -20,17 +19,17 @@ export async function read({
   ...rest
 }: EndpointOptions<operations, 'read_academics_configuration_blocks_periods'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'read_academics_configuration_blocks_periods'> | undefined>;
+}): Promise<ConfigurationBlocksPeriod | undefined>;
 export async function read({ 
   id, 
   ...rest
 }: EndpointOptions<operations, 'read_academics_configuration_blocks_periods'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'read_academics_configuration_blocks_periods'> | undefined>;
+}): Promise<ConfigurationBlocksPeriodExpanded | undefined>;
 export async function read({ 
   id, 
   ...rest
-}: EndpointOptions<operations, 'read_academics_configuration_blocks_periods'>): Promise<ConfigurationBlocksPeriod | undefined> {
+}: EndpointOptions<operations, 'read_academics_configuration_blocks_periods'>): Promise<ConfigurationBlocksPeriod|ConfigurationBlocksPeriodExpanded|undefined> {
   const { data: body, error } = await client().GET('/academics/config/blocks/{id}', {
     params: { path: { id,  }, ...rest }
   });

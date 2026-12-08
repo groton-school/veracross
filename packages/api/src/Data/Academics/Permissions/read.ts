@@ -10,9 +10,8 @@ import {
 
 export const READ_SCOPE = 'academics.permissions:read';
 
-export type ClassesPermission =
-  | ResponseData<operations, 'read_academics_classes_permissions'>
-  | ResponseDataValuesExpanded<operations, 'read_academics_classes_permissions'>;
+export type ClassesPermission = ResponseData<operations, 'read_academics_classes_permissions'>;
+export type ClassesPermissionExpanded = ResponseDataValuesExpanded<operations, 'read_academics_classes_permissions'>;
 
 /** Read Academics: Classes - Permissions */
 export async function read({ 
@@ -20,17 +19,17 @@ export async function read({
   ...rest
 }: EndpointOptions<operations, 'read_academics_classes_permissions'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'read_academics_classes_permissions'> | undefined>;
+}): Promise<ClassesPermission | undefined>;
 export async function read({ 
   id, 
   ...rest
 }: EndpointOptions<operations, 'read_academics_classes_permissions'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'read_academics_classes_permissions'> | undefined>;
+}): Promise<ClassesPermissionExpanded | undefined>;
 export async function read({ 
   id, 
   ...rest
-}: EndpointOptions<operations, 'read_academics_classes_permissions'>): Promise<ClassesPermission | undefined> {
+}: EndpointOptions<operations, 'read_academics_classes_permissions'>): Promise<ClassesPermission|ClassesPermissionExpanded|undefined> {
   const { data: body, error } = await client().GET('/academics/permissions/{id}', {
     params: { path: { id,  }, ...rest }
   });

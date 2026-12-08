@@ -10,9 +10,8 @@ import {
 
 export const READ_SCOPE = 'standardized_tests.score_types:read';
 
-export type ScoreType =
-  | ResponseData<operations, 'read_standardized_tests_score_types'>
-  | ResponseDataValuesExpanded<operations, 'read_standardized_tests_score_types'>;
+export type ScoreType = ResponseData<operations, 'read_standardized_tests_score_types'>;
+export type ScoreTypeExpanded = ResponseDataValuesExpanded<operations, 'read_standardized_tests_score_types'>;
 
 /** Read Standardized Tests: Score Types */
 export async function read({ 
@@ -20,17 +19,17 @@ export async function read({
   ...rest
 }: EndpointOptions<operations, 'read_standardized_tests_score_types'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'read_standardized_tests_score_types'> | undefined>;
+}): Promise<ScoreType | undefined>;
 export async function read({ 
   id, 
   ...rest
 }: EndpointOptions<operations, 'read_standardized_tests_score_types'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'read_standardized_tests_score_types'> | undefined>;
+}): Promise<ScoreTypeExpanded | undefined>;
 export async function read({ 
   id, 
   ...rest
-}: EndpointOptions<operations, 'read_standardized_tests_score_types'>): Promise<ScoreType | undefined> {
+}: EndpointOptions<operations, 'read_standardized_tests_score_types'>): Promise<ScoreType|ScoreTypeExpanded|undefined> {
   const { data: body, error } = await client().GET('/standardized_tests/score_types/{id}', {
     params: { path: { id,  }, ...rest }
   });

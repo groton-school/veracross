@@ -10,9 +10,8 @@ import {
 
 export const READ_SCOPE = 'files:applicant_file:read';
 
-export type ApplicantFile =
-  | ResponseData<operations, 'read_admissions_applicant_files'>
-  | ResponseDataValuesExpanded<operations, 'read_admissions_applicant_files'>;
+export type ApplicantFile = ResponseData<operations, 'read_admissions_applicant_files'>;
+export type ApplicantFileExpanded = ResponseDataValuesExpanded<operations, 'read_admissions_applicant_files'>;
 
 /** Read Admissions: Applicant Files */
 export async function read({ 
@@ -20,17 +19,17 @@ export async function read({
   ...rest
 }: EndpointOptions<operations, 'read_admissions_applicant_files'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'read_admissions_applicant_files'> | undefined>;
+}): Promise<ApplicantFile | undefined>;
 export async function read({ 
   id, 
   ...rest
 }: EndpointOptions<operations, 'read_admissions_applicant_files'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'read_admissions_applicant_files'> | undefined>;
+}): Promise<ApplicantFileExpanded | undefined>;
 export async function read({ 
   id, 
   ...rest
-}: EndpointOptions<operations, 'read_admissions_applicant_files'>): Promise<ApplicantFile | undefined> {
+}: EndpointOptions<operations, 'read_admissions_applicant_files'>): Promise<ApplicantFile|ApplicantFileExpanded|undefined> {
   const { data: body, error } = await client().GET('/applicant_file/{id}', {
     params: { path: { id,  }, ...rest }
   });

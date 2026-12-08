@@ -10,9 +10,8 @@ import {
 
 export const READ_SCOPE = 'athletics.rosters:read';
 
-export type Roster =
-  | ResponseData<operations, 'read_athletics_rosters'>
-  | ResponseDataValuesExpanded<operations, 'read_athletics_rosters'>;
+export type Roster = ResponseData<operations, 'read_athletics_rosters'>;
+export type RosterExpanded = ResponseDataValuesExpanded<operations, 'read_athletics_rosters'>;
 
 /** Read Athletics: Rosters */
 export async function read({ 
@@ -20,17 +19,17 @@ export async function read({
   ...rest
 }: EndpointOptions<operations, 'read_athletics_rosters'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'read_athletics_rosters'> | undefined>;
+}): Promise<Roster | undefined>;
 export async function read({ 
   id, 
   ...rest
 }: EndpointOptions<operations, 'read_athletics_rosters'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'read_athletics_rosters'> | undefined>;
+}): Promise<RosterExpanded | undefined>;
 export async function read({ 
   id, 
   ...rest
-}: EndpointOptions<operations, 'read_athletics_rosters'>): Promise<Roster | undefined> {
+}: EndpointOptions<operations, 'read_athletics_rosters'>): Promise<Roster|RosterExpanded|undefined> {
   const { data: body, error } = await client().GET('/athletics/rosters/{id}', {
     params: { path: { id,  }, ...rest }
   });

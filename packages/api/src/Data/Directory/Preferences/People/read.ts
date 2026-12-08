@@ -10,9 +10,8 @@ import {
 
 export const READ_SCOPE = 'directory.preferences.people:read';
 
-export type Person =
-  | ResponseData<operations, 'read_directory_preferences_person'>
-  | ResponseDataValuesExpanded<operations, 'read_directory_preferences_person'>;
+export type Person = ResponseData<operations, 'read_directory_preferences_person'>;
+export type PersonExpanded = ResponseDataValuesExpanded<operations, 'read_directory_preferences_person'>;
 
 /** Read Directory Preferences: Person */
 export async function read({ 
@@ -20,17 +19,17 @@ export async function read({
   ...rest
 }: EndpointOptions<operations, 'read_directory_preferences_person'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'read_directory_preferences_person'> | undefined>;
+}): Promise<Person | undefined>;
 export async function read({ 
   id, 
   ...rest
 }: EndpointOptions<operations, 'read_directory_preferences_person'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'read_directory_preferences_person'> | undefined>;
+}): Promise<PersonExpanded | undefined>;
 export async function read({ 
   id, 
   ...rest
-}: EndpointOptions<operations, 'read_directory_preferences_person'>): Promise<Person | undefined> {
+}: EndpointOptions<operations, 'read_directory_preferences_person'>): Promise<Person|PersonExpanded|undefined> {
   const { data: body, error } = await client().GET('/directory/preferences/people/{id}', {
     params: { path: { id,  }, ...rest }
   });

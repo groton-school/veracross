@@ -10,9 +10,8 @@ import {
 
 export const LIST_SCOPE = 'admission.relatives.relationships:list';
 
-export type RelativeRelationshipCollection = 
-  | ResponseData<operations, 'list_admission_relative_relationships'>
-  | ResponseDataValuesExpanded<operations, 'list_admission_relative_relationships'>;
+export type RelativeRelationshipCollection = ResponseData<operations, 'list_admission_relative_relationships'>;
+export type RelativeRelationshipExpandedCollection = ResponseDataValuesExpanded<operations, 'list_admission_relative_relationships'>;
 
 /** List Admission: Relative Relationships */
 export async function list({ 
@@ -21,20 +20,20 @@ export async function list({
   ...rest
 }: EndpointOptions<operations, 'list_admission_relative_relationships'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'list_admission_relative_relationships'>>;
+}): Promise<RelativeRelationshipCollection>;
 export async function list({ 
   relative_id, 
   header,
   ...rest
 }: EndpointOptions<operations, 'list_admission_relative_relationships'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'list_admission_relative_relationships'>>;
+}): Promise<RelativeRelationshipExpandedCollection>;
 export async function list({ 
   relative_id, 
   header,
   ...rest
-}: EndpointOptions<operations, 'list_admission_relative_relationships'>): Promise<RelativeRelationshipCollection> {
-  const collection: RelativeRelationshipCollection = [];
+}: EndpointOptions<operations, 'list_admission_relative_relationships'>): Promise<RelativeRelationshipCollection|RelativeRelationshipExpandedCollection> {
+  const collection = [];
   let page = !!header && header['X-Page-Number'] ?
     header['X-Page-Number'] :
     1;
@@ -71,5 +70,5 @@ export async function list({
     page++;
     done = data.length < page_size;
   } while (!done);
-  return collection;
+  return collection as RelativeRelationshipCollection|RelativeRelationshipExpandedCollection;
 }

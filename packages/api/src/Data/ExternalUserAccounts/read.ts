@@ -10,9 +10,8 @@ import {
 
 export const READ_SCOPE = 'external_user_accounts:read';
 
-export type ReadExternalUserAccount =
-  | ResponseData<operations, 'read_external_user_accounts'>
-  | ResponseDataValuesExpanded<operations, 'read_external_user_accounts'>;
+export type ReadExternalUserAccount = ResponseData<operations, 'read_external_user_accounts'>;
+export type ReadExternalUserAccountExpanded = ResponseDataValuesExpanded<operations, 'read_external_user_accounts'>;
 
 /** Read External User Accounts */
 export async function read({ 
@@ -20,17 +19,17 @@ export async function read({
   ...rest
 }: EndpointOptions<operations, 'read_external_user_accounts'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'read_external_user_accounts'> | undefined>;
+}): Promise<ReadExternalUserAccount | undefined>;
 export async function read({ 
   id, 
   ...rest
 }: EndpointOptions<operations, 'read_external_user_accounts'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'read_external_user_accounts'> | undefined>;
+}): Promise<ReadExternalUserAccountExpanded | undefined>;
 export async function read({ 
   id, 
   ...rest
-}: EndpointOptions<operations, 'read_external_user_accounts'>): Promise<ReadExternalUserAccount | undefined> {
+}: EndpointOptions<operations, 'read_external_user_accounts'>): Promise<ReadExternalUserAccount|ReadExternalUserAccountExpanded|undefined> {
   const { data: body, error } = await client().GET('/external_user_accounts/{id}', {
     params: { path: { id,  }, ...rest }
   });

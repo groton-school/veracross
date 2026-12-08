@@ -10,9 +10,8 @@ import {
 
 export const LIST_SCOPE = 'admission.applications:list';
 
-export type ApplicationCollection = 
-  | ResponseData<operations, 'list_admission_applications'>
-  | ResponseDataValuesExpanded<operations, 'list_admission_applications'>;
+export type ApplicationCollection = ResponseData<operations, 'list_admission_applications'>;
+export type ApplicationExpandedCollection = ResponseDataValuesExpanded<operations, 'list_admission_applications'>;
 
 /** List Admission: Applications */
 export async function list({ 
@@ -20,18 +19,18 @@ export async function list({
   ...rest
 }: EndpointOptions<operations, 'list_admission_applications'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'list_admission_applications'>>;
+}): Promise<ApplicationCollection>;
 export async function list({ 
   header,
   ...rest
 }: EndpointOptions<operations, 'list_admission_applications'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'list_admission_applications'>>;
+}): Promise<ApplicationExpandedCollection>;
 export async function list({ 
   header,
   ...rest
-}: EndpointOptions<operations, 'list_admission_applications'>): Promise<ApplicationCollection> {
-  const collection: ApplicationCollection = [];
+}: EndpointOptions<operations, 'list_admission_applications'>): Promise<ApplicationCollection|ApplicationExpandedCollection> {
+  const collection = [];
   let page = !!header && header['X-Page-Number'] ?
     header['X-Page-Number'] :
     1;
@@ -67,5 +66,5 @@ export async function list({
     page++;
     done = data.length < page_size;
   } while (!done);
-  return collection;
+  return collection as ApplicationCollection|ApplicationExpandedCollection;
 }

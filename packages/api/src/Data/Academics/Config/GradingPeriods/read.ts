@@ -10,9 +10,8 @@ import {
 
 export const READ_SCOPE = 'academics.config.grading_periods:read';
 
-export type GradingPeriod =
-  | ResponseData<operations, 'read_academics_grading_periods'>
-  | ResponseDataValuesExpanded<operations, 'read_academics_grading_periods'>;
+export type GradingPeriod = ResponseData<operations, 'read_academics_grading_periods'>;
+export type GradingPeriodExpanded = ResponseDataValuesExpanded<operations, 'read_academics_grading_periods'>;
 
 /** Read Academics: Grading Periods */
 export async function read({ 
@@ -20,17 +19,17 @@ export async function read({
   ...rest
 }: EndpointOptions<operations, 'read_academics_grading_periods'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'read_academics_grading_periods'> | undefined>;
+}): Promise<GradingPeriod | undefined>;
 export async function read({ 
   id, 
   ...rest
 }: EndpointOptions<operations, 'read_academics_grading_periods'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'read_academics_grading_periods'> | undefined>;
+}): Promise<GradingPeriodExpanded | undefined>;
 export async function read({ 
   id, 
   ...rest
-}: EndpointOptions<operations, 'read_academics_grading_periods'>): Promise<GradingPeriod | undefined> {
+}: EndpointOptions<operations, 'read_academics_grading_periods'>): Promise<GradingPeriod|GradingPeriodExpanded|undefined> {
   const { data: body, error } = await client().GET('/academics/config/grading_periods/{id}', {
     params: { path: { id,  }, ...rest }
   });

@@ -10,9 +10,8 @@ import {
 
 export const LIST_SCOPE = 'event_groups_members:list';
 
-export type ListEventGroupsMemberCollection = 
-  | ResponseData<operations, 'list_event_groups_members'>
-  | ResponseDataValuesExpanded<operations, 'list_event_groups_members'>;
+export type ListEventGroupsMemberCollection = ResponseData<operations, 'list_event_groups_members'>;
+export type ListEventGroupsMemberExpandedCollection = ResponseDataValuesExpanded<operations, 'list_event_groups_members'>;
 
 /** List Event Groups Members */
 export async function list({ 
@@ -20,18 +19,18 @@ export async function list({
   ...rest
 }: EndpointOptions<operations, 'list_event_groups_members'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'list_event_groups_members'>>;
+}): Promise<ListEventGroupsMemberCollection>;
 export async function list({ 
   header,
   ...rest
 }: EndpointOptions<operations, 'list_event_groups_members'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'list_event_groups_members'>>;
+}): Promise<ListEventGroupsMemberExpandedCollection>;
 export async function list({ 
   header,
   ...rest
-}: EndpointOptions<operations, 'list_event_groups_members'>): Promise<ListEventGroupsMemberCollection> {
-  const collection: ListEventGroupsMemberCollection = [];
+}: EndpointOptions<operations, 'list_event_groups_members'>): Promise<ListEventGroupsMemberCollection|ListEventGroupsMemberExpandedCollection> {
+  const collection = [];
   let page = !!header && header['X-Page-Number'] ?
     header['X-Page-Number'] :
     1;
@@ -67,5 +66,5 @@ export async function list({
     page++;
     done = data.length < page_size;
   } while (!done);
-  return collection;
+  return collection as ListEventGroupsMemberCollection|ListEventGroupsMemberExpandedCollection;
 }

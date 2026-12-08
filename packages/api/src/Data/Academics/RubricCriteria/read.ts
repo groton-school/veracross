@@ -10,9 +10,8 @@ import {
 
 export const READ_SCOPE = 'academics.rubric_criteria:read';
 
-export type RubricCriterion =
-  | ResponseData<operations, 'read_academics_rubric_criteria'>
-  | ResponseDataValuesExpanded<operations, 'read_academics_rubric_criteria'>;
+export type RubricCriterion = ResponseData<operations, 'read_academics_rubric_criteria'>;
+export type RubricCriterionExpanded = ResponseDataValuesExpanded<operations, 'read_academics_rubric_criteria'>;
 
 /** Read Academics: Rubric Criteria */
 export async function read({ 
@@ -20,17 +19,17 @@ export async function read({
   ...rest
 }: EndpointOptions<operations, 'read_academics_rubric_criteria'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'read_academics_rubric_criteria'> | undefined>;
+}): Promise<RubricCriterion | undefined>;
 export async function read({ 
   id, 
   ...rest
 }: EndpointOptions<operations, 'read_academics_rubric_criteria'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'read_academics_rubric_criteria'> | undefined>;
+}): Promise<RubricCriterionExpanded | undefined>;
 export async function read({ 
   id, 
   ...rest
-}: EndpointOptions<operations, 'read_academics_rubric_criteria'>): Promise<RubricCriterion | undefined> {
+}: EndpointOptions<operations, 'read_academics_rubric_criteria'>): Promise<RubricCriterion|RubricCriterionExpanded|undefined> {
   const { data: body, error } = await client().GET('/academics/rubric_criteria/{id}', {
     params: { path: { id,  }, ...rest }
   });

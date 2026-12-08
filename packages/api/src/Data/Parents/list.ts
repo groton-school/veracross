@@ -10,9 +10,8 @@ import {
 
 export const LIST_SCOPE = 'parents:list';
 
-export type ListParentCollection = 
-  | ResponseData<operations, 'list_parents'>
-  | ResponseDataValuesExpanded<operations, 'list_parents'>;
+export type ListParentCollection = ResponseData<operations, 'list_parents'>;
+export type ListParentExpandedCollection = ResponseDataValuesExpanded<operations, 'list_parents'>;
 
 /** List Parents */
 export async function list({ 
@@ -20,18 +19,18 @@ export async function list({
   ...rest
 }: EndpointOptions<operations, 'list_parents'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'list_parents'>>;
+}): Promise<ListParentCollection>;
 export async function list({ 
   header,
   ...rest
 }: EndpointOptions<operations, 'list_parents'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'list_parents'>>;
+}): Promise<ListParentExpandedCollection>;
 export async function list({ 
   header,
   ...rest
-}: EndpointOptions<operations, 'list_parents'>): Promise<ListParentCollection> {
-  const collection: ListParentCollection = [];
+}: EndpointOptions<operations, 'list_parents'>): Promise<ListParentCollection|ListParentExpandedCollection> {
+  const collection = [];
   let page = !!header && header['X-Page-Number'] ?
     header['X-Page-Number'] :
     1;
@@ -67,5 +66,5 @@ export async function list({
     page++;
     done = data.length < page_size;
   } while (!done);
-  return collection;
+  return collection as ListParentCollection|ListParentExpandedCollection;
 }

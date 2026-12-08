@@ -10,9 +10,8 @@ import {
 
 export const READ_SCOPE = 'directory.preferences.household:read';
 
-export type Household =
-  | ResponseData<operations, 'read_directory_preferences_household'>
-  | ResponseDataValuesExpanded<operations, 'read_directory_preferences_household'>;
+export type Household = ResponseData<operations, 'read_directory_preferences_household'>;
+export type HouseholdExpanded = ResponseDataValuesExpanded<operations, 'read_directory_preferences_household'>;
 
 /** Read Directory Preferences: Household */
 export async function read({ 
@@ -20,17 +19,17 @@ export async function read({
   ...rest
 }: EndpointOptions<operations, 'read_directory_preferences_household'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'read_directory_preferences_household'> | undefined>;
+}): Promise<Household | undefined>;
 export async function read({ 
   id, 
   ...rest
 }: EndpointOptions<operations, 'read_directory_preferences_household'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'read_directory_preferences_household'> | undefined>;
+}): Promise<HouseholdExpanded | undefined>;
 export async function read({ 
   id, 
   ...rest
-}: EndpointOptions<operations, 'read_directory_preferences_household'>): Promise<Household | undefined> {
+}: EndpointOptions<operations, 'read_directory_preferences_household'>): Promise<Household|HouseholdExpanded|undefined> {
   const { data: body, error } = await client().GET('/directory/preferences/household/{id}', {
     params: { path: { id,  }, ...rest }
   });

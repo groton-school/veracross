@@ -10,9 +10,8 @@ import {
 
 export const LIST_SCOPE = 'report_card.classes.teachers:list';
 
-export type ClassTeacherCollection = 
-  | ResponseData<operations, 'list_report_cards_class_teachers'>
-  | ResponseDataValuesExpanded<operations, 'list_report_cards_class_teachers'>;
+export type ClassTeacherCollection = ResponseData<operations, 'list_report_cards_class_teachers'>;
+export type ClassTeacherExpandedCollection = ResponseDataValuesExpanded<operations, 'list_report_cards_class_teachers'>;
 
 /** List Report Cards: Class Teachers */
 export async function list({ 
@@ -21,20 +20,20 @@ export async function list({
   ...rest
 }: EndpointOptions<operations, 'list_report_cards_class_teachers'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'list_report_cards_class_teachers'>>;
+}): Promise<ClassTeacherCollection>;
 export async function list({ 
   internal_class_id, 
   header,
   ...rest
 }: EndpointOptions<operations, 'list_report_cards_class_teachers'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'list_report_cards_class_teachers'>>;
+}): Promise<ClassTeacherExpandedCollection>;
 export async function list({ 
   internal_class_id, 
   header,
   ...rest
-}: EndpointOptions<operations, 'list_report_cards_class_teachers'>): Promise<ClassTeacherCollection> {
-  const collection: ClassTeacherCollection = [];
+}: EndpointOptions<operations, 'list_report_cards_class_teachers'>): Promise<ClassTeacherCollection|ClassTeacherExpandedCollection> {
+  const collection = [];
   let page = !!header && header['X-Page-Number'] ?
     header['X-Page-Number'] :
     1;
@@ -71,5 +70,5 @@ export async function list({
     page++;
     done = data.length < page_size;
   } while (!done);
-  return collection;
+  return collection as ClassTeacherCollection|ClassTeacherExpandedCollection;
 }

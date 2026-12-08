@@ -10,9 +10,8 @@ import {
 
 export const READ_SCOPE = 'master_attendance:read';
 
-export type ReadMasterAttendance =
-  | ResponseData<operations, 'read_master_attendance'>
-  | ResponseDataValuesExpanded<operations, 'read_master_attendance'>;
+export type ReadMasterAttendance = ResponseData<operations, 'read_master_attendance'>;
+export type ReadMasterAttendanceExpanded = ResponseDataValuesExpanded<operations, 'read_master_attendance'>;
 
 /** Read Master Attendance */
 export async function read({ 
@@ -20,17 +19,17 @@ export async function read({
   ...rest
 }: EndpointOptions<operations, 'read_master_attendance'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'read_master_attendance'> | undefined>;
+}): Promise<ReadMasterAttendance | undefined>;
 export async function read({ 
   id, 
   ...rest
 }: EndpointOptions<operations, 'read_master_attendance'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'read_master_attendance'> | undefined>;
+}): Promise<ReadMasterAttendanceExpanded | undefined>;
 export async function read({ 
   id, 
   ...rest
-}: EndpointOptions<operations, 'read_master_attendance'>): Promise<ReadMasterAttendance | undefined> {
+}: EndpointOptions<operations, 'read_master_attendance'>): Promise<ReadMasterAttendance|ReadMasterAttendanceExpanded|undefined> {
   const { data: body, error } = await client().GET('/master_attendance/{id}', {
     params: { path: { id,  }, ...rest }
   });

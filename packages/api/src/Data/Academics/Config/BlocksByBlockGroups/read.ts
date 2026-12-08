@@ -10,9 +10,8 @@ import {
 
 export const READ_SCOPE = 'academics.config.blocks_by_block_groups:read';
 
-export type BlocksByGroup =
-  | ResponseData<operations, 'read_academics_blocks_by_group'>
-  | ResponseDataValuesExpanded<operations, 'read_academics_blocks_by_group'>;
+export type BlocksByGroup = ResponseData<operations, 'read_academics_blocks_by_group'>;
+export type BlocksByGroupExpanded = ResponseDataValuesExpanded<operations, 'read_academics_blocks_by_group'>;
 
 /** Read Academics: Blocks by Group */
 export async function read({ 
@@ -20,17 +19,17 @@ export async function read({
   ...rest
 }: EndpointOptions<operations, 'read_academics_blocks_by_group'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'read_academics_blocks_by_group'> | undefined>;
+}): Promise<BlocksByGroup | undefined>;
 export async function read({ 
   id, 
   ...rest
 }: EndpointOptions<operations, 'read_academics_blocks_by_group'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'read_academics_blocks_by_group'> | undefined>;
+}): Promise<BlocksByGroupExpanded | undefined>;
 export async function read({ 
   id, 
   ...rest
-}: EndpointOptions<operations, 'read_academics_blocks_by_group'>): Promise<BlocksByGroup | undefined> {
+}: EndpointOptions<operations, 'read_academics_blocks_by_group'>): Promise<BlocksByGroup|BlocksByGroupExpanded|undefined> {
   const { data: body, error } = await client().GET('/academics/config/blocks_by_block_groups/{id}', {
     params: { path: { id,  }, ...rest }
   });

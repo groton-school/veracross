@@ -10,9 +10,8 @@ import {
 
 export const READ_SCOPE = 'health.patients:read';
 
-export type Patient =
-  | ResponseData<operations, 'read_health_patients'>
-  | ResponseDataValuesExpanded<operations, 'read_health_patients'>;
+export type Patient = ResponseData<operations, 'read_health_patients'>;
+export type PatientExpanded = ResponseDataValuesExpanded<operations, 'read_health_patients'>;
 
 /** Read Health: Patients */
 export async function read({ 
@@ -20,17 +19,17 @@ export async function read({
   ...rest
 }: EndpointOptions<operations, 'read_health_patients'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'read_health_patients'> | undefined>;
+}): Promise<Patient | undefined>;
 export async function read({ 
   id, 
   ...rest
 }: EndpointOptions<operations, 'read_health_patients'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'read_health_patients'> | undefined>;
+}): Promise<PatientExpanded | undefined>;
 export async function read({ 
   id, 
   ...rest
-}: EndpointOptions<operations, 'read_health_patients'>): Promise<Patient | undefined> {
+}: EndpointOptions<operations, 'read_health_patients'>): Promise<Patient|PatientExpanded|undefined> {
   const { data: body, error } = await client().GET('/health/patients/{id}', {
     params: { path: { id,  }, ...rest }
   });

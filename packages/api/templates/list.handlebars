@@ -12,9 +12,8 @@ import {
 export const LIST_SCOPE = '{{scope}}';
 {{/if}}
 
-export type {{typeName}}Collection = 
-  | ResponseData<operations, '{{operation.operationId}}'>
-  | ResponseDataValuesExpanded<operations, '{{operation.operationId}}'>;
+export type {{typeName}}Collection = ResponseData<operations, '{{operation.operationId}}'>;
+export type {{typeName}}ExpandedCollection = ResponseDataValuesExpanded<operations, '{{operation.operationId}}'>;
 
 /** {{operation.summary}} */
 export async function list({ {{#if params.path.length}}{{#each params.path}}
@@ -23,20 +22,20 @@ export async function list({ {{#if params.path.length}}{{#each params.path}}
   ...rest
 }: EndpointOptions<operations, '{{operation.operationId}}'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, '{{operation.operationId}}'>>;
+}): Promise<{{typeName}}Collection>;
 export async function list({ {{#if params.path.length}}{{#each params.path}}
   {{this}}, {{/each}}{{/if}}
   header,
   ...rest
 }: EndpointOptions<operations, '{{operation.operationId}}'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, '{{operation.operationId}}'>>;
+}): Promise<{{typeName}}ExpandedCollection>;
 export async function list({ {{#if params.path.length}}{{#each params.path}}
   {{this}}, {{/each}}{{/if}}
   header,
   ...rest
-}: EndpointOptions<operations, '{{operation.operationId}}'>): Promise<{{typeName}}Collection> {
-  const collection: {{typeName}}Collection = [];
+}: EndpointOptions<operations, '{{operation.operationId}}'>): Promise<{{typeName}}Collection|{{typeName}}ExpandedCollection> {
+  const collection = [];
   let page = !!header && header['X-Page-Number'] ?
     header['X-Page-Number'] :
     1;
@@ -74,5 +73,5 @@ export async function list({ {{#if params.path.length}}{{#each params.path}}
     page++;
     done = data.length < page_size;
   } while (!done);
-  return collection;
+  return collection as {{typeName}}Collection|{{typeName}}ExpandedCollection;
 }

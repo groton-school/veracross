@@ -10,9 +10,8 @@ import {
 
 export const LIST_SCOPE = 'student_logistics.drop_ins:list';
 
-export type DropInCollection = 
-  | ResponseData<operations, 'list_student_logistics_requests_drop_ins'>
-  | ResponseDataValuesExpanded<operations, 'list_student_logistics_requests_drop_ins'>;
+export type DropInCollection = ResponseData<operations, 'list_student_logistics_requests_drop_ins'>;
+export type DropInExpandedCollection = ResponseDataValuesExpanded<operations, 'list_student_logistics_requests_drop_ins'>;
 
 /** List Student Logistics Requests: Drop-Ins */
 export async function list({ 
@@ -20,18 +19,18 @@ export async function list({
   ...rest
 }: EndpointOptions<operations, 'list_student_logistics_requests_drop_ins'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'list_student_logistics_requests_drop_ins'>>;
+}): Promise<DropInCollection>;
 export async function list({ 
   header,
   ...rest
 }: EndpointOptions<operations, 'list_student_logistics_requests_drop_ins'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'list_student_logistics_requests_drop_ins'>>;
+}): Promise<DropInExpandedCollection>;
 export async function list({ 
   header,
   ...rest
-}: EndpointOptions<operations, 'list_student_logistics_requests_drop_ins'>): Promise<DropInCollection> {
-  const collection: DropInCollection = [];
+}: EndpointOptions<operations, 'list_student_logistics_requests_drop_ins'>): Promise<DropInCollection|DropInExpandedCollection> {
+  const collection = [];
   let page = !!header && header['X-Page-Number'] ?
     header['X-Page-Number'] :
     1;
@@ -67,5 +66,5 @@ export async function list({
     page++;
     done = data.length < page_size;
   } while (!done);
-  return collection;
+  return collection as DropInCollection|DropInExpandedCollection;
 }

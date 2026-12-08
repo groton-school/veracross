@@ -10,9 +10,8 @@ import {
 
 export const READ_SCOPE = 'report_card.documents:read';
 
-export type Document =
-  | ResponseData<operations, 'read_report_cards_documents'>
-  | ResponseDataValuesExpanded<operations, 'read_report_cards_documents'>;
+export type Document = ResponseData<operations, 'read_report_cards_documents'>;
+export type DocumentExpanded = ResponseDataValuesExpanded<operations, 'read_report_cards_documents'>;
 
 /** Read Report Cards: Documents */
 export async function read({ 
@@ -20,17 +19,17 @@ export async function read({
   ...rest
 }: EndpointOptions<operations, 'read_report_cards_documents'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'read_report_cards_documents'> | undefined>;
+}): Promise<Document | undefined>;
 export async function read({ 
   id, 
   ...rest
 }: EndpointOptions<operations, 'read_report_cards_documents'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'read_report_cards_documents'> | undefined>;
+}): Promise<DocumentExpanded | undefined>;
 export async function read({ 
   id, 
   ...rest
-}: EndpointOptions<operations, 'read_report_cards_documents'>): Promise<Document | undefined> {
+}: EndpointOptions<operations, 'read_report_cards_documents'>): Promise<Document|DocumentExpanded|undefined> {
   const { data: body, error } = await client().GET('/report_card/documents/{id}', {
     params: { path: { id,  }, ...rest }
   });

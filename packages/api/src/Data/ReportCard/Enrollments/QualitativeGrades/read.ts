@@ -10,9 +10,8 @@ import {
 
 export const READ_SCOPE = 'report_card.enrollments.qualitative_grades:read';
 
-export type QualitativeGrade =
-  | ResponseData<operations, 'read_report_cards_qualitative_grades'>
-  | ResponseDataValuesExpanded<operations, 'read_report_cards_qualitative_grades'>;
+export type QualitativeGrade = ResponseData<operations, 'read_report_cards_qualitative_grades'>;
+export type QualitativeGradeExpanded = ResponseDataValuesExpanded<operations, 'read_report_cards_qualitative_grades'>;
 
 /** Read Report Cards: Qualitative Grades */
 export async function read({ 
@@ -21,19 +20,19 @@ export async function read({
   ...rest
 }: EndpointOptions<operations, 'read_report_cards_qualitative_grades'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'read_report_cards_qualitative_grades'> | undefined>;
+}): Promise<QualitativeGrade | undefined>;
 export async function read({ 
   enrollment_id, 
   id, 
   ...rest
 }: EndpointOptions<operations, 'read_report_cards_qualitative_grades'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'read_report_cards_qualitative_grades'> | undefined>;
+}): Promise<QualitativeGradeExpanded | undefined>;
 export async function read({ 
   enrollment_id, 
   id, 
   ...rest
-}: EndpointOptions<operations, 'read_report_cards_qualitative_grades'>): Promise<QualitativeGrade | undefined> {
+}: EndpointOptions<operations, 'read_report_cards_qualitative_grades'>): Promise<QualitativeGrade|QualitativeGradeExpanded|undefined> {
   const { data: body, error } = await client().GET('/report_card/enrollments/{enrollment_id}/qualitative_grades/{id}', {
     params: { path: { enrollment_id, id,  }, ...rest }
   });

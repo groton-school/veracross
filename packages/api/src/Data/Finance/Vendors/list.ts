@@ -10,9 +10,8 @@ import {
 
 export const LIST_SCOPE = 'finance.vendors:list';
 
-export type VendorCollection = 
-  | ResponseData<operations, 'list_finance_vendors'>
-  | ResponseDataValuesExpanded<operations, 'list_finance_vendors'>;
+export type VendorCollection = ResponseData<operations, 'list_finance_vendors'>;
+export type VendorExpandedCollection = ResponseDataValuesExpanded<operations, 'list_finance_vendors'>;
 
 /** List Finance: Vendors */
 export async function list({ 
@@ -20,18 +19,18 @@ export async function list({
   ...rest
 }: EndpointOptions<operations, 'list_finance_vendors'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'list_finance_vendors'>>;
+}): Promise<VendorCollection>;
 export async function list({ 
   header,
   ...rest
 }: EndpointOptions<operations, 'list_finance_vendors'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'list_finance_vendors'>>;
+}): Promise<VendorExpandedCollection>;
 export async function list({ 
   header,
   ...rest
-}: EndpointOptions<operations, 'list_finance_vendors'>): Promise<VendorCollection> {
-  const collection: VendorCollection = [];
+}: EndpointOptions<operations, 'list_finance_vendors'>): Promise<VendorCollection|VendorExpandedCollection> {
+  const collection = [];
   let page = !!header && header['X-Page-Number'] ?
     header['X-Page-Number'] :
     1;
@@ -67,5 +66,5 @@ export async function list({
     page++;
     done = data.length < page_size;
   } while (!done);
-  return collection;
+  return collection as VendorCollection|VendorExpandedCollection;
 }

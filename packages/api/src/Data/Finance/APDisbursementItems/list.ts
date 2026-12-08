@@ -10,9 +10,8 @@ import {
 
 export const LIST_SCOPE = 'finance.ap_disbursement_items:list';
 
-export type APDisbursementItemCollection = 
-  | ResponseData<operations, 'list_finance_ap_disbursement_items'>
-  | ResponseDataValuesExpanded<operations, 'list_finance_ap_disbursement_items'>;
+export type APDisbursementItemCollection = ResponseData<operations, 'list_finance_ap_disbursement_items'>;
+export type APDisbursementItemExpandedCollection = ResponseDataValuesExpanded<operations, 'list_finance_ap_disbursement_items'>;
 
 /** List Finance: AP Disbursement Items */
 export async function list({ 
@@ -20,18 +19,18 @@ export async function list({
   ...rest
 }: EndpointOptions<operations, 'list_finance_ap_disbursement_items'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'list_finance_ap_disbursement_items'>>;
+}): Promise<APDisbursementItemCollection>;
 export async function list({ 
   header,
   ...rest
 }: EndpointOptions<operations, 'list_finance_ap_disbursement_items'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'list_finance_ap_disbursement_items'>>;
+}): Promise<APDisbursementItemExpandedCollection>;
 export async function list({ 
   header,
   ...rest
-}: EndpointOptions<operations, 'list_finance_ap_disbursement_items'>): Promise<APDisbursementItemCollection> {
-  const collection: APDisbursementItemCollection = [];
+}: EndpointOptions<operations, 'list_finance_ap_disbursement_items'>): Promise<APDisbursementItemCollection|APDisbursementItemExpandedCollection> {
+  const collection = [];
   let page = !!header && header['X-Page-Number'] ?
     header['X-Page-Number'] :
     1;
@@ -67,5 +66,5 @@ export async function list({
     page++;
     done = data.length < page_size;
   } while (!done);
-  return collection;
+  return collection as APDisbursementItemCollection|APDisbursementItemExpandedCollection;
 }

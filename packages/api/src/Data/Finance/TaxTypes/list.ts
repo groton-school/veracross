@@ -10,9 +10,8 @@ import {
 
 export const LIST_SCOPE = 'finance.tax_types:list';
 
-export type TaxTypeCollection = 
-  | ResponseData<operations, 'list_finance_tax_types'>
-  | ResponseDataValuesExpanded<operations, 'list_finance_tax_types'>;
+export type TaxTypeCollection = ResponseData<operations, 'list_finance_tax_types'>;
+export type TaxTypeExpandedCollection = ResponseDataValuesExpanded<operations, 'list_finance_tax_types'>;
 
 /** List Finance: Tax Types */
 export async function list({ 
@@ -20,18 +19,18 @@ export async function list({
   ...rest
 }: EndpointOptions<operations, 'list_finance_tax_types'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'list_finance_tax_types'>>;
+}): Promise<TaxTypeCollection>;
 export async function list({ 
   header,
   ...rest
 }: EndpointOptions<operations, 'list_finance_tax_types'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'list_finance_tax_types'>>;
+}): Promise<TaxTypeExpandedCollection>;
 export async function list({ 
   header,
   ...rest
-}: EndpointOptions<operations, 'list_finance_tax_types'>): Promise<TaxTypeCollection> {
-  const collection: TaxTypeCollection = [];
+}: EndpointOptions<operations, 'list_finance_tax_types'>): Promise<TaxTypeCollection|TaxTypeExpandedCollection> {
+  const collection = [];
   let page = !!header && header['X-Page-Number'] ?
     header['X-Page-Number'] :
     1;
@@ -67,5 +66,5 @@ export async function list({
     page++;
     done = data.length < page_size;
   } while (!done);
-  return collection;
+  return collection as TaxTypeCollection|TaxTypeExpandedCollection;
 }

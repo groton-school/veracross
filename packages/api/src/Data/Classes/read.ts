@@ -10,9 +10,8 @@ import {
 
 export const READ_SCOPE = 'classes:read';
 
-export type ReadClass =
-  | ResponseData<operations, 'read_classes'>
-  | ResponseDataValuesExpanded<operations, 'read_classes'>;
+export type ReadClass = ResponseData<operations, 'read_classes'>;
+export type ReadClassExpanded = ResponseDataValuesExpanded<operations, 'read_classes'>;
 
 /** Read Classes */
 export async function read({ 
@@ -20,17 +19,17 @@ export async function read({
   ...rest
 }: EndpointOptions<operations, 'read_classes'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'read_classes'> | undefined>;
+}): Promise<ReadClass | undefined>;
 export async function read({ 
   id, 
   ...rest
 }: EndpointOptions<operations, 'read_classes'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'read_classes'> | undefined>;
+}): Promise<ReadClassExpanded | undefined>;
 export async function read({ 
   id, 
   ...rest
-}: EndpointOptions<operations, 'read_classes'>): Promise<ReadClass | undefined> {
+}: EndpointOptions<operations, 'read_classes'>): Promise<ReadClass|ReadClassExpanded|undefined> {
   const { data: body, error } = await client().GET('/classes/{id}', {
     params: { path: { id,  }, ...rest }
   });

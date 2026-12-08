@@ -10,9 +10,8 @@ import {
 
 export const LIST_SCOPE = 'academics.numeric_grades:list';
 
-export type NumericGradeCollection = 
-  | ResponseData<operations, 'list_academics_numeric_grades'>
-  | ResponseDataValuesExpanded<operations, 'list_academics_numeric_grades'>;
+export type NumericGradeCollection = ResponseData<operations, 'list_academics_numeric_grades'>;
+export type NumericGradeExpandedCollection = ResponseDataValuesExpanded<operations, 'list_academics_numeric_grades'>;
 
 /** List Academics: Numeric Grades */
 export async function list({ 
@@ -20,18 +19,18 @@ export async function list({
   ...rest
 }: EndpointOptions<operations, 'list_academics_numeric_grades'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'list_academics_numeric_grades'>>;
+}): Promise<NumericGradeCollection>;
 export async function list({ 
   header,
   ...rest
 }: EndpointOptions<operations, 'list_academics_numeric_grades'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'list_academics_numeric_grades'>>;
+}): Promise<NumericGradeExpandedCollection>;
 export async function list({ 
   header,
   ...rest
-}: EndpointOptions<operations, 'list_academics_numeric_grades'>): Promise<NumericGradeCollection> {
-  const collection: NumericGradeCollection = [];
+}: EndpointOptions<operations, 'list_academics_numeric_grades'>): Promise<NumericGradeCollection|NumericGradeExpandedCollection> {
+  const collection = [];
   let page = !!header && header['X-Page-Number'] ?
     header['X-Page-Number'] :
     1;
@@ -67,5 +66,5 @@ export async function list({
     page++;
     done = data.length < page_size;
   } while (!done);
-  return collection;
+  return collection as NumericGradeCollection|NumericGradeExpandedCollection;
 }

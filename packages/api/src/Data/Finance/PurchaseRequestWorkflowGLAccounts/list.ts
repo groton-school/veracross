@@ -10,9 +10,8 @@ import {
 
 export const LIST_SCOPE = 'finance.purchase_request_workflow_gl_accounts:list';
 
-export type PurchaseRequestWorkflowGLAccountCollection = 
-  | ResponseData<operations, 'list_finance_purchase_request_workflow_gl_accounts'>
-  | ResponseDataValuesExpanded<operations, 'list_finance_purchase_request_workflow_gl_accounts'>;
+export type PurchaseRequestWorkflowGLAccountCollection = ResponseData<operations, 'list_finance_purchase_request_workflow_gl_accounts'>;
+export type PurchaseRequestWorkflowGLAccountExpandedCollection = ResponseDataValuesExpanded<operations, 'list_finance_purchase_request_workflow_gl_accounts'>;
 
 /** List Finance: Purchase Request Workflow GL Accounts */
 export async function list({ 
@@ -20,18 +19,18 @@ export async function list({
   ...rest
 }: EndpointOptions<operations, 'list_finance_purchase_request_workflow_gl_accounts'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'list_finance_purchase_request_workflow_gl_accounts'>>;
+}): Promise<PurchaseRequestWorkflowGLAccountCollection>;
 export async function list({ 
   header,
   ...rest
 }: EndpointOptions<operations, 'list_finance_purchase_request_workflow_gl_accounts'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'list_finance_purchase_request_workflow_gl_accounts'>>;
+}): Promise<PurchaseRequestWorkflowGLAccountExpandedCollection>;
 export async function list({ 
   header,
   ...rest
-}: EndpointOptions<operations, 'list_finance_purchase_request_workflow_gl_accounts'>): Promise<PurchaseRequestWorkflowGLAccountCollection> {
-  const collection: PurchaseRequestWorkflowGLAccountCollection = [];
+}: EndpointOptions<operations, 'list_finance_purchase_request_workflow_gl_accounts'>): Promise<PurchaseRequestWorkflowGLAccountCollection|PurchaseRequestWorkflowGLAccountExpandedCollection> {
+  const collection = [];
   let page = !!header && header['X-Page-Number'] ?
     header['X-Page-Number'] :
     1;
@@ -67,5 +66,5 @@ export async function list({
     page++;
     done = data.length < page_size;
   } while (!done);
-  return collection;
+  return collection as PurchaseRequestWorkflowGLAccountCollection|PurchaseRequestWorkflowGLAccountExpandedCollection;
 }

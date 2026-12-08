@@ -10,9 +10,8 @@ import {
 
 export const LIST_SCOPE = 'health.patients:list';
 
-export type PatientCollection = 
-  | ResponseData<operations, 'list_health_patients'>
-  | ResponseDataValuesExpanded<operations, 'list_health_patients'>;
+export type PatientCollection = ResponseData<operations, 'list_health_patients'>;
+export type PatientExpandedCollection = ResponseDataValuesExpanded<operations, 'list_health_patients'>;
 
 /** List Health: Patients */
 export async function list({ 
@@ -20,18 +19,18 @@ export async function list({
   ...rest
 }: EndpointOptions<operations, 'list_health_patients'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'list_health_patients'>>;
+}): Promise<PatientCollection>;
 export async function list({ 
   header,
   ...rest
 }: EndpointOptions<operations, 'list_health_patients'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'list_health_patients'>>;
+}): Promise<PatientExpandedCollection>;
 export async function list({ 
   header,
   ...rest
-}: EndpointOptions<operations, 'list_health_patients'>): Promise<PatientCollection> {
-  const collection: PatientCollection = [];
+}: EndpointOptions<operations, 'list_health_patients'>): Promise<PatientCollection|PatientExpandedCollection> {
+  const collection = [];
   let page = !!header && header['X-Page-Number'] ?
     header['X-Page-Number'] :
     1;
@@ -67,5 +66,5 @@ export async function list({
     page++;
     done = data.length < page_size;
   } while (!done);
-  return collection;
+  return collection as PatientCollection|PatientExpandedCollection;
 }

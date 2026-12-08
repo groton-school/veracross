@@ -10,9 +10,8 @@ import {
 
 export const READ_SCOPE = 'event_groups:read';
 
-export type ReadEventGroup =
-  | ResponseData<operations, 'read_event_groups'>
-  | ResponseDataValuesExpanded<operations, 'read_event_groups'>;
+export type ReadEventGroup = ResponseData<operations, 'read_event_groups'>;
+export type ReadEventGroupExpanded = ResponseDataValuesExpanded<operations, 'read_event_groups'>;
 
 /** Read Event Groups */
 export async function read({ 
@@ -20,17 +19,17 @@ export async function read({
   ...rest
 }: EndpointOptions<operations, 'read_event_groups'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'read_event_groups'> | undefined>;
+}): Promise<ReadEventGroup | undefined>;
 export async function read({ 
   id, 
   ...rest
 }: EndpointOptions<operations, 'read_event_groups'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'read_event_groups'> | undefined>;
+}): Promise<ReadEventGroupExpanded | undefined>;
 export async function read({ 
   id, 
   ...rest
-}: EndpointOptions<operations, 'read_event_groups'>): Promise<ReadEventGroup | undefined> {
+}: EndpointOptions<operations, 'read_event_groups'>): Promise<ReadEventGroup|ReadEventGroupExpanded|undefined> {
   const { data: body, error } = await client().GET('/event_groups/{id}', {
     params: { path: { id,  }, ...rest }
   });

@@ -10,9 +10,8 @@ import {
 
 export const LIST_SCOPE = 'finance.gl_accounts:list';
 
-export type GLAccountCollection = 
-  | ResponseData<operations, 'list_finance_gl_accounts'>
-  | ResponseDataValuesExpanded<operations, 'list_finance_gl_accounts'>;
+export type GLAccountCollection = ResponseData<operations, 'list_finance_gl_accounts'>;
+export type GLAccountExpandedCollection = ResponseDataValuesExpanded<operations, 'list_finance_gl_accounts'>;
 
 /** List Finance: GL Accounts */
 export async function list({ 
@@ -20,18 +19,18 @@ export async function list({
   ...rest
 }: EndpointOptions<operations, 'list_finance_gl_accounts'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'list_finance_gl_accounts'>>;
+}): Promise<GLAccountCollection>;
 export async function list({ 
   header,
   ...rest
 }: EndpointOptions<operations, 'list_finance_gl_accounts'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'list_finance_gl_accounts'>>;
+}): Promise<GLAccountExpandedCollection>;
 export async function list({ 
   header,
   ...rest
-}: EndpointOptions<operations, 'list_finance_gl_accounts'>): Promise<GLAccountCollection> {
-  const collection: GLAccountCollection = [];
+}: EndpointOptions<operations, 'list_finance_gl_accounts'>): Promise<GLAccountCollection|GLAccountExpandedCollection> {
+  const collection = [];
   let page = !!header && header['X-Page-Number'] ?
     header['X-Page-Number'] :
     1;
@@ -67,5 +66,5 @@ export async function list({
     page++;
     done = data.length < page_size;
   } while (!done);
-  return collection;
+  return collection as GLAccountCollection|GLAccountExpandedCollection;
 }

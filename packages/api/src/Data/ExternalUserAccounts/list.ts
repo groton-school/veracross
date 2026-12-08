@@ -10,9 +10,8 @@ import {
 
 export const LIST_SCOPE = 'external_user_accounts:list';
 
-export type ListExternalUserAccountCollection = 
-  | ResponseData<operations, 'list_external_user_accounts'>
-  | ResponseDataValuesExpanded<operations, 'list_external_user_accounts'>;
+export type ListExternalUserAccountCollection = ResponseData<operations, 'list_external_user_accounts'>;
+export type ListExternalUserAccountExpandedCollection = ResponseDataValuesExpanded<operations, 'list_external_user_accounts'>;
 
 /** List External User Accounts */
 export async function list({ 
@@ -20,18 +19,18 @@ export async function list({
   ...rest
 }: EndpointOptions<operations, 'list_external_user_accounts'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'list_external_user_accounts'>>;
+}): Promise<ListExternalUserAccountCollection>;
 export async function list({ 
   header,
   ...rest
 }: EndpointOptions<operations, 'list_external_user_accounts'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'list_external_user_accounts'>>;
+}): Promise<ListExternalUserAccountExpandedCollection>;
 export async function list({ 
   header,
   ...rest
-}: EndpointOptions<operations, 'list_external_user_accounts'>): Promise<ListExternalUserAccountCollection> {
-  const collection: ListExternalUserAccountCollection = [];
+}: EndpointOptions<operations, 'list_external_user_accounts'>): Promise<ListExternalUserAccountCollection|ListExternalUserAccountExpandedCollection> {
+  const collection = [];
   let page = !!header && header['X-Page-Number'] ?
     header['X-Page-Number'] :
     1;
@@ -67,5 +66,5 @@ export async function list({
     page++;
     done = data.length < page_size;
   } while (!done);
-  return collection;
+  return collection as ListExternalUserAccountCollection|ListExternalUserAccountExpandedCollection;
 }

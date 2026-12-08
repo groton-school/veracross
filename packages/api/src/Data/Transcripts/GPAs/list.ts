@@ -10,9 +10,8 @@ import {
 
 export const LIST_SCOPE = 'transcripts.gpas:list';
 
-export type GpACollection = 
-  | ResponseData<operations, 'list_transcripts_gpas'>
-  | ResponseDataValuesExpanded<operations, 'list_transcripts_gpas'>;
+export type GpACollection = ResponseData<operations, 'list_transcripts_gpas'>;
+export type GpAExpandedCollection = ResponseDataValuesExpanded<operations, 'list_transcripts_gpas'>;
 
 /** List Transcripts: GPAs */
 export async function list({ 
@@ -21,20 +20,20 @@ export async function list({
   ...rest
 }: EndpointOptions<operations, 'list_transcripts_gpas'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'list_transcripts_gpas'>>;
+}): Promise<GpACollection>;
 export async function list({ 
   person_id, 
   header,
   ...rest
 }: EndpointOptions<operations, 'list_transcripts_gpas'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'list_transcripts_gpas'>>;
+}): Promise<GpAExpandedCollection>;
 export async function list({ 
   person_id, 
   header,
   ...rest
-}: EndpointOptions<operations, 'list_transcripts_gpas'>): Promise<GpACollection> {
-  const collection: GpACollection = [];
+}: EndpointOptions<operations, 'list_transcripts_gpas'>): Promise<GpACollection|GpAExpandedCollection> {
+  const collection = [];
   let page = !!header && header['X-Page-Number'] ?
     header['X-Page-Number'] :
     1;
@@ -71,5 +70,5 @@ export async function list({
     page++;
     done = data.length < page_size;
   } while (!done);
-  return collection;
+  return collection as GpACollection|GpAExpandedCollection;
 }

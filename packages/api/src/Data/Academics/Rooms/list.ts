@@ -10,9 +10,8 @@ import {
 
 export const LIST_SCOPE = 'academics.rooms:list';
 
-export type RoomCollection = 
-  | ResponseData<operations, 'list_academics_rooms'>
-  | ResponseDataValuesExpanded<operations, 'list_academics_rooms'>;
+export type RoomCollection = ResponseData<operations, 'list_academics_rooms'>;
+export type RoomExpandedCollection = ResponseDataValuesExpanded<operations, 'list_academics_rooms'>;
 
 /** List Academics: Rooms */
 export async function list({ 
@@ -20,18 +19,18 @@ export async function list({
   ...rest
 }: EndpointOptions<operations, 'list_academics_rooms'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'list_academics_rooms'>>;
+}): Promise<RoomCollection>;
 export async function list({ 
   header,
   ...rest
 }: EndpointOptions<operations, 'list_academics_rooms'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'list_academics_rooms'>>;
+}): Promise<RoomExpandedCollection>;
 export async function list({ 
   header,
   ...rest
-}: EndpointOptions<operations, 'list_academics_rooms'>): Promise<RoomCollection> {
-  const collection: RoomCollection = [];
+}: EndpointOptions<operations, 'list_academics_rooms'>): Promise<RoomCollection|RoomExpandedCollection> {
+  const collection = [];
   let page = !!header && header['X-Page-Number'] ?
     header['X-Page-Number'] :
     1;
@@ -67,5 +66,5 @@ export async function list({
     page++;
     done = data.length < page_size;
   } while (!done);
-  return collection;
+  return collection as RoomCollection|RoomExpandedCollection;
 }

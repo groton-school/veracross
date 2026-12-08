@@ -10,9 +10,8 @@ import {
 
 export const READ_SCOPE = 'parents:read';
 
-export type ReadParent =
-  | ResponseData<operations, 'read_parents'>
-  | ResponseDataValuesExpanded<operations, 'read_parents'>;
+export type ReadParent = ResponseData<operations, 'read_parents'>;
+export type ReadParentExpanded = ResponseDataValuesExpanded<operations, 'read_parents'>;
 
 /** Read Parents */
 export async function read({ 
@@ -20,17 +19,17 @@ export async function read({
   ...rest
 }: EndpointOptions<operations, 'read_parents'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'read_parents'> | undefined>;
+}): Promise<ReadParent | undefined>;
 export async function read({ 
   id, 
   ...rest
 }: EndpointOptions<operations, 'read_parents'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'read_parents'> | undefined>;
+}): Promise<ReadParentExpanded | undefined>;
 export async function read({ 
   id, 
   ...rest
-}: EndpointOptions<operations, 'read_parents'>): Promise<ReadParent | undefined> {
+}: EndpointOptions<operations, 'read_parents'>): Promise<ReadParent|ReadParentExpanded|undefined> {
   const { data: body, error } = await client().GET('/parents/{id}', {
     params: { path: { id,  }, ...rest }
   });

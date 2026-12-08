@@ -10,9 +10,8 @@ import {
 
 export const LIST_SCOPE = 'people.relationships:list';
 
-export type DeprecatedCollection = 
-  | ResponseData<operations, 'list_relationships_deprecated'>
-  | ResponseDataValuesExpanded<operations, 'list_relationships_deprecated'>;
+export type DeprecatedCollection = ResponseData<operations, 'list_relationships_deprecated'>;
+export type DeprecatedExpandedCollection = ResponseDataValuesExpanded<operations, 'list_relationships_deprecated'>;
 
 /** List Relationships: DEPRECATED */
 export async function list({ 
@@ -21,20 +20,20 @@ export async function list({
   ...rest
 }: EndpointOptions<operations, 'list_relationships_deprecated'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'list_relationships_deprecated'>>;
+}): Promise<DeprecatedCollection>;
 export async function list({ 
   id, 
   header,
   ...rest
 }: EndpointOptions<operations, 'list_relationships_deprecated'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'list_relationships_deprecated'>>;
+}): Promise<DeprecatedExpandedCollection>;
 export async function list({ 
   id, 
   header,
   ...rest
-}: EndpointOptions<operations, 'list_relationships_deprecated'>): Promise<DeprecatedCollection> {
-  const collection: DeprecatedCollection = [];
+}: EndpointOptions<operations, 'list_relationships_deprecated'>): Promise<DeprecatedCollection|DeprecatedExpandedCollection> {
+  const collection = [];
   let page = !!header && header['X-Page-Number'] ?
     header['X-Page-Number'] :
     1;
@@ -71,5 +70,5 @@ export async function list({
     page++;
     done = data.length < page_size;
   } while (!done);
-  return collection;
+  return collection as DeprecatedCollection|DeprecatedExpandedCollection;
 }

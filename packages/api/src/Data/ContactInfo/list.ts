@@ -10,9 +10,8 @@ import {
 
 export const LIST_SCOPE = 'contact_info:list';
 
-export type ListContactInfoCollection = 
-  | ResponseData<operations, 'list_contact_info'>
-  | ResponseDataValuesExpanded<operations, 'list_contact_info'>;
+export type ListContactInfoCollection = ResponseData<operations, 'list_contact_info'>;
+export type ListContactInfoExpandedCollection = ResponseDataValuesExpanded<operations, 'list_contact_info'>;
 
 /** List Contact Info */
 export async function list({ 
@@ -20,18 +19,18 @@ export async function list({
   ...rest
 }: EndpointOptions<operations, 'list_contact_info'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'list_contact_info'>>;
+}): Promise<ListContactInfoCollection>;
 export async function list({ 
   header,
   ...rest
 }: EndpointOptions<operations, 'list_contact_info'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'list_contact_info'>>;
+}): Promise<ListContactInfoExpandedCollection>;
 export async function list({ 
   header,
   ...rest
-}: EndpointOptions<operations, 'list_contact_info'>): Promise<ListContactInfoCollection> {
-  const collection: ListContactInfoCollection = [];
+}: EndpointOptions<operations, 'list_contact_info'>): Promise<ListContactInfoCollection|ListContactInfoExpandedCollection> {
+  const collection = [];
   let page = !!header && header['X-Page-Number'] ?
     header['X-Page-Number'] :
     1;
@@ -67,5 +66,5 @@ export async function list({
     page++;
     done = data.length < page_size;
   } while (!done);
-  return collection;
+  return collection as ListContactInfoCollection|ListContactInfoExpandedCollection;
 }

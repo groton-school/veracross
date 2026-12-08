@@ -10,9 +10,8 @@ import {
 
 export const READ_SCOPE = 'behavior_incident_types:read';
 
-export type ReadBehaviorIncidentType =
-  | ResponseData<operations, 'read_behavior_incident_types'>
-  | ResponseDataValuesExpanded<operations, 'read_behavior_incident_types'>;
+export type ReadBehaviorIncidentType = ResponseData<operations, 'read_behavior_incident_types'>;
+export type ReadBehaviorIncidentTypeExpanded = ResponseDataValuesExpanded<operations, 'read_behavior_incident_types'>;
 
 /** Read Behavior Incident Types */
 export async function read({ 
@@ -20,17 +19,17 @@ export async function read({
   ...rest
 }: EndpointOptions<operations, 'read_behavior_incident_types'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'read_behavior_incident_types'> | undefined>;
+}): Promise<ReadBehaviorIncidentType | undefined>;
 export async function read({ 
   id, 
   ...rest
 }: EndpointOptions<operations, 'read_behavior_incident_types'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'read_behavior_incident_types'> | undefined>;
+}): Promise<ReadBehaviorIncidentTypeExpanded | undefined>;
 export async function read({ 
   id, 
   ...rest
-}: EndpointOptions<operations, 'read_behavior_incident_types'>): Promise<ReadBehaviorIncidentType | undefined> {
+}: EndpointOptions<operations, 'read_behavior_incident_types'>): Promise<ReadBehaviorIncidentType|ReadBehaviorIncidentTypeExpanded|undefined> {
   const { data: body, error } = await client().GET('/behavior_incident_types/{id}', {
     params: { path: { id,  }, ...rest }
   });

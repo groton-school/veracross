@@ -10,9 +10,8 @@ import {
 
 export const LIST_SCOPE = 'report_card.students.academic_classifications:list';
 
-export type AcademicClassificationCollection = 
-  | ResponseData<operations, 'list_report_cards_academic_classifications'>
-  | ResponseDataValuesExpanded<operations, 'list_report_cards_academic_classifications'>;
+export type AcademicClassificationCollection = ResponseData<operations, 'list_report_cards_academic_classifications'>;
+export type AcademicClassificationExpandedCollection = ResponseDataValuesExpanded<operations, 'list_report_cards_academic_classifications'>;
 
 /** List Report Cards: Academic Classifications */
 export async function list({ 
@@ -21,20 +20,20 @@ export async function list({
   ...rest
 }: EndpointOptions<operations, 'list_report_cards_academic_classifications'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'list_report_cards_academic_classifications'>>;
+}): Promise<AcademicClassificationCollection>;
 export async function list({ 
   person_id, 
   header,
   ...rest
 }: EndpointOptions<operations, 'list_report_cards_academic_classifications'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'list_report_cards_academic_classifications'>>;
+}): Promise<AcademicClassificationExpandedCollection>;
 export async function list({ 
   person_id, 
   header,
   ...rest
-}: EndpointOptions<operations, 'list_report_cards_academic_classifications'>): Promise<AcademicClassificationCollection> {
-  const collection: AcademicClassificationCollection = [];
+}: EndpointOptions<operations, 'list_report_cards_academic_classifications'>): Promise<AcademicClassificationCollection|AcademicClassificationExpandedCollection> {
+  const collection = [];
   let page = !!header && header['X-Page-Number'] ?
     header['X-Page-Number'] :
     1;
@@ -71,5 +70,5 @@ export async function list({
     page++;
     done = data.length < page_size;
   } while (!done);
-  return collection;
+  return collection as AcademicClassificationCollection|AcademicClassificationExpandedCollection;
 }

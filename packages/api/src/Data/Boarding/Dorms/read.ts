@@ -10,9 +10,8 @@ import {
 
 export const READ_SCOPE = 'boarding.dorms:read';
 
-export type Dorm =
-  | ResponseData<operations, 'read_boarding_dorms'>
-  | ResponseDataValuesExpanded<operations, 'read_boarding_dorms'>;
+export type Dorm = ResponseData<operations, 'read_boarding_dorms'>;
+export type DormExpanded = ResponseDataValuesExpanded<operations, 'read_boarding_dorms'>;
 
 /** Read Boarding: Dorms */
 export async function read({ 
@@ -20,17 +19,17 @@ export async function read({
   ...rest
 }: EndpointOptions<operations, 'read_boarding_dorms'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'read_boarding_dorms'> | undefined>;
+}): Promise<Dorm | undefined>;
 export async function read({ 
   id, 
   ...rest
 }: EndpointOptions<operations, 'read_boarding_dorms'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'read_boarding_dorms'> | undefined>;
+}): Promise<DormExpanded | undefined>;
 export async function read({ 
   id, 
   ...rest
-}: EndpointOptions<operations, 'read_boarding_dorms'>): Promise<Dorm | undefined> {
+}: EndpointOptions<operations, 'read_boarding_dorms'>): Promise<Dorm|DormExpanded|undefined> {
   const { data: body, error } = await client().GET('/boarding/dorms/{id}', {
     params: { path: { id,  }, ...rest }
   });

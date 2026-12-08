@@ -10,9 +10,8 @@ import {
 
 export const READ_SCOPE = 'behavior:read';
 
-export type ReadBehavior =
-  | ResponseData<operations, 'read_behavior'>
-  | ResponseDataValuesExpanded<operations, 'read_behavior'>;
+export type ReadBehavior = ResponseData<operations, 'read_behavior'>;
+export type ReadBehaviorExpanded = ResponseDataValuesExpanded<operations, 'read_behavior'>;
 
 /** Read Behavior */
 export async function read({ 
@@ -20,17 +19,17 @@ export async function read({
   ...rest
 }: EndpointOptions<operations, 'read_behavior'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'read_behavior'> | undefined>;
+}): Promise<ReadBehavior | undefined>;
 export async function read({ 
   id, 
   ...rest
 }: EndpointOptions<operations, 'read_behavior'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'read_behavior'> | undefined>;
+}): Promise<ReadBehaviorExpanded | undefined>;
 export async function read({ 
   id, 
   ...rest
-}: EndpointOptions<operations, 'read_behavior'>): Promise<ReadBehavior | undefined> {
+}: EndpointOptions<operations, 'read_behavior'>): Promise<ReadBehavior|ReadBehaviorExpanded|undefined> {
   const { data: body, error } = await client().GET('/behavior/{id}', {
     params: { path: { id,  }, ...rest }
   });

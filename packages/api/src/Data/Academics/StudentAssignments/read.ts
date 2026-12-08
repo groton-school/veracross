@@ -10,9 +10,8 @@ import {
 
 export const READ_SCOPE = 'academics.student_assignments:read';
 
-export type StudentAssignment =
-  | ResponseData<operations, 'read_academics_student_assignments'>
-  | ResponseDataValuesExpanded<operations, 'read_academics_student_assignments'>;
+export type StudentAssignment = ResponseData<operations, 'read_academics_student_assignments'>;
+export type StudentAssignmentExpanded = ResponseDataValuesExpanded<operations, 'read_academics_student_assignments'>;
 
 /** Read Academics: Student Assignments */
 export async function read({ 
@@ -20,17 +19,17 @@ export async function read({
   ...rest
 }: EndpointOptions<operations, 'read_academics_student_assignments'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'read_academics_student_assignments'> | undefined>;
+}): Promise<StudentAssignment | undefined>;
 export async function read({ 
   id, 
   ...rest
 }: EndpointOptions<operations, 'read_academics_student_assignments'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'read_academics_student_assignments'> | undefined>;
+}): Promise<StudentAssignmentExpanded | undefined>;
 export async function read({ 
   id, 
   ...rest
-}: EndpointOptions<operations, 'read_academics_student_assignments'>): Promise<StudentAssignment | undefined> {
+}: EndpointOptions<operations, 'read_academics_student_assignments'>): Promise<StudentAssignment|StudentAssignmentExpanded|undefined> {
   const { data: body, error } = await client().GET('/academics/student_assignments/{id}', {
     params: { path: { id,  }, ...rest }
   });

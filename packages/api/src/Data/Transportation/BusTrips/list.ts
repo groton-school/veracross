@@ -10,9 +10,8 @@ import {
 
 export const LIST_SCOPE = 'transportation.bus_trips:list';
 
-export type BusTripCollection = 
-  | ResponseData<operations, 'list_transportation_bus_trips'>
-  | ResponseDataValuesExpanded<operations, 'list_transportation_bus_trips'>;
+export type BusTripCollection = ResponseData<operations, 'list_transportation_bus_trips'>;
+export type BusTripExpandedCollection = ResponseDataValuesExpanded<operations, 'list_transportation_bus_trips'>;
 
 /** List Transportation: Bus Trips */
 export async function list({ 
@@ -20,18 +19,18 @@ export async function list({
   ...rest
 }: EndpointOptions<operations, 'list_transportation_bus_trips'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'list_transportation_bus_trips'>>;
+}): Promise<BusTripCollection>;
 export async function list({ 
   header,
   ...rest
 }: EndpointOptions<operations, 'list_transportation_bus_trips'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'list_transportation_bus_trips'>>;
+}): Promise<BusTripExpandedCollection>;
 export async function list({ 
   header,
   ...rest
-}: EndpointOptions<operations, 'list_transportation_bus_trips'>): Promise<BusTripCollection> {
-  const collection: BusTripCollection = [];
+}: EndpointOptions<operations, 'list_transportation_bus_trips'>): Promise<BusTripCollection|BusTripExpandedCollection> {
+  const collection = [];
   let page = !!header && header['X-Page-Number'] ?
     header['X-Page-Number'] :
     1;
@@ -67,5 +66,5 @@ export async function list({
     page++;
     done = data.length < page_size;
   } while (!done);
-  return collection;
+  return collection as BusTripCollection|BusTripExpandedCollection;
 }

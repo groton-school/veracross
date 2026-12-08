@@ -10,9 +10,8 @@ import {
 
 export const LIST_SCOPE = 'academics.config.grade_levels:list';
 
-export type ConfigurationGradeLevelCollection = 
-  | ResponseData<operations, 'list_academics_configuration_grade_levels'>
-  | ResponseDataValuesExpanded<operations, 'list_academics_configuration_grade_levels'>;
+export type ConfigurationGradeLevelCollection = ResponseData<operations, 'list_academics_configuration_grade_levels'>;
+export type ConfigurationGradeLevelExpandedCollection = ResponseDataValuesExpanded<operations, 'list_academics_configuration_grade_levels'>;
 
 /** List Academics: Configuration - Grade Levels */
 export async function list({ 
@@ -20,18 +19,18 @@ export async function list({
   ...rest
 }: EndpointOptions<operations, 'list_academics_configuration_grade_levels'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'list_academics_configuration_grade_levels'>>;
+}): Promise<ConfigurationGradeLevelCollection>;
 export async function list({ 
   header,
   ...rest
 }: EndpointOptions<operations, 'list_academics_configuration_grade_levels'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'list_academics_configuration_grade_levels'>>;
+}): Promise<ConfigurationGradeLevelExpandedCollection>;
 export async function list({ 
   header,
   ...rest
-}: EndpointOptions<operations, 'list_academics_configuration_grade_levels'>): Promise<ConfigurationGradeLevelCollection> {
-  const collection: ConfigurationGradeLevelCollection = [];
+}: EndpointOptions<operations, 'list_academics_configuration_grade_levels'>): Promise<ConfigurationGradeLevelCollection|ConfigurationGradeLevelExpandedCollection> {
+  const collection = [];
   let page = !!header && header['X-Page-Number'] ?
     header['X-Page-Number'] :
     1;
@@ -67,5 +66,5 @@ export async function list({
     page++;
     done = data.length < page_size;
   } while (!done);
-  return collection;
+  return collection as ConfigurationGradeLevelCollection|ConfigurationGradeLevelExpandedCollection;
 }

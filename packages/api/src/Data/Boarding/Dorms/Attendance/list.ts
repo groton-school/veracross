@@ -10,9 +10,8 @@ import {
 
 export const LIST_SCOPE = 'boarding.dorms.attendance:list';
 
-export type DormAttendanceCollection = 
-  | ResponseData<operations, 'list_boarding_dorm_attendance'>
-  | ResponseDataValuesExpanded<operations, 'list_boarding_dorm_attendance'>;
+export type DormAttendanceCollection = ResponseData<operations, 'list_boarding_dorm_attendance'>;
+export type DormAttendanceExpandedCollection = ResponseDataValuesExpanded<operations, 'list_boarding_dorm_attendance'>;
 
 /** List Boarding: Dorm Attendance */
 export async function list({ 
@@ -21,20 +20,20 @@ export async function list({
   ...rest
 }: EndpointOptions<operations, 'list_boarding_dorm_attendance'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'list_boarding_dorm_attendance'>>;
+}): Promise<DormAttendanceCollection>;
 export async function list({ 
   internal_dorm_id, 
   header,
   ...rest
 }: EndpointOptions<operations, 'list_boarding_dorm_attendance'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'list_boarding_dorm_attendance'>>;
+}): Promise<DormAttendanceExpandedCollection>;
 export async function list({ 
   internal_dorm_id, 
   header,
   ...rest
-}: EndpointOptions<operations, 'list_boarding_dorm_attendance'>): Promise<DormAttendanceCollection> {
-  const collection: DormAttendanceCollection = [];
+}: EndpointOptions<operations, 'list_boarding_dorm_attendance'>): Promise<DormAttendanceCollection|DormAttendanceExpandedCollection> {
+  const collection = [];
   let page = !!header && header['X-Page-Number'] ?
     header['X-Page-Number'] :
     1;
@@ -71,5 +70,5 @@ export async function list({
     page++;
     done = data.length < page_size;
   } while (!done);
-  return collection;
+  return collection as DormAttendanceCollection|DormAttendanceExpandedCollection;
 }

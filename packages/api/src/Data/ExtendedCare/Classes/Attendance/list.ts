@@ -10,9 +10,8 @@ import {
 
 export const LIST_SCOPE = 'extended_care.classes.attendance:list';
 
-export type ClassAttendanceCollection = 
-  | ResponseData<operations, 'list_extended_care_class_attendance'>
-  | ResponseDataValuesExpanded<operations, 'list_extended_care_class_attendance'>;
+export type ClassAttendanceCollection = ResponseData<operations, 'list_extended_care_class_attendance'>;
+export type ClassAttendanceExpandedCollection = ResponseDataValuesExpanded<operations, 'list_extended_care_class_attendance'>;
 
 /** List Extended Care: Class Attendance */
 export async function list({ 
@@ -21,20 +20,20 @@ export async function list({
   ...rest
 }: EndpointOptions<operations, 'list_extended_care_class_attendance'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'list_extended_care_class_attendance'>>;
+}): Promise<ClassAttendanceCollection>;
 export async function list({ 
   internal_class_id, 
   header,
   ...rest
 }: EndpointOptions<operations, 'list_extended_care_class_attendance'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'list_extended_care_class_attendance'>>;
+}): Promise<ClassAttendanceExpandedCollection>;
 export async function list({ 
   internal_class_id, 
   header,
   ...rest
-}: EndpointOptions<operations, 'list_extended_care_class_attendance'>): Promise<ClassAttendanceCollection> {
-  const collection: ClassAttendanceCollection = [];
+}: EndpointOptions<operations, 'list_extended_care_class_attendance'>): Promise<ClassAttendanceCollection|ClassAttendanceExpandedCollection> {
+  const collection = [];
   let page = !!header && header['X-Page-Number'] ?
     header['X-Page-Number'] :
     1;
@@ -71,5 +70,5 @@ export async function list({
     page++;
     done = data.length < page_size;
   } while (!done);
-  return collection;
+  return collection as ClassAttendanceCollection|ClassAttendanceExpandedCollection;
 }

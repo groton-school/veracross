@@ -10,9 +10,8 @@ import {
 
 export const LIST_SCOPE = 'resident_statuses:list';
 
-export type ListResidentStatusCollection = 
-  | ResponseData<operations, 'list_resident_statuses'>
-  | ResponseDataValuesExpanded<operations, 'list_resident_statuses'>;
+export type ListResidentStatusCollection = ResponseData<operations, 'list_resident_statuses'>;
+export type ListResidentStatusExpandedCollection = ResponseDataValuesExpanded<operations, 'list_resident_statuses'>;
 
 /** List Resident Statuses */
 export async function list({ 
@@ -20,18 +19,18 @@ export async function list({
   ...rest
 }: EndpointOptions<operations, 'list_resident_statuses'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'list_resident_statuses'>>;
+}): Promise<ListResidentStatusCollection>;
 export async function list({ 
   header,
   ...rest
 }: EndpointOptions<operations, 'list_resident_statuses'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'list_resident_statuses'>>;
+}): Promise<ListResidentStatusExpandedCollection>;
 export async function list({ 
   header,
   ...rest
-}: EndpointOptions<operations, 'list_resident_statuses'>): Promise<ListResidentStatusCollection> {
-  const collection: ListResidentStatusCollection = [];
+}: EndpointOptions<operations, 'list_resident_statuses'>): Promise<ListResidentStatusCollection|ListResidentStatusExpandedCollection> {
+  const collection = [];
   let page = !!header && header['X-Page-Number'] ?
     header['X-Page-Number'] :
     1;
@@ -67,5 +66,5 @@ export async function list({
     page++;
     done = data.length < page_size;
   } while (!done);
-  return collection;
+  return collection as ListResidentStatusCollection|ListResidentStatusExpandedCollection;
 }

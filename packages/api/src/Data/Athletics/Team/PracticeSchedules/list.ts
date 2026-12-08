@@ -10,9 +10,8 @@ import {
 
 export const LIST_SCOPE = 'athletics.team.practice_schedules:list';
 
-export type TeamPracticeScheduleCollection = 
-  | ResponseData<operations, 'list_athletics_team_practice_schedules'>
-  | ResponseDataValuesExpanded<operations, 'list_athletics_team_practice_schedules'>;
+export type TeamPracticeScheduleCollection = ResponseData<operations, 'list_athletics_team_practice_schedules'>;
+export type TeamPracticeScheduleExpandedCollection = ResponseDataValuesExpanded<operations, 'list_athletics_team_practice_schedules'>;
 
 /** List Athletics: Team Practice Schedules */
 export async function list({ 
@@ -21,20 +20,20 @@ export async function list({
   ...rest
 }: EndpointOptions<operations, 'list_athletics_team_practice_schedules'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'list_athletics_team_practice_schedules'>>;
+}): Promise<TeamPracticeScheduleCollection>;
 export async function list({ 
   id, 
   header,
   ...rest
 }: EndpointOptions<operations, 'list_athletics_team_practice_schedules'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'list_athletics_team_practice_schedules'>>;
+}): Promise<TeamPracticeScheduleExpandedCollection>;
 export async function list({ 
   id, 
   header,
   ...rest
-}: EndpointOptions<operations, 'list_athletics_team_practice_schedules'>): Promise<TeamPracticeScheduleCollection> {
-  const collection: TeamPracticeScheduleCollection = [];
+}: EndpointOptions<operations, 'list_athletics_team_practice_schedules'>): Promise<TeamPracticeScheduleCollection|TeamPracticeScheduleExpandedCollection> {
+  const collection = [];
   let page = !!header && header['X-Page-Number'] ?
     header['X-Page-Number'] :
     1;
@@ -71,5 +70,5 @@ export async function list({
     page++;
     done = data.length < page_size;
   } while (!done);
-  return collection;
+  return collection as TeamPracticeScheduleCollection|TeamPracticeScheduleExpandedCollection;
 }

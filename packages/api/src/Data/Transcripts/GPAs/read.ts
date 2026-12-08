@@ -10,9 +10,8 @@ import {
 
 export const READ_SCOPE = 'transcripts.gpas:read';
 
-export type GpA =
-  | ResponseData<operations, 'read_transcripts_gpas'>
-  | ResponseDataValuesExpanded<operations, 'read_transcripts_gpas'>;
+export type GpA = ResponseData<operations, 'read_transcripts_gpas'>;
+export type GpAExpanded = ResponseDataValuesExpanded<operations, 'read_transcripts_gpas'>;
 
 /** Read Transcripts: GPAs */
 export async function read({ 
@@ -21,19 +20,19 @@ export async function read({
   ...rest
 }: EndpointOptions<operations, 'read_transcripts_gpas'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'read_transcripts_gpas'> | undefined>;
+}): Promise<GpA | undefined>;
 export async function read({ 
   person_id, 
   id, 
   ...rest
 }: EndpointOptions<operations, 'read_transcripts_gpas'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'read_transcripts_gpas'> | undefined>;
+}): Promise<GpAExpanded | undefined>;
 export async function read({ 
   person_id, 
   id, 
   ...rest
-}: EndpointOptions<operations, 'read_transcripts_gpas'>): Promise<GpA | undefined> {
+}: EndpointOptions<operations, 'read_transcripts_gpas'>): Promise<GpA|GpAExpanded|undefined> {
   const { data: body, error } = await client().GET('/transcripts/{person_id}/gpas/{id}', {
     params: { path: { person_id, id,  }, ...rest }
   });

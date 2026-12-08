@@ -10,9 +10,8 @@ import {
 
 export const LIST_SCOPE = 'finance.ap_invoice_items:list';
 
-export type APInvoiceItemCollection = 
-  | ResponseData<operations, 'list_finance_ap_invoice_items'>
-  | ResponseDataValuesExpanded<operations, 'list_finance_ap_invoice_items'>;
+export type APInvoiceItemCollection = ResponseData<operations, 'list_finance_ap_invoice_items'>;
+export type APInvoiceItemExpandedCollection = ResponseDataValuesExpanded<operations, 'list_finance_ap_invoice_items'>;
 
 /** List Finance: AP Invoice Items */
 export async function list({ 
@@ -20,18 +19,18 @@ export async function list({
   ...rest
 }: EndpointOptions<operations, 'list_finance_ap_invoice_items'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'list_finance_ap_invoice_items'>>;
+}): Promise<APInvoiceItemCollection>;
 export async function list({ 
   header,
   ...rest
 }: EndpointOptions<operations, 'list_finance_ap_invoice_items'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'list_finance_ap_invoice_items'>>;
+}): Promise<APInvoiceItemExpandedCollection>;
 export async function list({ 
   header,
   ...rest
-}: EndpointOptions<operations, 'list_finance_ap_invoice_items'>): Promise<APInvoiceItemCollection> {
-  const collection: APInvoiceItemCollection = [];
+}: EndpointOptions<operations, 'list_finance_ap_invoice_items'>): Promise<APInvoiceItemCollection|APInvoiceItemExpandedCollection> {
+  const collection = [];
   let page = !!header && header['X-Page-Number'] ?
     header['X-Page-Number'] :
     1;
@@ -67,5 +66,5 @@ export async function list({
     page++;
     done = data.length < page_size;
   } while (!done);
-  return collection;
+  return collection as APInvoiceItemCollection|APInvoiceItemExpandedCollection;
 }

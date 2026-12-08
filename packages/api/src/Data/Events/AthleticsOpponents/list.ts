@@ -10,9 +10,8 @@ import {
 
 export const LIST_SCOPE = 'events.athletics_opponents:list';
 
-export type AthleticsOpponentCollection = 
-  | ResponseData<operations, 'list_events_athletics_opponents'>
-  | ResponseDataValuesExpanded<operations, 'list_events_athletics_opponents'>;
+export type AthleticsOpponentCollection = ResponseData<operations, 'list_events_athletics_opponents'>;
+export type AthleticsOpponentExpandedCollection = ResponseDataValuesExpanded<operations, 'list_events_athletics_opponents'>;
 
 /** List Events: Athletics Opponents */
 export async function list({ 
@@ -20,18 +19,18 @@ export async function list({
   ...rest
 }: EndpointOptions<operations, 'list_events_athletics_opponents'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'list_events_athletics_opponents'>>;
+}): Promise<AthleticsOpponentCollection>;
 export async function list({ 
   header,
   ...rest
 }: EndpointOptions<operations, 'list_events_athletics_opponents'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'list_events_athletics_opponents'>>;
+}): Promise<AthleticsOpponentExpandedCollection>;
 export async function list({ 
   header,
   ...rest
-}: EndpointOptions<operations, 'list_events_athletics_opponents'>): Promise<AthleticsOpponentCollection> {
-  const collection: AthleticsOpponentCollection = [];
+}: EndpointOptions<operations, 'list_events_athletics_opponents'>): Promise<AthleticsOpponentCollection|AthleticsOpponentExpandedCollection> {
+  const collection = [];
   let page = !!header && header['X-Page-Number'] ?
     header['X-Page-Number'] :
     1;
@@ -67,5 +66,5 @@ export async function list({
     page++;
     done = data.length < page_size;
   } while (!done);
-  return collection;
+  return collection as AthleticsOpponentCollection|AthleticsOpponentExpandedCollection;
 }

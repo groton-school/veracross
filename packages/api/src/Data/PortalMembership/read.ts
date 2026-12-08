@@ -10,9 +10,8 @@ import {
 
 export const READ_SCOPE = 'portal_membership:read';
 
-export type ReadPortalMembership =
-  | ResponseData<operations, 'read_portal_membership'>
-  | ResponseDataValuesExpanded<operations, 'read_portal_membership'>;
+export type ReadPortalMembership = ResponseData<operations, 'read_portal_membership'>;
+export type ReadPortalMembershipExpanded = ResponseDataValuesExpanded<operations, 'read_portal_membership'>;
 
 /** Read Portal Membership */
 export async function read({ 
@@ -20,17 +19,17 @@ export async function read({
   ...rest
 }: EndpointOptions<operations, 'read_portal_membership'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'read_portal_membership'> | undefined>;
+}): Promise<ReadPortalMembership | undefined>;
 export async function read({ 
   id, 
   ...rest
 }: EndpointOptions<operations, 'read_portal_membership'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'read_portal_membership'> | undefined>;
+}): Promise<ReadPortalMembershipExpanded | undefined>;
 export async function read({ 
   id, 
   ...rest
-}: EndpointOptions<operations, 'read_portal_membership'>): Promise<ReadPortalMembership | undefined> {
+}: EndpointOptions<operations, 'read_portal_membership'>): Promise<ReadPortalMembership|ReadPortalMembershipExpanded|undefined> {
   const { data: body, error } = await client().GET('/portal_membership/{id}', {
     params: { path: { id,  }, ...rest }
   });

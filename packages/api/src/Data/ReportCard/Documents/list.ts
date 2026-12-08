@@ -10,9 +10,8 @@ import {
 
 export const LIST_SCOPE = 'report_card.documents:list';
 
-export type DocumentCollection = 
-  | ResponseData<operations, 'list_report_cards_documents'>
-  | ResponseDataValuesExpanded<operations, 'list_report_cards_documents'>;
+export type DocumentCollection = ResponseData<operations, 'list_report_cards_documents'>;
+export type DocumentExpandedCollection = ResponseDataValuesExpanded<operations, 'list_report_cards_documents'>;
 
 /** List Report Cards: Documents */
 export async function list({ 
@@ -20,18 +19,18 @@ export async function list({
   ...rest
 }: EndpointOptions<operations, 'list_report_cards_documents'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'list_report_cards_documents'>>;
+}): Promise<DocumentCollection>;
 export async function list({ 
   header,
   ...rest
 }: EndpointOptions<operations, 'list_report_cards_documents'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'list_report_cards_documents'>>;
+}): Promise<DocumentExpandedCollection>;
 export async function list({ 
   header,
   ...rest
-}: EndpointOptions<operations, 'list_report_cards_documents'>): Promise<DocumentCollection> {
-  const collection: DocumentCollection = [];
+}: EndpointOptions<operations, 'list_report_cards_documents'>): Promise<DocumentCollection|DocumentExpandedCollection> {
+  const collection = [];
   let page = !!header && header['X-Page-Number'] ?
     header['X-Page-Number'] :
     1;
@@ -67,5 +66,5 @@ export async function list({
     page++;
     done = data.length < page_size;
   } while (!done);
-  return collection;
+  return collection as DocumentCollection|DocumentExpandedCollection;
 }

@@ -10,9 +10,8 @@ import {
 
 export const READ_SCOPE = 'finance.vendors:read';
 
-export type Vendor =
-  | ResponseData<operations, 'read_finance_vendors'>
-  | ResponseDataValuesExpanded<operations, 'read_finance_vendors'>;
+export type Vendor = ResponseData<operations, 'read_finance_vendors'>;
+export type VendorExpanded = ResponseDataValuesExpanded<operations, 'read_finance_vendors'>;
 
 /** Read Finance: Vendors */
 export async function read({ 
@@ -20,17 +19,17 @@ export async function read({
   ...rest
 }: EndpointOptions<operations, 'read_finance_vendors'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'read_finance_vendors'> | undefined>;
+}): Promise<Vendor | undefined>;
 export async function read({ 
   id, 
   ...rest
 }: EndpointOptions<operations, 'read_finance_vendors'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'read_finance_vendors'> | undefined>;
+}): Promise<VendorExpanded | undefined>;
 export async function read({ 
   id, 
   ...rest
-}: EndpointOptions<operations, 'read_finance_vendors'>): Promise<Vendor | undefined> {
+}: EndpointOptions<operations, 'read_finance_vendors'>): Promise<Vendor|VendorExpanded|undefined> {
   const { data: body, error } = await client().GET('/finance/vendors/{id}', {
     params: { path: { id,  }, ...rest }
   });

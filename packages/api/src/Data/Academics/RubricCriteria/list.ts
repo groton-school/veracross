@@ -10,9 +10,8 @@ import {
 
 export const LIST_SCOPE = 'academics.rubric_criteria:list';
 
-export type RubricCriterionCollection = 
-  | ResponseData<operations, 'list_academics_rubric_criteria'>
-  | ResponseDataValuesExpanded<operations, 'list_academics_rubric_criteria'>;
+export type RubricCriterionCollection = ResponseData<operations, 'list_academics_rubric_criteria'>;
+export type RubricCriterionExpandedCollection = ResponseDataValuesExpanded<operations, 'list_academics_rubric_criteria'>;
 
 /** List Academics: Rubric Criteria */
 export async function list({ 
@@ -20,18 +19,18 @@ export async function list({
   ...rest
 }: EndpointOptions<operations, 'list_academics_rubric_criteria'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'list_academics_rubric_criteria'>>;
+}): Promise<RubricCriterionCollection>;
 export async function list({ 
   header,
   ...rest
 }: EndpointOptions<operations, 'list_academics_rubric_criteria'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'list_academics_rubric_criteria'>>;
+}): Promise<RubricCriterionExpandedCollection>;
 export async function list({ 
   header,
   ...rest
-}: EndpointOptions<operations, 'list_academics_rubric_criteria'>): Promise<RubricCriterionCollection> {
-  const collection: RubricCriterionCollection = [];
+}: EndpointOptions<operations, 'list_academics_rubric_criteria'>): Promise<RubricCriterionCollection|RubricCriterionExpandedCollection> {
+  const collection = [];
   let page = !!header && header['X-Page-Number'] ?
     header['X-Page-Number'] :
     1;
@@ -67,5 +66,5 @@ export async function list({
     page++;
     done = data.length < page_size;
   } while (!done);
-  return collection;
+  return collection as RubricCriterionCollection|RubricCriterionExpandedCollection;
 }

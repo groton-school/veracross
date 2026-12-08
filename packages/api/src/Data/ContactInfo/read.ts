@@ -10,9 +10,8 @@ import {
 
 export const READ_SCOPE = 'contact_info:read';
 
-export type ReadContactInfo =
-  | ResponseData<operations, 'read_contact_info'>
-  | ResponseDataValuesExpanded<operations, 'read_contact_info'>;
+export type ReadContactInfo = ResponseData<operations, 'read_contact_info'>;
+export type ReadContactInfoExpanded = ResponseDataValuesExpanded<operations, 'read_contact_info'>;
 
 /** Read Contact Info */
 export async function read({ 
@@ -20,17 +19,17 @@ export async function read({
   ...rest
 }: EndpointOptions<operations, 'read_contact_info'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'read_contact_info'> | undefined>;
+}): Promise<ReadContactInfo | undefined>;
 export async function read({ 
   id, 
   ...rest
 }: EndpointOptions<operations, 'read_contact_info'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'read_contact_info'> | undefined>;
+}): Promise<ReadContactInfoExpanded | undefined>;
 export async function read({ 
   id, 
   ...rest
-}: EndpointOptions<operations, 'read_contact_info'>): Promise<ReadContactInfo | undefined> {
+}: EndpointOptions<operations, 'read_contact_info'>): Promise<ReadContactInfo|ReadContactInfoExpanded|undefined> {
   const { data: body, error } = await client().GET('/contact_info/{id}', {
     params: { path: { id,  }, ...rest }
   });

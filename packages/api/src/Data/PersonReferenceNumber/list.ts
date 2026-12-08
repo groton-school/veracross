@@ -10,9 +10,8 @@ import {
 
 export const LIST_SCOPE = 'person_reference_number:list';
 
-export type ListPersonReferenceNumberCollection = 
-  | ResponseData<operations, 'list_person_reference_number'>
-  | ResponseDataValuesExpanded<operations, 'list_person_reference_number'>;
+export type ListPersonReferenceNumberCollection = ResponseData<operations, 'list_person_reference_number'>;
+export type ListPersonReferenceNumberExpandedCollection = ResponseDataValuesExpanded<operations, 'list_person_reference_number'>;
 
 /** List Person Reference Number */
 export async function list({ 
@@ -20,18 +19,18 @@ export async function list({
   ...rest
 }: EndpointOptions<operations, 'list_person_reference_number'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'list_person_reference_number'>>;
+}): Promise<ListPersonReferenceNumberCollection>;
 export async function list({ 
   header,
   ...rest
 }: EndpointOptions<operations, 'list_person_reference_number'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'list_person_reference_number'>>;
+}): Promise<ListPersonReferenceNumberExpandedCollection>;
 export async function list({ 
   header,
   ...rest
-}: EndpointOptions<operations, 'list_person_reference_number'>): Promise<ListPersonReferenceNumberCollection> {
-  const collection: ListPersonReferenceNumberCollection = [];
+}: EndpointOptions<operations, 'list_person_reference_number'>): Promise<ListPersonReferenceNumberCollection|ListPersonReferenceNumberExpandedCollection> {
+  const collection = [];
   let page = !!header && header['X-Page-Number'] ?
     header['X-Page-Number'] :
     1;
@@ -67,5 +66,5 @@ export async function list({
     page++;
     done = data.length < page_size;
   } while (!done);
-  return collection;
+  return collection as ListPersonReferenceNumberCollection|ListPersonReferenceNumberExpandedCollection;
 }

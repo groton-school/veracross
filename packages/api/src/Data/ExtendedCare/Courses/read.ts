@@ -10,9 +10,8 @@ import {
 
 export const READ_SCOPE = 'extended_care.courses:read';
 
-export type Course =
-  | ResponseData<operations, 'read_extended_care_courses'>
-  | ResponseDataValuesExpanded<operations, 'read_extended_care_courses'>;
+export type Course = ResponseData<operations, 'read_extended_care_courses'>;
+export type CourseExpanded = ResponseDataValuesExpanded<operations, 'read_extended_care_courses'>;
 
 /** Read Extended Care: Courses */
 export async function read({ 
@@ -20,17 +19,17 @@ export async function read({
   ...rest
 }: EndpointOptions<operations, 'read_extended_care_courses'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'read_extended_care_courses'> | undefined>;
+}): Promise<Course | undefined>;
 export async function read({ 
   id, 
   ...rest
 }: EndpointOptions<operations, 'read_extended_care_courses'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'read_extended_care_courses'> | undefined>;
+}): Promise<CourseExpanded | undefined>;
 export async function read({ 
   id, 
   ...rest
-}: EndpointOptions<operations, 'read_extended_care_courses'>): Promise<Course | undefined> {
+}: EndpointOptions<operations, 'read_extended_care_courses'>): Promise<Course|CourseExpanded|undefined> {
   const { data: body, error } = await client().GET('/extended_care/courses/{id}', {
     params: { path: { id,  }, ...rest }
   });

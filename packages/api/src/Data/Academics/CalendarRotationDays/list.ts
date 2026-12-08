@@ -10,9 +10,8 @@ import {
 
 export const LIST_SCOPE = 'academics.calendar_rotation_days:list';
 
-export type CalendarRotationDayCollection = 
-  | ResponseData<operations, 'list_academics_calendar_rotation_days'>
-  | ResponseDataValuesExpanded<operations, 'list_academics_calendar_rotation_days'>;
+export type CalendarRotationDayCollection = ResponseData<operations, 'list_academics_calendar_rotation_days'>;
+export type CalendarRotationDayExpandedCollection = ResponseDataValuesExpanded<operations, 'list_academics_calendar_rotation_days'>;
 
 /** List Academics: Calendar Rotation Days */
 export async function list({ 
@@ -20,18 +19,18 @@ export async function list({
   ...rest
 }: EndpointOptions<operations, 'list_academics_calendar_rotation_days'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'list_academics_calendar_rotation_days'>>;
+}): Promise<CalendarRotationDayCollection>;
 export async function list({ 
   header,
   ...rest
 }: EndpointOptions<operations, 'list_academics_calendar_rotation_days'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'list_academics_calendar_rotation_days'>>;
+}): Promise<CalendarRotationDayExpandedCollection>;
 export async function list({ 
   header,
   ...rest
-}: EndpointOptions<operations, 'list_academics_calendar_rotation_days'>): Promise<CalendarRotationDayCollection> {
-  const collection: CalendarRotationDayCollection = [];
+}: EndpointOptions<operations, 'list_academics_calendar_rotation_days'>): Promise<CalendarRotationDayCollection|CalendarRotationDayExpandedCollection> {
+  const collection = [];
   let page = !!header && header['X-Page-Number'] ?
     header['X-Page-Number'] :
     1;
@@ -67,5 +66,5 @@ export async function list({
     page++;
     done = data.length < page_size;
   } while (!done);
-  return collection;
+  return collection as CalendarRotationDayCollection|CalendarRotationDayExpandedCollection;
 }

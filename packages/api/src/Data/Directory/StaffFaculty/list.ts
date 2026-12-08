@@ -10,9 +10,8 @@ import {
 
 export const LIST_SCOPE = 'directory.staff_faculty:list';
 
-export type StaffFacultyCollection = 
-  | ResponseData<operations, 'list_directory_staff_faculty'>
-  | ResponseDataValuesExpanded<operations, 'list_directory_staff_faculty'>;
+export type StaffFacultyCollection = ResponseData<operations, 'list_directory_staff_faculty'>;
+export type StaffFacultyExpandedCollection = ResponseDataValuesExpanded<operations, 'list_directory_staff_faculty'>;
 
 /** List Directory: Staff/Faculty */
 export async function list({ 
@@ -20,18 +19,18 @@ export async function list({
   ...rest
 }: EndpointOptions<operations, 'list_directory_staff_faculty'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'list_directory_staff_faculty'>>;
+}): Promise<StaffFacultyCollection>;
 export async function list({ 
   header,
   ...rest
 }: EndpointOptions<operations, 'list_directory_staff_faculty'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'list_directory_staff_faculty'>>;
+}): Promise<StaffFacultyExpandedCollection>;
 export async function list({ 
   header,
   ...rest
-}: EndpointOptions<operations, 'list_directory_staff_faculty'>): Promise<StaffFacultyCollection> {
-  const collection: StaffFacultyCollection = [];
+}: EndpointOptions<operations, 'list_directory_staff_faculty'>): Promise<StaffFacultyCollection|StaffFacultyExpandedCollection> {
+  const collection = [];
   let page = !!header && header['X-Page-Number'] ?
     header['X-Page-Number'] :
     1;
@@ -67,5 +66,5 @@ export async function list({
     page++;
     done = data.length < page_size;
   } while (!done);
-  return collection;
+  return collection as StaffFacultyCollection|StaffFacultyExpandedCollection;
 }

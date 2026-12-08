@@ -10,9 +10,8 @@ import {
 
 export const LIST_SCOPE = 'academics.student_alerts:list';
 
-export type StudentAlertCollection = 
-  | ResponseData<operations, 'list_academics_student_alerts'>
-  | ResponseDataValuesExpanded<operations, 'list_academics_student_alerts'>;
+export type StudentAlertCollection = ResponseData<operations, 'list_academics_student_alerts'>;
+export type StudentAlertExpandedCollection = ResponseDataValuesExpanded<operations, 'list_academics_student_alerts'>;
 
 /** List Academics: Student Alerts */
 export async function list({ 
@@ -20,18 +19,18 @@ export async function list({
   ...rest
 }: EndpointOptions<operations, 'list_academics_student_alerts'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'list_academics_student_alerts'>>;
+}): Promise<StudentAlertCollection>;
 export async function list({ 
   header,
   ...rest
 }: EndpointOptions<operations, 'list_academics_student_alerts'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'list_academics_student_alerts'>>;
+}): Promise<StudentAlertExpandedCollection>;
 export async function list({ 
   header,
   ...rest
-}: EndpointOptions<operations, 'list_academics_student_alerts'>): Promise<StudentAlertCollection> {
-  const collection: StudentAlertCollection = [];
+}: EndpointOptions<operations, 'list_academics_student_alerts'>): Promise<StudentAlertCollection|StudentAlertExpandedCollection> {
+  const collection = [];
   let page = !!header && header['X-Page-Number'] ?
     header['X-Page-Number'] :
     1;
@@ -67,5 +66,5 @@ export async function list({
     page++;
     done = data.length < page_size;
   } while (!done);
-  return collection;
+  return collection as StudentAlertCollection|StudentAlertExpandedCollection;
 }

@@ -10,9 +10,8 @@ import {
 
 export const LIST_SCOPE = 'academics.config.blocks_by_block_groups:list';
 
-export type BlocksByGroupCollection = 
-  | ResponseData<operations, 'list_academics_blocks_by_group'>
-  | ResponseDataValuesExpanded<operations, 'list_academics_blocks_by_group'>;
+export type BlocksByGroupCollection = ResponseData<operations, 'list_academics_blocks_by_group'>;
+export type BlocksByGroupExpandedCollection = ResponseDataValuesExpanded<operations, 'list_academics_blocks_by_group'>;
 
 /** List Academics: Blocks by Group */
 export async function list({ 
@@ -20,18 +19,18 @@ export async function list({
   ...rest
 }: EndpointOptions<operations, 'list_academics_blocks_by_group'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'list_academics_blocks_by_group'>>;
+}): Promise<BlocksByGroupCollection>;
 export async function list({ 
   header,
   ...rest
 }: EndpointOptions<operations, 'list_academics_blocks_by_group'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'list_academics_blocks_by_group'>>;
+}): Promise<BlocksByGroupExpandedCollection>;
 export async function list({ 
   header,
   ...rest
-}: EndpointOptions<operations, 'list_academics_blocks_by_group'>): Promise<BlocksByGroupCollection> {
-  const collection: BlocksByGroupCollection = [];
+}: EndpointOptions<operations, 'list_academics_blocks_by_group'>): Promise<BlocksByGroupCollection|BlocksByGroupExpandedCollection> {
+  const collection = [];
   let page = !!header && header['X-Page-Number'] ?
     header['X-Page-Number'] :
     1;
@@ -67,5 +66,5 @@ export async function list({
     page++;
     done = data.length < page_size;
   } while (!done);
-  return collection;
+  return collection as BlocksByGroupCollection|BlocksByGroupExpandedCollection;
 }

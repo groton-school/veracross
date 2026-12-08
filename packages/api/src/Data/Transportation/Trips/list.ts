@@ -10,9 +10,8 @@ import {
 
 export const LIST_SCOPE = 'transportation.trips:list';
 
-export type TripCollection = 
-  | ResponseData<operations, 'list_transportation_trips'>
-  | ResponseDataValuesExpanded<operations, 'list_transportation_trips'>;
+export type TripCollection = ResponseData<operations, 'list_transportation_trips'>;
+export type TripExpandedCollection = ResponseDataValuesExpanded<operations, 'list_transportation_trips'>;
 
 /** List Transportation: Trips */
 export async function list({ 
@@ -20,18 +19,18 @@ export async function list({
   ...rest
 }: EndpointOptions<operations, 'list_transportation_trips'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'list_transportation_trips'>>;
+}): Promise<TripCollection>;
 export async function list({ 
   header,
   ...rest
 }: EndpointOptions<operations, 'list_transportation_trips'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'list_transportation_trips'>>;
+}): Promise<TripExpandedCollection>;
 export async function list({ 
   header,
   ...rest
-}: EndpointOptions<operations, 'list_transportation_trips'>): Promise<TripCollection> {
-  const collection: TripCollection = [];
+}: EndpointOptions<operations, 'list_transportation_trips'>): Promise<TripCollection|TripExpandedCollection> {
+  const collection = [];
   let page = !!header && header['X-Page-Number'] ?
     header['X-Page-Number'] :
     1;
@@ -67,5 +66,5 @@ export async function list({
     page++;
     done = data.length < page_size;
   } while (!done);
-  return collection;
+  return collection as TripCollection|TripExpandedCollection;
 }

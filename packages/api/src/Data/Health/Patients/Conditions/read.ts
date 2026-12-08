@@ -10,9 +10,8 @@ import {
 
 export const READ_SCOPE = 'health.patients.conditions:read';
 
-export type PatientCondition =
-  | ResponseData<operations, 'read_health_patient_conditions'>
-  | ResponseDataValuesExpanded<operations, 'read_health_patient_conditions'>;
+export type PatientCondition = ResponseData<operations, 'read_health_patient_conditions'>;
+export type PatientConditionExpanded = ResponseDataValuesExpanded<operations, 'read_health_patient_conditions'>;
 
 /** Read Health: Patient Conditions */
 export async function read({ 
@@ -21,19 +20,19 @@ export async function read({
   ...rest
 }: EndpointOptions<operations, 'read_health_patient_conditions'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'read_health_patient_conditions'> | undefined>;
+}): Promise<PatientCondition | undefined>;
 export async function read({ 
   patient_id, 
   id, 
   ...rest
 }: EndpointOptions<operations, 'read_health_patient_conditions'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'read_health_patient_conditions'> | undefined>;
+}): Promise<PatientConditionExpanded | undefined>;
 export async function read({ 
   patient_id, 
   id, 
   ...rest
-}: EndpointOptions<operations, 'read_health_patient_conditions'>): Promise<PatientCondition | undefined> {
+}: EndpointOptions<operations, 'read_health_patient_conditions'>): Promise<PatientCondition|PatientConditionExpanded|undefined> {
   const { data: body, error } = await client().GET('/health/patients/{patient_id}/conditions/{id}', {
     params: { path: { patient_id, id,  }, ...rest }
   });

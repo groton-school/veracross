@@ -10,9 +10,8 @@ import {
 
 export const READ_SCOPE = 'extended_care.classes.meeting_times:read';
 
-export type ClassMeetingTime =
-  | ResponseData<operations, 'read_extended_care_class_meeting_times'>
-  | ResponseDataValuesExpanded<operations, 'read_extended_care_class_meeting_times'>;
+export type ClassMeetingTime = ResponseData<operations, 'read_extended_care_class_meeting_times'>;
+export type ClassMeetingTimeExpanded = ResponseDataValuesExpanded<operations, 'read_extended_care_class_meeting_times'>;
 
 /** Read Extended Care: Class Meeting Times */
 export async function read({ 
@@ -21,19 +20,19 @@ export async function read({
   ...rest
 }: EndpointOptions<operations, 'read_extended_care_class_meeting_times'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'read_extended_care_class_meeting_times'> | undefined>;
+}): Promise<ClassMeetingTime | undefined>;
 export async function read({ 
   internal_class_id, 
   id, 
   ...rest
 }: EndpointOptions<operations, 'read_extended_care_class_meeting_times'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'read_extended_care_class_meeting_times'> | undefined>;
+}): Promise<ClassMeetingTimeExpanded | undefined>;
 export async function read({ 
   internal_class_id, 
   id, 
   ...rest
-}: EndpointOptions<operations, 'read_extended_care_class_meeting_times'>): Promise<ClassMeetingTime | undefined> {
+}: EndpointOptions<operations, 'read_extended_care_class_meeting_times'>): Promise<ClassMeetingTime|ClassMeetingTimeExpanded|undefined> {
   const { data: body, error } = await client().GET('/extended_care/classes/{internal_class_id}/meeting_times/{id}', {
     params: { path: { internal_class_id, id,  }, ...rest }
   });

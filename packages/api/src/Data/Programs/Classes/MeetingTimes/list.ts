@@ -10,9 +10,8 @@ import {
 
 export const LIST_SCOPE = 'programs.classes.meeting_times:list';
 
-export type ClassMeetingTimeCollection = 
-  | ResponseData<operations, 'list_programs_class_meeting_times'>
-  | ResponseDataValuesExpanded<operations, 'list_programs_class_meeting_times'>;
+export type ClassMeetingTimeCollection = ResponseData<operations, 'list_programs_class_meeting_times'>;
+export type ClassMeetingTimeExpandedCollection = ResponseDataValuesExpanded<operations, 'list_programs_class_meeting_times'>;
 
 /** List Programs: Class Meeting Times */
 export async function list({ 
@@ -21,20 +20,20 @@ export async function list({
   ...rest
 }: EndpointOptions<operations, 'list_programs_class_meeting_times'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'list_programs_class_meeting_times'>>;
+}): Promise<ClassMeetingTimeCollection>;
 export async function list({ 
   internal_class_id, 
   header,
   ...rest
 }: EndpointOptions<operations, 'list_programs_class_meeting_times'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'list_programs_class_meeting_times'>>;
+}): Promise<ClassMeetingTimeExpandedCollection>;
 export async function list({ 
   internal_class_id, 
   header,
   ...rest
-}: EndpointOptions<operations, 'list_programs_class_meeting_times'>): Promise<ClassMeetingTimeCollection> {
-  const collection: ClassMeetingTimeCollection = [];
+}: EndpointOptions<operations, 'list_programs_class_meeting_times'>): Promise<ClassMeetingTimeCollection|ClassMeetingTimeExpandedCollection> {
+  const collection = [];
   let page = !!header && header['X-Page-Number'] ?
     header['X-Page-Number'] :
     1;
@@ -71,5 +70,5 @@ export async function list({
     page++;
     done = data.length < page_size;
   } while (!done);
-  return collection;
+  return collection as ClassMeetingTimeCollection|ClassMeetingTimeExpandedCollection;
 }

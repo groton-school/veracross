@@ -10,9 +10,8 @@ import {
 
 export const LIST_SCOPE = 'calendars.student_calendars:list';
 
-export type StudentCalendarCollection = 
-  | ResponseData<operations, 'list_calendars_student_calendars'>
-  | ResponseDataValuesExpanded<operations, 'list_calendars_student_calendars'>;
+export type StudentCalendarCollection = ResponseData<operations, 'list_calendars_student_calendars'>;
+export type StudentCalendarExpandedCollection = ResponseDataValuesExpanded<operations, 'list_calendars_student_calendars'>;
 
 /** List Calendars: Student Calendars */
 export async function list({ 
@@ -21,20 +20,20 @@ export async function list({
   ...rest
 }: EndpointOptions<operations, 'list_calendars_student_calendars'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'list_calendars_student_calendars'>>;
+}): Promise<StudentCalendarCollection>;
 export async function list({ 
   person_id, 
   header,
   ...rest
 }: EndpointOptions<operations, 'list_calendars_student_calendars'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'list_calendars_student_calendars'>>;
+}): Promise<StudentCalendarExpandedCollection>;
 export async function list({ 
   person_id, 
   header,
   ...rest
-}: EndpointOptions<operations, 'list_calendars_student_calendars'>): Promise<StudentCalendarCollection> {
-  const collection: StudentCalendarCollection = [];
+}: EndpointOptions<operations, 'list_calendars_student_calendars'>): Promise<StudentCalendarCollection|StudentCalendarExpandedCollection> {
+  const collection = [];
   let page = !!header && header['X-Page-Number'] ?
     header['X-Page-Number'] :
     1;
@@ -71,5 +70,5 @@ export async function list({
     page++;
     done = data.length < page_size;
   } while (!done);
-  return collection;
+  return collection as StudentCalendarCollection|StudentCalendarExpandedCollection;
 }

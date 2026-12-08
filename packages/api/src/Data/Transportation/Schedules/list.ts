@@ -10,9 +10,8 @@ import {
 
 export const LIST_SCOPE = 'transportation.schedules:list';
 
-export type ScheduleCollection = 
-  | ResponseData<operations, 'list_transportation_schedules'>
-  | ResponseDataValuesExpanded<operations, 'list_transportation_schedules'>;
+export type ScheduleCollection = ResponseData<operations, 'list_transportation_schedules'>;
+export type ScheduleExpandedCollection = ResponseDataValuesExpanded<operations, 'list_transportation_schedules'>;
 
 /** List Transportation: Schedules */
 export async function list({ 
@@ -20,18 +19,18 @@ export async function list({
   ...rest
 }: EndpointOptions<operations, 'list_transportation_schedules'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'list_transportation_schedules'>>;
+}): Promise<ScheduleCollection>;
 export async function list({ 
   header,
   ...rest
 }: EndpointOptions<operations, 'list_transportation_schedules'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'list_transportation_schedules'>>;
+}): Promise<ScheduleExpandedCollection>;
 export async function list({ 
   header,
   ...rest
-}: EndpointOptions<operations, 'list_transportation_schedules'>): Promise<ScheduleCollection> {
-  const collection: ScheduleCollection = [];
+}: EndpointOptions<operations, 'list_transportation_schedules'>): Promise<ScheduleCollection|ScheduleExpandedCollection> {
+  const collection = [];
   let page = !!header && header['X-Page-Number'] ?
     header['X-Page-Number'] :
     1;
@@ -67,5 +66,5 @@ export async function list({
     page++;
     done = data.length < page_size;
   } while (!done);
-  return collection;
+  return collection as ScheduleCollection|ScheduleExpandedCollection;
 }

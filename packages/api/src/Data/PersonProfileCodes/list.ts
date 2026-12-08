@@ -10,9 +10,8 @@ import {
 
 export const LIST_SCOPE = 'person_profile_codes:list';
 
-export type ListPersonProfileCodeCollection = 
-  | ResponseData<operations, 'list_person_profile_codes'>
-  | ResponseDataValuesExpanded<operations, 'list_person_profile_codes'>;
+export type ListPersonProfileCodeCollection = ResponseData<operations, 'list_person_profile_codes'>;
+export type ListPersonProfileCodeExpandedCollection = ResponseDataValuesExpanded<operations, 'list_person_profile_codes'>;
 
 /** List Person Profile Codes */
 export async function list({ 
@@ -20,18 +19,18 @@ export async function list({
   ...rest
 }: EndpointOptions<operations, 'list_person_profile_codes'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'list_person_profile_codes'>>;
+}): Promise<ListPersonProfileCodeCollection>;
 export async function list({ 
   header,
   ...rest
 }: EndpointOptions<operations, 'list_person_profile_codes'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'list_person_profile_codes'>>;
+}): Promise<ListPersonProfileCodeExpandedCollection>;
 export async function list({ 
   header,
   ...rest
-}: EndpointOptions<operations, 'list_person_profile_codes'>): Promise<ListPersonProfileCodeCollection> {
-  const collection: ListPersonProfileCodeCollection = [];
+}: EndpointOptions<operations, 'list_person_profile_codes'>): Promise<ListPersonProfileCodeCollection|ListPersonProfileCodeExpandedCollection> {
+  const collection = [];
   let page = !!header && header['X-Page-Number'] ?
     header['X-Page-Number'] :
     1;
@@ -67,5 +66,5 @@ export async function list({
     page++;
     done = data.length < page_size;
   } while (!done);
-  return collection;
+  return collection as ListPersonProfileCodeCollection|ListPersonProfileCodeExpandedCollection;
 }

@@ -10,9 +10,8 @@ import {
 
 export const LIST_SCOPE = 'household_vehicles:list';
 
-export type ListHouseholdVehicleCollection = 
-  | ResponseData<operations, 'list_household_vehicles'>
-  | ResponseDataValuesExpanded<operations, 'list_household_vehicles'>;
+export type ListHouseholdVehicleCollection = ResponseData<operations, 'list_household_vehicles'>;
+export type ListHouseholdVehicleExpandedCollection = ResponseDataValuesExpanded<operations, 'list_household_vehicles'>;
 
 /** List Household Vehicles */
 export async function list({ 
@@ -20,18 +19,18 @@ export async function list({
   ...rest
 }: EndpointOptions<operations, 'list_household_vehicles'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'list_household_vehicles'>>;
+}): Promise<ListHouseholdVehicleCollection>;
 export async function list({ 
   header,
   ...rest
 }: EndpointOptions<operations, 'list_household_vehicles'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'list_household_vehicles'>>;
+}): Promise<ListHouseholdVehicleExpandedCollection>;
 export async function list({ 
   header,
   ...rest
-}: EndpointOptions<operations, 'list_household_vehicles'>): Promise<ListHouseholdVehicleCollection> {
-  const collection: ListHouseholdVehicleCollection = [];
+}: EndpointOptions<operations, 'list_household_vehicles'>): Promise<ListHouseholdVehicleCollection|ListHouseholdVehicleExpandedCollection> {
+  const collection = [];
   let page = !!header && header['X-Page-Number'] ?
     header['X-Page-Number'] :
     1;
@@ -67,5 +66,5 @@ export async function list({
     page++;
     done = data.length < page_size;
   } while (!done);
-  return collection;
+  return collection as ListHouseholdVehicleCollection|ListHouseholdVehicleExpandedCollection;
 }

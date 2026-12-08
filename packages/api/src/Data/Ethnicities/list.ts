@@ -10,9 +10,8 @@ import {
 
 export const LIST_SCOPE = 'ethnicities:list';
 
-export type ListEthnicityCollection = 
-  | ResponseData<operations, 'list_ethnicities'>
-  | ResponseDataValuesExpanded<operations, 'list_ethnicities'>;
+export type ListEthnicityCollection = ResponseData<operations, 'list_ethnicities'>;
+export type ListEthnicityExpandedCollection = ResponseDataValuesExpanded<operations, 'list_ethnicities'>;
 
 /** List Ethnicities */
 export async function list({ 
@@ -20,18 +19,18 @@ export async function list({
   ...rest
 }: EndpointOptions<operations, 'list_ethnicities'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'list_ethnicities'>>;
+}): Promise<ListEthnicityCollection>;
 export async function list({ 
   header,
   ...rest
 }: EndpointOptions<operations, 'list_ethnicities'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'list_ethnicities'>>;
+}): Promise<ListEthnicityExpandedCollection>;
 export async function list({ 
   header,
   ...rest
-}: EndpointOptions<operations, 'list_ethnicities'>): Promise<ListEthnicityCollection> {
-  const collection: ListEthnicityCollection = [];
+}: EndpointOptions<operations, 'list_ethnicities'>): Promise<ListEthnicityCollection|ListEthnicityExpandedCollection> {
+  const collection = [];
   let page = !!header && header['X-Page-Number'] ?
     header['X-Page-Number'] :
     1;
@@ -67,5 +66,5 @@ export async function list({
     page++;
     done = data.length < page_size;
   } while (!done);
-  return collection;
+  return collection as ListEthnicityCollection|ListEthnicityExpandedCollection;
 }

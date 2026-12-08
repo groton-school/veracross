@@ -10,9 +10,8 @@ import {
 
 export const READ_SCOPE = 'admission.relatives.relationships:read';
 
-export type RelativeRelationship =
-  | ResponseData<operations, 'read_admission_relative_relationships'>
-  | ResponseDataValuesExpanded<operations, 'read_admission_relative_relationships'>;
+export type RelativeRelationship = ResponseData<operations, 'read_admission_relative_relationships'>;
+export type RelativeRelationshipExpanded = ResponseDataValuesExpanded<operations, 'read_admission_relative_relationships'>;
 
 /** Read Admission: Relative Relationships */
 export async function read({ 
@@ -21,19 +20,19 @@ export async function read({
   ...rest
 }: EndpointOptions<operations, 'read_admission_relative_relationships'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'read_admission_relative_relationships'> | undefined>;
+}): Promise<RelativeRelationship | undefined>;
 export async function read({ 
   relative_id, 
   id, 
   ...rest
 }: EndpointOptions<operations, 'read_admission_relative_relationships'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'read_admission_relative_relationships'> | undefined>;
+}): Promise<RelativeRelationshipExpanded | undefined>;
 export async function read({ 
   relative_id, 
   id, 
   ...rest
-}: EndpointOptions<operations, 'read_admission_relative_relationships'>): Promise<RelativeRelationship | undefined> {
+}: EndpointOptions<operations, 'read_admission_relative_relationships'>): Promise<RelativeRelationship|RelativeRelationshipExpanded|undefined> {
   const { data: body, error } = await client().GET('/admission/relatives/{relative_id}/relationships/{id}', {
     params: { path: { relative_id, id,  }, ...rest }
   });

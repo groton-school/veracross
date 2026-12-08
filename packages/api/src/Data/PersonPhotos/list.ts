@@ -10,9 +10,8 @@ import {
 
 export const LIST_SCOPE = 'person_photos:list';
 
-export type ListPersonPhotoCollection = 
-  | ResponseData<operations, 'list_person_photo'>
-  | ResponseDataValuesExpanded<operations, 'list_person_photo'>;
+export type ListPersonPhotoCollection = ResponseData<operations, 'list_person_photo'>;
+export type ListPersonPhotoExpandedCollection = ResponseDataValuesExpanded<operations, 'list_person_photo'>;
 
 /** List Person Photo */
 export async function list({ 
@@ -20,18 +19,18 @@ export async function list({
   ...rest
 }: EndpointOptions<operations, 'list_person_photo'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'list_person_photo'>>;
+}): Promise<ListPersonPhotoCollection>;
 export async function list({ 
   header,
   ...rest
 }: EndpointOptions<operations, 'list_person_photo'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'list_person_photo'>>;
+}): Promise<ListPersonPhotoExpandedCollection>;
 export async function list({ 
   header,
   ...rest
-}: EndpointOptions<operations, 'list_person_photo'>): Promise<ListPersonPhotoCollection> {
-  const collection: ListPersonPhotoCollection = [];
+}: EndpointOptions<operations, 'list_person_photo'>): Promise<ListPersonPhotoCollection|ListPersonPhotoExpandedCollection> {
+  const collection = [];
   let page = !!header && header['X-Page-Number'] ?
     header['X-Page-Number'] :
     1;
@@ -67,5 +66,5 @@ export async function list({
     page++;
     done = data.length < page_size;
   } while (!done);
-  return collection;
+  return collection as ListPersonPhotoCollection|ListPersonPhotoExpandedCollection;
 }

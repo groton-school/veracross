@@ -10,9 +10,8 @@ import {
 
 export const LIST_SCOPE = 'volunteer_coordinator.volunteers:list';
 
-export type VolunteerCollection = 
-  | ResponseData<operations, 'list_volunteer_coordinator_volunteers'>
-  | ResponseDataValuesExpanded<operations, 'list_volunteer_coordinator_volunteers'>;
+export type VolunteerCollection = ResponseData<operations, 'list_volunteer_coordinator_volunteers'>;
+export type VolunteerExpandedCollection = ResponseDataValuesExpanded<operations, 'list_volunteer_coordinator_volunteers'>;
 
 /** List Volunteer Coordinator: Volunteers */
 export async function list({ 
@@ -20,18 +19,18 @@ export async function list({
   ...rest
 }: EndpointOptions<operations, 'list_volunteer_coordinator_volunteers'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'list_volunteer_coordinator_volunteers'>>;
+}): Promise<VolunteerCollection>;
 export async function list({ 
   header,
   ...rest
 }: EndpointOptions<operations, 'list_volunteer_coordinator_volunteers'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'list_volunteer_coordinator_volunteers'>>;
+}): Promise<VolunteerExpandedCollection>;
 export async function list({ 
   header,
   ...rest
-}: EndpointOptions<operations, 'list_volunteer_coordinator_volunteers'>): Promise<VolunteerCollection> {
-  const collection: VolunteerCollection = [];
+}: EndpointOptions<operations, 'list_volunteer_coordinator_volunteers'>): Promise<VolunteerCollection|VolunteerExpandedCollection> {
+  const collection = [];
   let page = !!header && header['X-Page-Number'] ?
     header['X-Page-Number'] :
     1;
@@ -67,5 +66,5 @@ export async function list({
     page++;
     done = data.length < page_size;
   } while (!done);
-  return collection;
+  return collection as VolunteerCollection|VolunteerExpandedCollection;
 }

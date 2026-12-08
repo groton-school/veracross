@@ -10,9 +10,8 @@ import {
 
 export const READ_SCOPE = 'academics.config.block_schedules:read';
 
-export type ConfigurationBlockSchedule =
-  | ResponseData<operations, 'read_academics_configuration_block_schedules'>
-  | ResponseDataValuesExpanded<operations, 'read_academics_configuration_block_schedules'>;
+export type ConfigurationBlockSchedule = ResponseData<operations, 'read_academics_configuration_block_schedules'>;
+export type ConfigurationBlockScheduleExpanded = ResponseDataValuesExpanded<operations, 'read_academics_configuration_block_schedules'>;
 
 /** Read Academics: Configuration - Block Schedules */
 export async function read({ 
@@ -20,17 +19,17 @@ export async function read({
   ...rest
 }: EndpointOptions<operations, 'read_academics_configuration_block_schedules'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'read_academics_configuration_block_schedules'> | undefined>;
+}): Promise<ConfigurationBlockSchedule | undefined>;
 export async function read({ 
   id, 
   ...rest
 }: EndpointOptions<operations, 'read_academics_configuration_block_schedules'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'read_academics_configuration_block_schedules'> | undefined>;
+}): Promise<ConfigurationBlockScheduleExpanded | undefined>;
 export async function read({ 
   id, 
   ...rest
-}: EndpointOptions<operations, 'read_academics_configuration_block_schedules'>): Promise<ConfigurationBlockSchedule | undefined> {
+}: EndpointOptions<operations, 'read_academics_configuration_block_schedules'>): Promise<ConfigurationBlockSchedule|ConfigurationBlockScheduleExpanded|undefined> {
   const { data: body, error } = await client().GET('/academics/config/block_schedules/{id}', {
     params: { path: { id,  }, ...rest }
   });

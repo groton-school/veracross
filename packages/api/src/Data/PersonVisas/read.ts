@@ -10,9 +10,8 @@ import {
 
 export const READ_SCOPE = 'person_visas:read';
 
-export type ReadPersonVisa =
-  | ResponseData<operations, 'read_person_visas'>
-  | ResponseDataValuesExpanded<operations, 'read_person_visas'>;
+export type ReadPersonVisa = ResponseData<operations, 'read_person_visas'>;
+export type ReadPersonVisaExpanded = ResponseDataValuesExpanded<operations, 'read_person_visas'>;
 
 /** Read Person Visas */
 export async function read({ 
@@ -20,17 +19,17 @@ export async function read({
   ...rest
 }: EndpointOptions<operations, 'read_person_visas'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'read_person_visas'> | undefined>;
+}): Promise<ReadPersonVisa | undefined>;
 export async function read({ 
   id, 
   ...rest
 }: EndpointOptions<operations, 'read_person_visas'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'read_person_visas'> | undefined>;
+}): Promise<ReadPersonVisaExpanded | undefined>;
 export async function read({ 
   id, 
   ...rest
-}: EndpointOptions<operations, 'read_person_visas'>): Promise<ReadPersonVisa | undefined> {
+}: EndpointOptions<operations, 'read_person_visas'>): Promise<ReadPersonVisa|ReadPersonVisaExpanded|undefined> {
   const { data: body, error } = await client().GET('/person_visas/{id}', {
     params: { path: { id,  }, ...rest }
   });

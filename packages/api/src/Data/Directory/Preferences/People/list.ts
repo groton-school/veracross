@@ -10,9 +10,8 @@ import {
 
 export const LIST_SCOPE = 'directory.preferences.people:list';
 
-export type PersonCollection = 
-  | ResponseData<operations, 'list_directory_preferences_person'>
-  | ResponseDataValuesExpanded<operations, 'list_directory_preferences_person'>;
+export type PersonCollection = ResponseData<operations, 'list_directory_preferences_person'>;
+export type PersonExpandedCollection = ResponseDataValuesExpanded<operations, 'list_directory_preferences_person'>;
 
 /** List Directory Preferences: Person */
 export async function list({ 
@@ -20,18 +19,18 @@ export async function list({
   ...rest
 }: EndpointOptions<operations, 'list_directory_preferences_person'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'list_directory_preferences_person'>>;
+}): Promise<PersonCollection>;
 export async function list({ 
   header,
   ...rest
 }: EndpointOptions<operations, 'list_directory_preferences_person'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'list_directory_preferences_person'>>;
+}): Promise<PersonExpandedCollection>;
 export async function list({ 
   header,
   ...rest
-}: EndpointOptions<operations, 'list_directory_preferences_person'>): Promise<PersonCollection> {
-  const collection: PersonCollection = [];
+}: EndpointOptions<operations, 'list_directory_preferences_person'>): Promise<PersonCollection|PersonExpandedCollection> {
+  const collection = [];
   let page = !!header && header['X-Page-Number'] ?
     header['X-Page-Number'] :
     1;
@@ -67,5 +66,5 @@ export async function list({
     page++;
     done = data.length < page_size;
   } while (!done);
-  return collection;
+  return collection as PersonCollection|PersonExpandedCollection;
 }

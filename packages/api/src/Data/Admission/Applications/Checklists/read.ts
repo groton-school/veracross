@@ -10,9 +10,8 @@ import {
 
 export const READ_SCOPE = 'admission.applications.checklists:read';
 
-export type ApplicationChecklist =
-  | ResponseData<operations, 'read_admission_application_checklists'>
-  | ResponseDataValuesExpanded<operations, 'read_admission_application_checklists'>;
+export type ApplicationChecklist = ResponseData<operations, 'read_admission_application_checklists'>;
+export type ApplicationChecklistExpanded = ResponseDataValuesExpanded<operations, 'read_admission_application_checklists'>;
 
 /** Read Admission: Application Checklists */
 export async function read({ 
@@ -21,19 +20,19 @@ export async function read({
   ...rest
 }: EndpointOptions<operations, 'read_admission_application_checklists'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'read_admission_application_checklists'> | undefined>;
+}): Promise<ApplicationChecklist | undefined>;
 export async function read({ 
   application_id, 
   id, 
   ...rest
 }: EndpointOptions<operations, 'read_admission_application_checklists'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'read_admission_application_checklists'> | undefined>;
+}): Promise<ApplicationChecklistExpanded | undefined>;
 export async function read({ 
   application_id, 
   id, 
   ...rest
-}: EndpointOptions<operations, 'read_admission_application_checklists'>): Promise<ApplicationChecklist | undefined> {
+}: EndpointOptions<operations, 'read_admission_application_checklists'>): Promise<ApplicationChecklist|ApplicationChecklistExpanded|undefined> {
   const { data: body, error } = await client().GET('/admission/applications/{application_id}/checklists/{id}', {
     params: { path: { application_id, id,  }, ...rest }
   });

@@ -10,9 +10,8 @@ import {
 
 export const LIST_SCOPE = 'events.event_attendance:list';
 
-export type AttendanceCollection = 
-  | ResponseData<operations, 'list_events_attendance'>
-  | ResponseDataValuesExpanded<operations, 'list_events_attendance'>;
+export type AttendanceCollection = ResponseData<operations, 'list_events_attendance'>;
+export type AttendanceExpandedCollection = ResponseDataValuesExpanded<operations, 'list_events_attendance'>;
 
 /** List Events: Attendance */
 export async function list({ 
@@ -20,18 +19,18 @@ export async function list({
   ...rest
 }: EndpointOptions<operations, 'list_events_attendance'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'list_events_attendance'>>;
+}): Promise<AttendanceCollection>;
 export async function list({ 
   header,
   ...rest
 }: EndpointOptions<operations, 'list_events_attendance'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'list_events_attendance'>>;
+}): Promise<AttendanceExpandedCollection>;
 export async function list({ 
   header,
   ...rest
-}: EndpointOptions<operations, 'list_events_attendance'>): Promise<AttendanceCollection> {
-  const collection: AttendanceCollection = [];
+}: EndpointOptions<operations, 'list_events_attendance'>): Promise<AttendanceCollection|AttendanceExpandedCollection> {
+  const collection = [];
   let page = !!header && header['X-Page-Number'] ?
     header['X-Page-Number'] :
     1;
@@ -67,5 +66,5 @@ export async function list({
     page++;
     done = data.length < page_size;
   } while (!done);
-  return collection;
+  return collection as AttendanceCollection|AttendanceExpandedCollection;
 }

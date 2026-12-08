@@ -10,9 +10,8 @@ import {
 
 export const READ_SCOPE = 'events.athletics:read';
 
-export type Athletics =
-  | ResponseData<operations, 'read_events_athletics'>
-  | ResponseDataValuesExpanded<operations, 'read_events_athletics'>;
+export type Athletics = ResponseData<operations, 'read_events_athletics'>;
+export type AthleticsExpanded = ResponseDataValuesExpanded<operations, 'read_events_athletics'>;
 
 /** Read Events: Athletics */
 export async function read({ 
@@ -20,17 +19,17 @@ export async function read({
   ...rest
 }: EndpointOptions<operations, 'read_events_athletics'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'read_events_athletics'> | undefined>;
+}): Promise<Athletics | undefined>;
 export async function read({ 
   event_id, 
   ...rest
 }: EndpointOptions<operations, 'read_events_athletics'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'read_events_athletics'> | undefined>;
+}): Promise<AthleticsExpanded | undefined>;
 export async function read({ 
   event_id, 
   ...rest
-}: EndpointOptions<operations, 'read_events_athletics'>): Promise<Athletics | undefined> {
+}: EndpointOptions<operations, 'read_events_athletics'>): Promise<Athletics|AthleticsExpanded|undefined> {
   const { data: body, error } = await client().GET('/events/athletics/{event_id}', {
     params: { path: { event_id,  }, ...rest }
   });

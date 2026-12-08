@@ -10,9 +10,8 @@ import {
 
 export const READ_SCOPE = 'academics.calendar_rotation_days:read';
 
-export type CalendarRotationDay =
-  | ResponseData<operations, 'read_academics_calendar_rotation_days'>
-  | ResponseDataValuesExpanded<operations, 'read_academics_calendar_rotation_days'>;
+export type CalendarRotationDay = ResponseData<operations, 'read_academics_calendar_rotation_days'>;
+export type CalendarRotationDayExpanded = ResponseDataValuesExpanded<operations, 'read_academics_calendar_rotation_days'>;
 
 /** Read Academics: Calendar Rotation Days */
 export async function read({ 
@@ -20,17 +19,17 @@ export async function read({
   ...rest
 }: EndpointOptions<operations, 'read_academics_calendar_rotation_days'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'read_academics_calendar_rotation_days'> | undefined>;
+}): Promise<CalendarRotationDay | undefined>;
 export async function read({ 
   id, 
   ...rest
 }: EndpointOptions<operations, 'read_academics_calendar_rotation_days'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'read_academics_calendar_rotation_days'> | undefined>;
+}): Promise<CalendarRotationDayExpanded | undefined>;
 export async function read({ 
   id, 
   ...rest
-}: EndpointOptions<operations, 'read_academics_calendar_rotation_days'>): Promise<CalendarRotationDay | undefined> {
+}: EndpointOptions<operations, 'read_academics_calendar_rotation_days'>): Promise<CalendarRotationDay|CalendarRotationDayExpanded|undefined> {
   const { data: body, error } = await client().GET('/academics/calendar_rotation_days/{id}', {
     params: { path: { id,  }, ...rest }
   });

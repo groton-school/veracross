@@ -10,9 +10,8 @@ import {
 
 export const READ_SCOPE = 'person_roles:read';
 
-export type ReadPersonRole =
-  | ResponseData<operations, 'read_person_roles'>
-  | ResponseDataValuesExpanded<operations, 'read_person_roles'>;
+export type ReadPersonRole = ResponseData<operations, 'read_person_roles'>;
+export type ReadPersonRoleExpanded = ResponseDataValuesExpanded<operations, 'read_person_roles'>;
 
 /** Read Person Roles */
 export async function read({ 
@@ -20,17 +19,17 @@ export async function read({
   ...rest
 }: EndpointOptions<operations, 'read_person_roles'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'read_person_roles'> | undefined>;
+}): Promise<ReadPersonRole | undefined>;
 export async function read({ 
   id, 
   ...rest
 }: EndpointOptions<operations, 'read_person_roles'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'read_person_roles'> | undefined>;
+}): Promise<ReadPersonRoleExpanded | undefined>;
 export async function read({ 
   id, 
   ...rest
-}: EndpointOptions<operations, 'read_person_roles'>): Promise<ReadPersonRole | undefined> {
+}: EndpointOptions<operations, 'read_person_roles'>): Promise<ReadPersonRole|ReadPersonRoleExpanded|undefined> {
   const { data: body, error } = await client().GET('/person_roles/{id}', {
     params: { path: { id,  }, ...rest }
   });

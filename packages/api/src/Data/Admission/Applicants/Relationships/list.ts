@@ -10,9 +10,8 @@ import {
 
 export const LIST_SCOPE = 'admission.applicants.relationships:list';
 
-export type ApplicantRelationshipCollection = 
-  | ResponseData<operations, 'list_admission_applicant_relationships'>
-  | ResponseDataValuesExpanded<operations, 'list_admission_applicant_relationships'>;
+export type ApplicantRelationshipCollection = ResponseData<operations, 'list_admission_applicant_relationships'>;
+export type ApplicantRelationshipExpandedCollection = ResponseDataValuesExpanded<operations, 'list_admission_applicant_relationships'>;
 
 /** List Admission: Applicant Relationships */
 export async function list({ 
@@ -21,20 +20,20 @@ export async function list({
   ...rest
 }: EndpointOptions<operations, 'list_admission_applicant_relationships'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'list_admission_applicant_relationships'>>;
+}): Promise<ApplicantRelationshipCollection>;
 export async function list({ 
   applicant_id, 
   header,
   ...rest
 }: EndpointOptions<operations, 'list_admission_applicant_relationships'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'list_admission_applicant_relationships'>>;
+}): Promise<ApplicantRelationshipExpandedCollection>;
 export async function list({ 
   applicant_id, 
   header,
   ...rest
-}: EndpointOptions<operations, 'list_admission_applicant_relationships'>): Promise<ApplicantRelationshipCollection> {
-  const collection: ApplicantRelationshipCollection = [];
+}: EndpointOptions<operations, 'list_admission_applicant_relationships'>): Promise<ApplicantRelationshipCollection|ApplicantRelationshipExpandedCollection> {
+  const collection = [];
   let page = !!header && header['X-Page-Number'] ?
     header['X-Page-Number'] :
     1;
@@ -71,5 +70,5 @@ export async function list({
     page++;
     done = data.length < page_size;
   } while (!done);
-  return collection;
+  return collection as ApplicantRelationshipCollection|ApplicantRelationshipExpandedCollection;
 }

@@ -10,9 +10,8 @@ import {
 
 export const LIST_SCOPE = 'portal_membership:list';
 
-export type ListPortalMembershipCollection = 
-  | ResponseData<operations, 'list_portal_membership'>
-  | ResponseDataValuesExpanded<operations, 'list_portal_membership'>;
+export type ListPortalMembershipCollection = ResponseData<operations, 'list_portal_membership'>;
+export type ListPortalMembershipExpandedCollection = ResponseDataValuesExpanded<operations, 'list_portal_membership'>;
 
 /** List Portal Membership */
 export async function list({ 
@@ -20,18 +19,18 @@ export async function list({
   ...rest
 }: EndpointOptions<operations, 'list_portal_membership'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'list_portal_membership'>>;
+}): Promise<ListPortalMembershipCollection>;
 export async function list({ 
   header,
   ...rest
 }: EndpointOptions<operations, 'list_portal_membership'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'list_portal_membership'>>;
+}): Promise<ListPortalMembershipExpandedCollection>;
 export async function list({ 
   header,
   ...rest
-}: EndpointOptions<operations, 'list_portal_membership'>): Promise<ListPortalMembershipCollection> {
-  const collection: ListPortalMembershipCollection = [];
+}: EndpointOptions<operations, 'list_portal_membership'>): Promise<ListPortalMembershipCollection|ListPortalMembershipExpandedCollection> {
+  const collection = [];
   let page = !!header && header['X-Page-Number'] ?
     header['X-Page-Number'] :
     1;
@@ -67,5 +66,5 @@ export async function list({
     page++;
     done = data.length < page_size;
   } while (!done);
-  return collection;
+  return collection as ListPortalMembershipCollection|ListPortalMembershipExpandedCollection;
 }

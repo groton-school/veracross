@@ -10,9 +10,8 @@ import {
 
 export const LIST_SCOPE = 'person_visas:list';
 
-export type ListPersonVisaCollection = 
-  | ResponseData<operations, 'list_person_visas'>
-  | ResponseDataValuesExpanded<operations, 'list_person_visas'>;
+export type ListPersonVisaCollection = ResponseData<operations, 'list_person_visas'>;
+export type ListPersonVisaExpandedCollection = ResponseDataValuesExpanded<operations, 'list_person_visas'>;
 
 /** List Person Visas */
 export async function list({ 
@@ -20,18 +19,18 @@ export async function list({
   ...rest
 }: EndpointOptions<operations, 'list_person_visas'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'list_person_visas'>>;
+}): Promise<ListPersonVisaCollection>;
 export async function list({ 
   header,
   ...rest
 }: EndpointOptions<operations, 'list_person_visas'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'list_person_visas'>>;
+}): Promise<ListPersonVisaExpandedCollection>;
 export async function list({ 
   header,
   ...rest
-}: EndpointOptions<operations, 'list_person_visas'>): Promise<ListPersonVisaCollection> {
-  const collection: ListPersonVisaCollection = [];
+}: EndpointOptions<operations, 'list_person_visas'>): Promise<ListPersonVisaCollection|ListPersonVisaExpandedCollection> {
+  const collection = [];
   let page = !!header && header['X-Page-Number'] ?
     header['X-Page-Number'] :
     1;
@@ -67,5 +66,5 @@ export async function list({
     page++;
     done = data.length < page_size;
   } while (!done);
-  return collection;
+  return collection as ListPersonVisaCollection|ListPersonVisaExpandedCollection;
 }

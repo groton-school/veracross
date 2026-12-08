@@ -10,9 +10,8 @@ import {
 
 export const LIST_SCOPE = 'development.gifts:list';
 
-export type GiftCollection = 
-  | ResponseData<operations, 'list_development_gifts'>
-  | ResponseDataValuesExpanded<operations, 'list_development_gifts'>;
+export type GiftCollection = ResponseData<operations, 'list_development_gifts'>;
+export type GiftExpandedCollection = ResponseDataValuesExpanded<operations, 'list_development_gifts'>;
 
 /** List Development: Gifts */
 export async function list({ 
@@ -20,18 +19,18 @@ export async function list({
   ...rest
 }: EndpointOptions<operations, 'list_development_gifts'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'list_development_gifts'>>;
+}): Promise<GiftCollection>;
 export async function list({ 
   header,
   ...rest
 }: EndpointOptions<operations, 'list_development_gifts'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'list_development_gifts'>>;
+}): Promise<GiftExpandedCollection>;
 export async function list({ 
   header,
   ...rest
-}: EndpointOptions<operations, 'list_development_gifts'>): Promise<GiftCollection> {
-  const collection: GiftCollection = [];
+}: EndpointOptions<operations, 'list_development_gifts'>): Promise<GiftCollection|GiftExpandedCollection> {
+  const collection = [];
   let page = !!header && header['X-Page-Number'] ?
     header['X-Page-Number'] :
     1;
@@ -67,5 +66,5 @@ export async function list({
     page++;
     done = data.length < page_size;
   } while (!done);
-  return collection;
+  return collection as GiftCollection|GiftExpandedCollection;
 }

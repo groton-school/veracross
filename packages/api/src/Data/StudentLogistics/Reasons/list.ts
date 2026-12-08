@@ -10,9 +10,8 @@ import {
 
 export const LIST_SCOPE = 'student_logistics.reasons:list';
 
-export type ReasonCollection = 
-  | ResponseData<operations, 'list_student_logistics_requests_reasons'>
-  | ResponseDataValuesExpanded<operations, 'list_student_logistics_requests_reasons'>;
+export type ReasonCollection = ResponseData<operations, 'list_student_logistics_requests_reasons'>;
+export type ReasonExpandedCollection = ResponseDataValuesExpanded<operations, 'list_student_logistics_requests_reasons'>;
 
 /** List Student Logistics Requests: Reasons */
 export async function list({ 
@@ -20,18 +19,18 @@ export async function list({
   ...rest
 }: EndpointOptions<operations, 'list_student_logistics_requests_reasons'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'list_student_logistics_requests_reasons'>>;
+}): Promise<ReasonCollection>;
 export async function list({ 
   header,
   ...rest
 }: EndpointOptions<operations, 'list_student_logistics_requests_reasons'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'list_student_logistics_requests_reasons'>>;
+}): Promise<ReasonExpandedCollection>;
 export async function list({ 
   header,
   ...rest
-}: EndpointOptions<operations, 'list_student_logistics_requests_reasons'>): Promise<ReasonCollection> {
-  const collection: ReasonCollection = [];
+}: EndpointOptions<operations, 'list_student_logistics_requests_reasons'>): Promise<ReasonCollection|ReasonExpandedCollection> {
+  const collection = [];
   let page = !!header && header['X-Page-Number'] ?
     header['X-Page-Number'] :
     1;
@@ -67,5 +66,5 @@ export async function list({
     page++;
     done = data.length < page_size;
   } while (!done);
-  return collection;
+  return collection as ReasonCollection|ReasonExpandedCollection;
 }

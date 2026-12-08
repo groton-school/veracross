@@ -10,9 +10,8 @@ import {
 
 export const READ_SCOPE = 'admission.applicants:read';
 
-export type Applicant =
-  | ResponseData<operations, 'read_admission_applicants'>
-  | ResponseDataValuesExpanded<operations, 'read_admission_applicants'>;
+export type Applicant = ResponseData<operations, 'read_admission_applicants'>;
+export type ApplicantExpanded = ResponseDataValuesExpanded<operations, 'read_admission_applicants'>;
 
 /** Read Admission: Applicants */
 export async function read({ 
@@ -20,17 +19,17 @@ export async function read({
   ...rest
 }: EndpointOptions<operations, 'read_admission_applicants'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'read_admission_applicants'> | undefined>;
+}): Promise<Applicant | undefined>;
 export async function read({ 
   applicant_id, 
   ...rest
 }: EndpointOptions<operations, 'read_admission_applicants'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'read_admission_applicants'> | undefined>;
+}): Promise<ApplicantExpanded | undefined>;
 export async function read({ 
   applicant_id, 
   ...rest
-}: EndpointOptions<operations, 'read_admission_applicants'>): Promise<Applicant | undefined> {
+}: EndpointOptions<operations, 'read_admission_applicants'>): Promise<Applicant|ApplicantExpanded|undefined> {
   const { data: body, error } = await client().GET('/admission/applicants/{applicant_id}', {
     params: { path: { applicant_id,  }, ...rest }
   });

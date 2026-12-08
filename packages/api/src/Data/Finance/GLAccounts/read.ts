@@ -10,9 +10,8 @@ import {
 
 export const READ_SCOPE = 'finance.gl_accounts:read';
 
-export type GLAccount =
-  | ResponseData<operations, 'read_finance_gl_accounts'>
-  | ResponseDataValuesExpanded<operations, 'read_finance_gl_accounts'>;
+export type GLAccount = ResponseData<operations, 'read_finance_gl_accounts'>;
+export type GLAccountExpanded = ResponseDataValuesExpanded<operations, 'read_finance_gl_accounts'>;
 
 /** Read Finance: GL Accounts */
 export async function read({ 
@@ -20,17 +19,17 @@ export async function read({
   ...rest
 }: EndpointOptions<operations, 'read_finance_gl_accounts'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'read_finance_gl_accounts'> | undefined>;
+}): Promise<GLAccount | undefined>;
 export async function read({ 
   id, 
   ...rest
 }: EndpointOptions<operations, 'read_finance_gl_accounts'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'read_finance_gl_accounts'> | undefined>;
+}): Promise<GLAccountExpanded | undefined>;
 export async function read({ 
   id, 
   ...rest
-}: EndpointOptions<operations, 'read_finance_gl_accounts'>): Promise<GLAccount | undefined> {
+}: EndpointOptions<operations, 'read_finance_gl_accounts'>): Promise<GLAccount|GLAccountExpanded|undefined> {
   const { data: body, error } = await client().GET('/finance/gl_accounts/{id}', {
     params: { path: { id,  }, ...rest }
   });

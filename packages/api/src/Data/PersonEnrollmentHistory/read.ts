@@ -10,9 +10,8 @@ import {
 
 export const READ_SCOPE = 'person_enrollment_history:read';
 
-export type ReadPersonEnrollmentHistory =
-  | ResponseData<operations, 'read_person_enrollment_history'>
-  | ResponseDataValuesExpanded<operations, 'read_person_enrollment_history'>;
+export type ReadPersonEnrollmentHistory = ResponseData<operations, 'read_person_enrollment_history'>;
+export type ReadPersonEnrollmentHistoryExpanded = ResponseDataValuesExpanded<operations, 'read_person_enrollment_history'>;
 
 /** Read Person Enrollment History */
 export async function read({ 
@@ -20,17 +19,17 @@ export async function read({
   ...rest
 }: EndpointOptions<operations, 'read_person_enrollment_history'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'read_person_enrollment_history'> | undefined>;
+}): Promise<ReadPersonEnrollmentHistory | undefined>;
 export async function read({ 
   id, 
   ...rest
 }: EndpointOptions<operations, 'read_person_enrollment_history'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'read_person_enrollment_history'> | undefined>;
+}): Promise<ReadPersonEnrollmentHistoryExpanded | undefined>;
 export async function read({ 
   id, 
   ...rest
-}: EndpointOptions<operations, 'read_person_enrollment_history'>): Promise<ReadPersonEnrollmentHistory | undefined> {
+}: EndpointOptions<operations, 'read_person_enrollment_history'>): Promise<ReadPersonEnrollmentHistory|ReadPersonEnrollmentHistoryExpanded|undefined> {
   const { data: body, error } = await client().GET('/person_enrollment_history/{id}', {
     params: { path: { id,  }, ...rest }
   });

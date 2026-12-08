@@ -1,4 +1,5 @@
-import { ArrayElement, JSONObject } from '@battis/typescript-tricks';
+import { ArrayElement, JSONObject, JSONValue } from '@battis/typescript-tricks';
+import { operations } from '#spec/Data-API.js';
 
 export type ResponseBody<M, O extends keyof M> = 'responses' extends keyof M[O]
   ? 200 extends keyof M[O]['responses']
@@ -24,37 +25,47 @@ export type ResponseValueLists<M, O extends keyof M> =
       ? ResponseBody<M, O>['value_lists']
       : never;
 
-interface ValueListItem extends JSONObject {
-  id: string;
-  description: string;
-  sort_key: number;
-}
-interface ValueListCategory {
-  id: number;
-  description: string;
-  sort_key: number;
-}
-type ValueList = {
-  fields: string[];
-  items: ValueListItem[];
-  categories: ValueListCategory[];
-};
 type ValueListFields<M, O extends keyof M> =
-  ResponseValueLists<M, O> extends ValueList[]
-    ? ArrayElement<ArrayElement<ResponseValueLists<M, O>>['fields']>
-    : never;
-type ValueListItems<M, O extends keyof M> =
-  ResponseValueLists<M, O> extends ValueList[]
-    ? ArrayElement<ResponseValueLists<M, O>>['items']
-    : never;
-
-export type ResponseDataValuesExpanded<M, O extends keyof M> =
   ResponseValueLists<M, O> extends never
     ? never
-    : ResponseValueLists<M, O> extends ValueList[]
-      ? ResponseData<M, O> extends never
+    : NonNullable<ResponseValueLists<M, O>> extends unknown[]
+      ? 'fields' extends keyof ArrayElement<
+          NonNullable<ResponseValueLists<M, O>>
+        >
+        ? ArrayElement<
+            NonNullable<ResponseValueLists<M, O>>
+          >['fields'] extends unknown[]
+          ? ArrayElement<
+              ArrayElement<NonNullable<ResponseValueLists<M, O>>>['fields']
+            >
+          : never
+        : never
+      : never;
+
+type ValueListItems<M, O extends keyof M> =
+  ResponseValueLists<M, O> extends never
+    ? never
+    : NonNullable<ResponseValueLists<M, O>> extends unknown[]
+      ? 'items' extends keyof ArrayElement<
+          NonNullable<ResponseValueLists<M, O>>
+        >
+        ? ArrayElement<
+            NonNullable<ResponseValueLists<M, O>>
+          >['items'] extends unknown[]
+          ? ArrayElement<
+              ArrayElement<NonNullable<ResponseValueLists<M, O>>>['items']
+            >
+          : never
+        : never
+      : never;
+
+export type ResponseDataValuesExpanded<M, O extends keyof M> =
+  ValueListFields<M, O> extends string
+    ? ValueListItems<M, O> extends never
+      ? never
+      : ResponseData<M, O> extends never
         ? never
-        : ResponseData<M, O> extends object
+        : ResponseData<M, O> extends JSONObject
           ? Omit<ResponseData<M, O>, ValueListFields<M, O>> & {
               [key in ValueListFields<M, O>]: ValueListItems<M, O>;
             }
@@ -63,7 +74,7 @@ export type ResponseDataValuesExpanded<M, O extends keyof M> =
                 [key in ValueListFields<M, O>]: ValueListItems<M, O>;
               })[]
             : never
-      : never;
+    : never;
 
 export function isBody<M, O extends keyof M>(
   value: unknown
@@ -89,7 +100,13 @@ export function isData<M, O extends keyof M>(
 
 export function isValueLists<M, O extends keyof M>(
   value: unknown
-): value is NonNullable<ResponseValueLists<M, O> & ValueList[]> {
+): value is NonNullable<
+  ResponseValueLists<M, O> &
+    {
+      fields: string[];
+      items: { id: number | string }[];
+    }[]
+> {
   return (
     !!value &&
     Array.isArray(value) &&
@@ -99,7 +116,9 @@ export function isValueLists<M, O extends keyof M>(
         !!elt &&
         typeof elt === 'object' &&
         'fields' in elt &&
-        'items' in elt,
+        'items' in elt &&
+        Array.isArray(elt.fields) &&
+        Array.isArray(elt.items),
       true
     )
   );
@@ -123,7 +142,7 @@ export function expandValues<M, O extends keyof M>(
       const result: JSONObject = {};
       for (const { fields, items } of value_lists) {
         for (const field of fields) {
-          const [item] = items.filter((i) => i.id === `${elt[field]}`);
+          const [item] = items.filter((i) => i.id === elt[field]);
           result[field] = item;
         }
       }

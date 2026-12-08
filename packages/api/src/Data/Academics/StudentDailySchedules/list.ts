@@ -10,9 +10,8 @@ import {
 
 export const LIST_SCOPE = 'academics.student_daily_schedules:list';
 
-export type StudentDailyScheduleCollection = 
-  | ResponseData<operations, 'list_academics_student_daily_schedules'>
-  | ResponseDataValuesExpanded<operations, 'list_academics_student_daily_schedules'>;
+export type StudentDailyScheduleCollection = ResponseData<operations, 'list_academics_student_daily_schedules'>;
+export type StudentDailyScheduleExpandedCollection = ResponseDataValuesExpanded<operations, 'list_academics_student_daily_schedules'>;
 
 /** List Academics: Student Daily Schedules */
 export async function list({ 
@@ -20,18 +19,18 @@ export async function list({
   ...rest
 }: EndpointOptions<operations, 'list_academics_student_daily_schedules'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'list_academics_student_daily_schedules'>>;
+}): Promise<StudentDailyScheduleCollection>;
 export async function list({ 
   header,
   ...rest
 }: EndpointOptions<operations, 'list_academics_student_daily_schedules'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'list_academics_student_daily_schedules'>>;
+}): Promise<StudentDailyScheduleExpandedCollection>;
 export async function list({ 
   header,
   ...rest
-}: EndpointOptions<operations, 'list_academics_student_daily_schedules'>): Promise<StudentDailyScheduleCollection> {
-  const collection: StudentDailyScheduleCollection = [];
+}: EndpointOptions<operations, 'list_academics_student_daily_schedules'>): Promise<StudentDailyScheduleCollection|StudentDailyScheduleExpandedCollection> {
+  const collection = [];
   let page = !!header && header['X-Page-Number'] ?
     header['X-Page-Number'] :
     1;
@@ -67,5 +66,5 @@ export async function list({
     page++;
     done = data.length < page_size;
   } while (!done);
-  return collection;
+  return collection as StudentDailyScheduleCollection|StudentDailyScheduleExpandedCollection;
 }

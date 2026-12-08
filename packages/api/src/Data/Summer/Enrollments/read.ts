@@ -10,9 +10,8 @@ import {
 
 export const READ_SCOPE = 'summer.enrollments:read';
 
-export type Enrollment =
-  | ResponseData<operations, 'read_summer_enrollments'>
-  | ResponseDataValuesExpanded<operations, 'read_summer_enrollments'>;
+export type Enrollment = ResponseData<operations, 'read_summer_enrollments'>;
+export type EnrollmentExpanded = ResponseDataValuesExpanded<operations, 'read_summer_enrollments'>;
 
 /** Read Summer: Enrollments */
 export async function read({ 
@@ -20,17 +19,17 @@ export async function read({
   ...rest
 }: EndpointOptions<operations, 'read_summer_enrollments'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'read_summer_enrollments'> | undefined>;
+}): Promise<Enrollment | undefined>;
 export async function read({ 
   id, 
   ...rest
 }: EndpointOptions<operations, 'read_summer_enrollments'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'read_summer_enrollments'> | undefined>;
+}): Promise<EnrollmentExpanded | undefined>;
 export async function read({ 
   id, 
   ...rest
-}: EndpointOptions<operations, 'read_summer_enrollments'>): Promise<Enrollment | undefined> {
+}: EndpointOptions<operations, 'read_summer_enrollments'>): Promise<Enrollment|EnrollmentExpanded|undefined> {
   const { data: body, error } = await client().GET('/summer/enrollments/{id}', {
     params: { path: { id,  }, ...rest }
   });

@@ -10,9 +10,8 @@ import {
 
 export const LIST_SCOPE = 'standardized_tests.score_types:list';
 
-export type ScoreTypeCollection = 
-  | ResponseData<operations, 'list_standardized_tests_score_types'>
-  | ResponseDataValuesExpanded<operations, 'list_standardized_tests_score_types'>;
+export type ScoreTypeCollection = ResponseData<operations, 'list_standardized_tests_score_types'>;
+export type ScoreTypeExpandedCollection = ResponseDataValuesExpanded<operations, 'list_standardized_tests_score_types'>;
 
 /** List Standardized Tests: Score Types */
 export async function list({ 
@@ -20,18 +19,18 @@ export async function list({
   ...rest
 }: EndpointOptions<operations, 'list_standardized_tests_score_types'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'list_standardized_tests_score_types'>>;
+}): Promise<ScoreTypeCollection>;
 export async function list({ 
   header,
   ...rest
 }: EndpointOptions<operations, 'list_standardized_tests_score_types'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'list_standardized_tests_score_types'>>;
+}): Promise<ScoreTypeExpandedCollection>;
 export async function list({ 
   header,
   ...rest
-}: EndpointOptions<operations, 'list_standardized_tests_score_types'>): Promise<ScoreTypeCollection> {
-  const collection: ScoreTypeCollection = [];
+}: EndpointOptions<operations, 'list_standardized_tests_score_types'>): Promise<ScoreTypeCollection|ScoreTypeExpandedCollection> {
+  const collection = [];
   let page = !!header && header['X-Page-Number'] ?
     header['X-Page-Number'] :
     1;
@@ -67,5 +66,5 @@ export async function list({
     page++;
     done = data.length < page_size;
   } while (!done);
-  return collection;
+  return collection as ScoreTypeCollection|ScoreTypeExpandedCollection;
 }

@@ -10,9 +10,8 @@ import {
 
 export const READ_SCOPE = 'finance.ap_disbursements:read';
 
-export type APDisbursement =
-  | ResponseData<operations, 'read_finance_ap_disbursements'>
-  | ResponseDataValuesExpanded<operations, 'read_finance_ap_disbursements'>;
+export type APDisbursement = ResponseData<operations, 'read_finance_ap_disbursements'>;
+export type APDisbursementExpanded = ResponseDataValuesExpanded<operations, 'read_finance_ap_disbursements'>;
 
 /** Read Finance: AP Disbursements */
 export async function read({ 
@@ -20,17 +19,17 @@ export async function read({
   ...rest
 }: EndpointOptions<operations, 'read_finance_ap_disbursements'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'read_finance_ap_disbursements'> | undefined>;
+}): Promise<APDisbursement | undefined>;
 export async function read({ 
   id, 
   ...rest
 }: EndpointOptions<operations, 'read_finance_ap_disbursements'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'read_finance_ap_disbursements'> | undefined>;
+}): Promise<APDisbursementExpanded | undefined>;
 export async function read({ 
   id, 
   ...rest
-}: EndpointOptions<operations, 'read_finance_ap_disbursements'>): Promise<APDisbursement | undefined> {
+}: EndpointOptions<operations, 'read_finance_ap_disbursements'>): Promise<APDisbursement|APDisbursementExpanded|undefined> {
   const { data: body, error } = await client().GET('/finance/ap_disbursements/{id}', {
     params: { path: { id,  }, ...rest }
   });

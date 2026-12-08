@@ -10,9 +10,8 @@ import {
 
 export const LIST_SCOPE = 'admission.citizenships:list';
 
-export type CitizenshipCollection = 
-  | ResponseData<operations, 'list_admission_citizenships'>
-  | ResponseDataValuesExpanded<operations, 'list_admission_citizenships'>;
+export type CitizenshipCollection = ResponseData<operations, 'list_admission_citizenships'>;
+export type CitizenshipExpandedCollection = ResponseDataValuesExpanded<operations, 'list_admission_citizenships'>;
 
 /** List Admission: Citizenships */
 export async function list({ 
@@ -20,18 +19,18 @@ export async function list({
   ...rest
 }: EndpointOptions<operations, 'list_admission_citizenships'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'list_admission_citizenships'>>;
+}): Promise<CitizenshipCollection>;
 export async function list({ 
   header,
   ...rest
 }: EndpointOptions<operations, 'list_admission_citizenships'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'list_admission_citizenships'>>;
+}): Promise<CitizenshipExpandedCollection>;
 export async function list({ 
   header,
   ...rest
-}: EndpointOptions<operations, 'list_admission_citizenships'>): Promise<CitizenshipCollection> {
-  const collection: CitizenshipCollection = [];
+}: EndpointOptions<operations, 'list_admission_citizenships'>): Promise<CitizenshipCollection|CitizenshipExpandedCollection> {
+  const collection = [];
   let page = !!header && header['X-Page-Number'] ?
     header['X-Page-Number'] :
     1;
@@ -67,5 +66,5 @@ export async function list({
     page++;
     done = data.length < page_size;
   } while (!done);
-  return collection;
+  return collection as CitizenshipCollection|CitizenshipExpandedCollection;
 }

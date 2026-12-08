@@ -10,9 +10,8 @@ import {
 
 export const LIST_SCOPE = 'student_logistics.categories:list';
 
-export type CategoryCollection = 
-  | ResponseData<operations, 'list_student_logistics_requests_categories'>
-  | ResponseDataValuesExpanded<operations, 'list_student_logistics_requests_categories'>;
+export type CategoryCollection = ResponseData<operations, 'list_student_logistics_requests_categories'>;
+export type CategoryExpandedCollection = ResponseDataValuesExpanded<operations, 'list_student_logistics_requests_categories'>;
 
 /** List Student Logistics Requests: Categories */
 export async function list({ 
@@ -20,18 +19,18 @@ export async function list({
   ...rest
 }: EndpointOptions<operations, 'list_student_logistics_requests_categories'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'list_student_logistics_requests_categories'>>;
+}): Promise<CategoryCollection>;
 export async function list({ 
   header,
   ...rest
 }: EndpointOptions<operations, 'list_student_logistics_requests_categories'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'list_student_logistics_requests_categories'>>;
+}): Promise<CategoryExpandedCollection>;
 export async function list({ 
   header,
   ...rest
-}: EndpointOptions<operations, 'list_student_logistics_requests_categories'>): Promise<CategoryCollection> {
-  const collection: CategoryCollection = [];
+}: EndpointOptions<operations, 'list_student_logistics_requests_categories'>): Promise<CategoryCollection|CategoryExpandedCollection> {
+  const collection = [];
   let page = !!header && header['X-Page-Number'] ?
     header['X-Page-Number'] :
     1;
@@ -67,5 +66,5 @@ export async function list({
     page++;
     done = data.length < page_size;
   } while (!done);
-  return collection;
+  return collection as CategoryCollection|CategoryExpandedCollection;
 }

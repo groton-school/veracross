@@ -10,9 +10,8 @@ import {
 
 export const READ_SCOPE = 'development.constituents:read';
 
-export type Constituent =
-  | ResponseData<operations, 'read_development_constituents'>
-  | ResponseDataValuesExpanded<operations, 'read_development_constituents'>;
+export type Constituent = ResponseData<operations, 'read_development_constituents'>;
+export type ConstituentExpanded = ResponseDataValuesExpanded<operations, 'read_development_constituents'>;
 
 /** Read Development: Constituents */
 export async function read({ 
@@ -20,17 +19,17 @@ export async function read({
   ...rest
 }: EndpointOptions<operations, 'read_development_constituents'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'read_development_constituents'> | undefined>;
+}): Promise<Constituent | undefined>;
 export async function read({ 
   id, 
   ...rest
 }: EndpointOptions<operations, 'read_development_constituents'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'read_development_constituents'> | undefined>;
+}): Promise<ConstituentExpanded | undefined>;
 export async function read({ 
   id, 
   ...rest
-}: EndpointOptions<operations, 'read_development_constituents'>): Promise<Constituent | undefined> {
+}: EndpointOptions<operations, 'read_development_constituents'>): Promise<Constituent|ConstituentExpanded|undefined> {
   const { data: body, error } = await client().GET('/development/constituents/{id}', {
     params: { path: { id,  }, ...rest }
   });

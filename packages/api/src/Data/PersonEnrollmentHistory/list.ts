@@ -10,9 +10,8 @@ import {
 
 export const LIST_SCOPE = 'person_enrollment_history:list';
 
-export type ListPersonEnrollmentHistoryCollection = 
-  | ResponseData<operations, 'list_person_enrollment_history'>
-  | ResponseDataValuesExpanded<operations, 'list_person_enrollment_history'>;
+export type ListPersonEnrollmentHistoryCollection = ResponseData<operations, 'list_person_enrollment_history'>;
+export type ListPersonEnrollmentHistoryExpandedCollection = ResponseDataValuesExpanded<operations, 'list_person_enrollment_history'>;
 
 /** List Person Enrollment History */
 export async function list({ 
@@ -20,18 +19,18 @@ export async function list({
   ...rest
 }: EndpointOptions<operations, 'list_person_enrollment_history'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'list_person_enrollment_history'>>;
+}): Promise<ListPersonEnrollmentHistoryCollection>;
 export async function list({ 
   header,
   ...rest
 }: EndpointOptions<operations, 'list_person_enrollment_history'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'list_person_enrollment_history'>>;
+}): Promise<ListPersonEnrollmentHistoryExpandedCollection>;
 export async function list({ 
   header,
   ...rest
-}: EndpointOptions<operations, 'list_person_enrollment_history'>): Promise<ListPersonEnrollmentHistoryCollection> {
-  const collection: ListPersonEnrollmentHistoryCollection = [];
+}: EndpointOptions<operations, 'list_person_enrollment_history'>): Promise<ListPersonEnrollmentHistoryCollection|ListPersonEnrollmentHistoryExpandedCollection> {
+  const collection = [];
   let page = !!header && header['X-Page-Number'] ?
     header['X-Page-Number'] :
     1;
@@ -67,5 +66,5 @@ export async function list({
     page++;
     done = data.length < page_size;
   } while (!done);
-  return collection;
+  return collection as ListPersonEnrollmentHistoryCollection|ListPersonEnrollmentHistoryExpandedCollection;
 }

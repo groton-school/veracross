@@ -10,9 +10,8 @@ import {
 
 export const READ_SCOPE = 'finance.purchase_request_workflows:read';
 
-export type PurchaseRequestWorkflow =
-  | ResponseData<operations, 'read_finance_purchase_request_workflow'>
-  | ResponseDataValuesExpanded<operations, 'read_finance_purchase_request_workflow'>;
+export type PurchaseRequestWorkflow = ResponseData<operations, 'read_finance_purchase_request_workflow'>;
+export type PurchaseRequestWorkflowExpanded = ResponseDataValuesExpanded<operations, 'read_finance_purchase_request_workflow'>;
 
 /** Read Finance: Purchase Request Workflow */
 export async function read({ 
@@ -20,17 +19,17 @@ export async function read({
   ...rest
 }: EndpointOptions<operations, 'read_finance_purchase_request_workflow'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'read_finance_purchase_request_workflow'> | undefined>;
+}): Promise<PurchaseRequestWorkflow | undefined>;
 export async function read({ 
   id, 
   ...rest
 }: EndpointOptions<operations, 'read_finance_purchase_request_workflow'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'read_finance_purchase_request_workflow'> | undefined>;
+}): Promise<PurchaseRequestWorkflowExpanded | undefined>;
 export async function read({ 
   id, 
   ...rest
-}: EndpointOptions<operations, 'read_finance_purchase_request_workflow'>): Promise<PurchaseRequestWorkflow | undefined> {
+}: EndpointOptions<operations, 'read_finance_purchase_request_workflow'>): Promise<PurchaseRequestWorkflow|PurchaseRequestWorkflowExpanded|undefined> {
   const { data: body, error } = await client().GET('/finance/purchase_request_workflows/{id}', {
     params: { path: { id,  }, ...rest }
   });

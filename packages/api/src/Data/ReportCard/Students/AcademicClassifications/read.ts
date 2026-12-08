@@ -10,9 +10,8 @@ import {
 
 export const READ_SCOPE = 'report_card.students.academic_classifications:read';
 
-export type AcademicClassification =
-  | ResponseData<operations, 'read_report_cards_academic_classifications'>
-  | ResponseDataValuesExpanded<operations, 'read_report_cards_academic_classifications'>;
+export type AcademicClassification = ResponseData<operations, 'read_report_cards_academic_classifications'>;
+export type AcademicClassificationExpanded = ResponseDataValuesExpanded<operations, 'read_report_cards_academic_classifications'>;
 
 /** Read Report Cards: Academic Classifications */
 export async function read({ 
@@ -21,19 +20,19 @@ export async function read({
   ...rest
 }: EndpointOptions<operations, 'read_report_cards_academic_classifications'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'read_report_cards_academic_classifications'> | undefined>;
+}): Promise<AcademicClassification | undefined>;
 export async function read({ 
   person_id, 
   id, 
   ...rest
 }: EndpointOptions<operations, 'read_report_cards_academic_classifications'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'read_report_cards_academic_classifications'> | undefined>;
+}): Promise<AcademicClassificationExpanded | undefined>;
 export async function read({ 
   person_id, 
   id, 
   ...rest
-}: EndpointOptions<operations, 'read_report_cards_academic_classifications'>): Promise<AcademicClassification | undefined> {
+}: EndpointOptions<operations, 'read_report_cards_academic_classifications'>): Promise<AcademicClassification|AcademicClassificationExpanded|undefined> {
   const { data: body, error } = await client().GET('/report_card/students/{person_id}/academic_classifications/{id}', {
     params: { path: { person_id, id,  }, ...rest }
   });

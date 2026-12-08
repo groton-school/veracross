@@ -10,9 +10,8 @@ import {
 
 export const LIST_SCOPE = 'academics.qualitative_grades:list';
 
-export type QualitativeGradeCollection = 
-  | ResponseData<operations, 'list_academics_qualitative_grades'>
-  | ResponseDataValuesExpanded<operations, 'list_academics_qualitative_grades'>;
+export type QualitativeGradeCollection = ResponseData<operations, 'list_academics_qualitative_grades'>;
+export type QualitativeGradeExpandedCollection = ResponseDataValuesExpanded<operations, 'list_academics_qualitative_grades'>;
 
 /** List Academics: Qualitative Grades */
 export async function list({ 
@@ -20,18 +19,18 @@ export async function list({
   ...rest
 }: EndpointOptions<operations, 'list_academics_qualitative_grades'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'list_academics_qualitative_grades'>>;
+}): Promise<QualitativeGradeCollection>;
 export async function list({ 
   header,
   ...rest
 }: EndpointOptions<operations, 'list_academics_qualitative_grades'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'list_academics_qualitative_grades'>>;
+}): Promise<QualitativeGradeExpandedCollection>;
 export async function list({ 
   header,
   ...rest
-}: EndpointOptions<operations, 'list_academics_qualitative_grades'>): Promise<QualitativeGradeCollection> {
-  const collection: QualitativeGradeCollection = [];
+}: EndpointOptions<operations, 'list_academics_qualitative_grades'>): Promise<QualitativeGradeCollection|QualitativeGradeExpandedCollection> {
+  const collection = [];
   let page = !!header && header['X-Page-Number'] ?
     header['X-Page-Number'] :
     1;
@@ -67,5 +66,5 @@ export async function list({
     page++;
     done = data.length < page_size;
   } while (!done);
-  return collection;
+  return collection as QualitativeGradeCollection|QualitativeGradeExpandedCollection;
 }

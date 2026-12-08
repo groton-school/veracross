@@ -10,9 +10,8 @@ import {
 
 export const LIST_SCOPE = 'athletics.rosters:list';
 
-export type RosterCollection = 
-  | ResponseData<operations, 'list_athletics_rosters'>
-  | ResponseDataValuesExpanded<operations, 'list_athletics_rosters'>;
+export type RosterCollection = ResponseData<operations, 'list_athletics_rosters'>;
+export type RosterExpandedCollection = ResponseDataValuesExpanded<operations, 'list_athletics_rosters'>;
 
 /** List Athletics: Rosters */
 export async function list({ 
@@ -20,18 +19,18 @@ export async function list({
   ...rest
 }: EndpointOptions<operations, 'list_athletics_rosters'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'list_athletics_rosters'>>;
+}): Promise<RosterCollection>;
 export async function list({ 
   header,
   ...rest
 }: EndpointOptions<operations, 'list_athletics_rosters'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'list_athletics_rosters'>>;
+}): Promise<RosterExpandedCollection>;
 export async function list({ 
   header,
   ...rest
-}: EndpointOptions<operations, 'list_athletics_rosters'>): Promise<RosterCollection> {
-  const collection: RosterCollection = [];
+}: EndpointOptions<operations, 'list_athletics_rosters'>): Promise<RosterCollection|RosterExpandedCollection> {
+  const collection = [];
   let page = !!header && header['X-Page-Number'] ?
     header['X-Page-Number'] :
     1;
@@ -67,5 +66,5 @@ export async function list({
     page++;
     done = data.length < page_size;
   } while (!done);
-  return collection;
+  return collection as RosterCollection|RosterExpandedCollection;
 }

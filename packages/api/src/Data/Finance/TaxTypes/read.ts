@@ -10,9 +10,8 @@ import {
 
 export const READ_SCOPE = 'finance.tax_types:read';
 
-export type TaxType =
-  | ResponseData<operations, 'read_finance_tax_types'>
-  | ResponseDataValuesExpanded<operations, 'read_finance_tax_types'>;
+export type TaxType = ResponseData<operations, 'read_finance_tax_types'>;
+export type TaxTypeExpanded = ResponseDataValuesExpanded<operations, 'read_finance_tax_types'>;
 
 /** Read Finance: Tax Types */
 export async function read({ 
@@ -20,17 +19,17 @@ export async function read({
   ...rest
 }: EndpointOptions<operations, 'read_finance_tax_types'> & {
   header?: never | undefined | { 'X-API-Value-Lists': never | undefined };
-}): Promise<ResponseData<operations, 'read_finance_tax_types'> | undefined>;
+}): Promise<TaxType | undefined>;
 export async function read({ 
   id, 
   ...rest
 }: EndpointOptions<operations, 'read_finance_tax_types'> & {
   header: { 'X-API-Value-Lists': 'include' };
-}): Promise<ResponseDataValuesExpanded<operations, 'read_finance_tax_types'> | undefined>;
+}): Promise<TaxTypeExpanded | undefined>;
 export async function read({ 
   id, 
   ...rest
-}: EndpointOptions<operations, 'read_finance_tax_types'>): Promise<TaxType | undefined> {
+}: EndpointOptions<operations, 'read_finance_tax_types'>): Promise<TaxType|TaxTypeExpanded|undefined> {
   const { data: body, error } = await client().GET('/finance/tax_types/{id}', {
     params: { path: { id,  }, ...rest }
   });
