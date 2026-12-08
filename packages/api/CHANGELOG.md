@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [0.0.16](https://github.com/groton-school/veracross-cli/compare/veracross-api/0.0.15...veracross-api/0.0.16) (2026-12-08)
+
+### Bug Fixes
+
+* improve typing for expanded results ([d5a7c4a](https://github.com/groton-school/veracross-cli/commit/d5a7c4a36a2f9e7726e9f2b9ebc16282122df2d2))
+
 ## [0.0.15](https://github.com/groton-school/veracross-cli/compare/veracross-api/0.0.14...veracross-api/0.0.15) (2026-12-06)
 
 ### Features
