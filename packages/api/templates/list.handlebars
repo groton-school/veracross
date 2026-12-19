@@ -2,11 +2,11 @@ import { client, defaults } from '#{{api}}/client.js';
 import { RequestError } from '#errors/RequestError.js';
 import { operations } from '#spec/{{spec}}';
 import { EndpointOptions } from '#types/EndpointOptions.js';
-import { 
+import {  ResponseData } from '#types/ResponseData.js';
+import {
   expandValues,
-  ResponseData,
   ResponseDataValuesExpanded
-} from '#types/ResponseBody.js';
+} from '#types/ResponseValueLists.js'
 
 {{#if scope}}
 export const LIST_SCOPE = '{{scope}}';

@@ -63,7 +63,12 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Academics: Block Groups */
+        /**
+         * List Academics: Block Groups
+         * @description Default criteria:
+         *
+         *     - `obsolete` equal to `false`
+         */
         get: operations["list_academics_block_groups"];
         put?: never;
         post?: never;
@@ -86,7 +91,12 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Academics: Block Groups */
+        /**
+         * Read Academics: Block Groups
+         * @description Default criteria:
+         *
+         *     - `obsolete` equal to `false`
+         */
         get: operations["read_academics_block_groups"];
         put?: never;
         post?: never;
@@ -149,7 +159,12 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Academics: Calendar Rotation Days */
+        /**
+         * List Academics: Calendar Rotation Days
+         * @description Default criteria:
+         *
+         *     - `school_year` is in (`{Current_School_Year}`)
+         */
         get: operations["list_academics_calendar_rotation_days"];
         put?: never;
         post?: never;
@@ -172,7 +187,12 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Academics: Calendar Rotation Days */
+        /**
+         * Read Academics: Calendar Rotation Days
+         * @description Default criteria:
+         *
+         *     - `school_year` is in (`{Current_School_Year}`)
+         */
         get: operations["read_academics_calendar_rotation_days"];
         put?: never;
         post?: never;
@@ -243,7 +263,12 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Academics: Class Attendance Status */
+        /**
+         * List Academics: Class Attendance Status
+         * @description Default criteria:
+         *
+         *     - `date` equal to `{today}`
+         */
         get: operations["list_academics_class_attendance_status"];
         put?: never;
         post?: never;
@@ -266,14 +291,24 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Academics: Class Attendance Status */
+        /**
+         * Read Academics: Class Attendance Status
+         * @description Default criteria:
+         *
+         *     - `date` equal to `{today}`
+         */
         get: operations["read_academics_class_attendance_status"];
         put?: never;
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        /** Update Academics: Class Attendance Status */
+        /**
+         * Update Academics: Class Attendance Status
+         * @description Default criteria:
+         *
+         *     - `date` equal to `{today}`
+         */
         patch: operations["update_academics_class_attendance_status"];
         trace?: never;
     };
@@ -290,7 +325,14 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** List Academics: Class Meeting Times */
+        /**
+         * List Academics: Class Meeting Times
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         *     - `course_type` is not in (0, 15, 20, 25, 30, 40)
+         *     - `does_not_meet` equal to `false`
+         */
         get: operations["list_academics_class_meeting_times"];
         put?: never;
         post?: never;
@@ -315,7 +357,14 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Academics: Class Meeting Times */
+        /**
+         * Read Academics: Class Meeting Times
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         *     - `course_type` is not in (0, 15, 20, 25, 30, 40)
+         *     - `does_not_meet` equal to `false`
+         */
         get: operations["read_academics_class_meeting_times"];
         put?: never;
         post?: never;
@@ -335,7 +384,15 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Academics: Class Schedules */
+        /**
+         * List Academics: Class Schedules
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         *     - `school_year` is in (`{Current_School_Year}`)
+         *     - `course_type` is in (1, 2, 5)
+         *     - `block_schedule` is in (0)
+         */
         get: operations["list_academics_class_schedules"];
         put?: never;
         post?: never;
@@ -355,10 +412,23 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Academics: Classes */
+        /**
+         * List Academics: Classes
+         * @description Default criteria:
+         *
+         *     - `status` is in (1, 2, 3)
+         *     - `school_year` is in (`{Current_School_Year}`)
+         *     - `course_type_exclude` is not in (0, 15, 20, 25, 30, 40)
+         */
         get: operations["list_academics_classes"];
         put?: never;
-        /** Create Academics: Classes */
+        /**
+         * Create Academics: Classes
+         * @description Default criteria:
+         *
+         *     - `status` is in (1, 2, 3)
+         *     - `course_type_exclude` is not in (0, 15, 20, 25, 30, 40)
+         */
         post: operations["create_academics_classes"];
         delete?: never;
         options?: never;
@@ -379,14 +449,26 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Academics: Classes */
+        /**
+         * Read Academics: Classes
+         * @description Default criteria:
+         *
+         *     - `status` is in (1, 2, 3)
+         *     - `course_type_exclude` is not in (0, 15, 20, 25, 30, 40)
+         */
         get: operations["read_academics_classes"];
         put?: never;
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        /** Update Academics: Classes */
+        /**
+         * Update Academics: Classes
+         * @description Default criteria:
+         *
+         *     - `status` is in (1, 2, 3)
+         *     - `course_type_exclude` is not in (0, 15, 20, 25, 30, 40)
+         */
         patch: operations["update_academics_classes"];
         trace?: never;
     };
@@ -400,7 +482,13 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Academics: Classes - Permissions */
+        /**
+         * List Academics: Classes - Permissions
+         * @description Default criteria:
+         *
+         *     - `school_year` is in (`{Current_School_Year}`)
+         *     - `course.course_type` is in (1, 2, 5, 10, 45)
+         */
         get: operations["list_academics_classes_permissions"];
         put?: never;
         post?: never;
@@ -423,7 +511,13 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Academics: Classes - Permissions */
+        /**
+         * Read Academics: Classes - Permissions
+         * @description Default criteria:
+         *
+         *     - `school_year` is in (`{Current_School_Year}`)
+         *     - `course.course_type` is in (1, 2, 5, 10, 45)
+         */
         get: operations["read_academics_classes_permissions"];
         put?: never;
         post?: never;
@@ -486,7 +580,12 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Academics: Configuration - Block Schedules */
+        /**
+         * List Academics: Configuration - Block Schedules
+         * @description Default criteria:
+         *
+         *     - `Obsolete` equal to `false`
+         */
         get: operations["list_academics_configuration_block_schedules"];
         put?: never;
         post?: never;
@@ -509,7 +608,12 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Academics: Configuration - Block Schedules */
+        /**
+         * Read Academics: Configuration - Block Schedules
+         * @description Default criteria:
+         *
+         *     - `Obsolete` equal to `false`
+         */
         get: operations["read_academics_configuration_block_schedules"];
         put?: never;
         post?: never;
@@ -529,7 +633,14 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Academics: Configuration - Blocks/Periods */
+        /**
+         * List Academics: Configuration - Blocks/Periods
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         *     - `obsolete` equal to `false`
+         *     - `type` equal to 0
+         */
         get: operations["list_academics_configuration_blocks_periods"];
         put?: never;
         post?: never;
@@ -552,7 +663,14 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Academics: Configuration - Blocks/Periods */
+        /**
+         * Read Academics: Configuration - Blocks/Periods
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         *     - `obsolete` equal to `false`
+         *     - `type` equal to 0
+         */
         get: operations["read_academics_configuration_blocks_periods"];
         put?: never;
         post?: never;
@@ -572,7 +690,14 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Academics: Configuration - Grade Levels */
+        /**
+         * List Academics: Configuration - Grade Levels
+         * @description Default criteria:
+         *
+         *     - `active` equal to `true`
+         *     - `obsolete` equal to `false`
+         *     - `id_not` not equal to 0
+         */
         get: operations["list_academics_configuration_grade_levels"];
         put?: never;
         post?: never;
@@ -592,7 +717,14 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Academics: Courses */
+        /**
+         * List Academics: Courses
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         *     - `archive` equal to `false`
+         *     - `course_type_exclude` is not in (0, 15, 20, 25, 30, 40)
+         */
         get: operations["list_academics_courses"];
         put?: never;
         /** Create Academics: Courses */
@@ -616,14 +748,28 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Academics: Courses */
+        /**
+         * Read Academics: Courses
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         *     - `archive` equal to `false`
+         *     - `course_type_exclude` is not in (0, 15, 20, 25, 30, 40)
+         */
         get: operations["read_academics_courses"];
         put?: never;
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        /** Update Academics: Courses */
+        /**
+         * Update Academics: Courses
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         *     - `archive` equal to `false`
+         *     - `course_type_exclude` is not in (0, 15, 20, 25, 30, 40)
+         */
         patch: operations["update_academics_courses"];
         trace?: never;
     };
@@ -637,7 +783,13 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Academics: Departments */
+        /**
+         * List Academics: Departments
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         *     - `obsolete` equal to `false`
+         */
         get: operations["list_academics_departments"];
         put?: never;
         post?: never;
@@ -660,7 +812,13 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Academics: Departments */
+        /**
+         * Read Academics: Departments
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         *     - `obsolete` equal to `false`
+         */
         get: operations["read_academics_departments"];
         put?: never;
         post?: never;
@@ -680,10 +838,21 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Academics: Enrollments */
+        /**
+         * List Academics: Enrollments
+         * @description Default criteria:
+         *
+         *     - `school_year` is in (`{Current_School_Year}`)
+         *     - `course_type_exclude` is not in (0, 15, 20, 25, 30, 40)
+         */
         get: operations["list_academics_enrollments"];
         put?: never;
-        /** Create Academics: Enrollments */
+        /**
+         * Create Academics: Enrollments
+         * @description Default criteria:
+         *
+         *     - `course_type_exclude` is not in (0, 15, 20, 25, 30, 40)
+         */
         post: operations["create_academics_enrollments"];
         delete?: never;
         options?: never;
@@ -704,14 +873,26 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Academics: Enrollments */
+        /**
+         * Read Academics: Enrollments
+         * @description Default criteria:
+         *
+         *     - `school_year` is in (`{Current_School_Year}`)
+         *     - `course_type_exclude` is not in (0, 15, 20, 25, 30, 40)
+         */
         get: operations["read_academics_enrollments"];
         put?: never;
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        /** Update Academics: Enrollments */
+        /**
+         * Update Academics: Enrollments
+         * @description Default criteria:
+         *
+         *     - `school_year` is in (`{Current_School_Year}`)
+         *     - `course_type_exclude` is not in (0, 15, 20, 25, 30, 40)
+         */
         patch: operations["update_academics_enrollments"];
         trace?: never;
     };
@@ -725,7 +906,13 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Academics: Grading Periods */
+        /**
+         * List Academics: Grading Periods
+         * @description Default criteria:
+         *
+         *     - `school_year` is in (`{Current_School_Year}`)
+         *     - `obsolete` equal to `false`
+         */
         get: operations["list_academics_grading_periods"];
         put?: never;
         post?: never;
@@ -748,7 +935,13 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Academics: Grading Periods */
+        /**
+         * Read Academics: Grading Periods
+         * @description Default criteria:
+         *
+         *     - `school_year` is in (`{Current_School_Year}`)
+         *     - `obsolete` equal to `false`
+         */
         get: operations["read_academics_grading_periods"];
         put?: never;
         post?: never;
@@ -771,14 +964,26 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Academics: Numeric Grades */
+        /**
+         * Read Academics: Numeric Grades
+         * @description Default criteria:
+         *
+         *     - `rubric_criteria_id` equal to 0
+         *     - `course_type` is not in (0, 15, 20, 25, 30, 40)
+         */
         get: operations["read_academics_numeric_grades"];
         put?: never;
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        /** Update Academics: Numeric Grades */
+        /**
+         * Update Academics: Numeric Grades
+         * @description Default criteria:
+         *
+         *     - `rubric_criteria_id` equal to 0
+         *     - `course_type` is not in (0, 15, 20, 25, 30, 40)
+         */
         patch: operations["update_academics_numeric_grades"];
         trace?: never;
     };
@@ -792,7 +997,14 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Academics: Numeric Grades */
+        /**
+         * List Academics: Numeric Grades
+         * @description Default criteria:
+         *
+         *     - `school_year` is in (`{Current_School_Year}`)
+         *     - `rubric_criteria_id` equal to 0
+         *     - `course_type` is not in (0, 15, 20, 25, 30, 40)
+         */
         get: operations["list_academics_numeric_grades"];
         put?: never;
         post?: never;
@@ -815,14 +1027,26 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Academics: Qualitative Grades */
+        /**
+         * Read Academics: Qualitative Grades
+         * @description Default criteria:
+         *
+         *     - `rubric_criteria_id` greater than 0
+         *     - `course_type` is not in (0, 15, 20, 25, 30, 40)
+         */
         get: operations["read_academics_qualitative_grades"];
         put?: never;
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        /** Update Academics: Qualitative Grades */
+        /**
+         * Update Academics: Qualitative Grades
+         * @description Default criteria:
+         *
+         *     - `rubric_criteria_id` greater than 0
+         *     - `course_type` is not in (0, 15, 20, 25, 30, 40)
+         */
         patch: operations["update_academics_qualitative_grades"];
         trace?: never;
     };
@@ -836,7 +1060,14 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Academics: Qualitative Grades */
+        /**
+         * List Academics: Qualitative Grades
+         * @description Default criteria:
+         *
+         *     - `school_year` is in (`{Current_School_Year}`)
+         *     - `rubric_criteria_id` greater than 0
+         *     - `course_type` is not in (0, 15, 20, 25, 30, 40)
+         */
         get: operations["list_academics_qualitative_grades"];
         put?: never;
         post?: never;
@@ -856,7 +1087,12 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Academics: Rooms */
+        /**
+         * List Academics: Rooms
+         * @description Default criteria:
+         *
+         *     - `resource_category` is in (10, 20, 30)
+         */
         get: operations["list_academics_rooms"];
         put?: never;
         post?: never;
@@ -879,7 +1115,12 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Academics: Rooms */
+        /**
+         * Read Academics: Rooms
+         * @description Default criteria:
+         *
+         *     - `resource_category` is in (10, 20, 30)
+         */
         get: operations["read_academics_rooms"];
         put?: never;
         post?: never;
@@ -899,7 +1140,12 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Academics: Rotation Days */
+        /**
+         * List Academics: Rotation Days
+         * @description Default criteria:
+         *
+         *     - `id` greater than 0
+         */
         get: operations["list_academics_rotation_days"];
         put?: never;
         post?: never;
@@ -922,7 +1168,12 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Academics: Rotation Days */
+        /**
+         * Read Academics: Rotation Days
+         * @description Default criteria:
+         *
+         *     - `id` greater than 0
+         */
         get: operations["read_academics_rotation_days"];
         put?: never;
         post?: never;
@@ -942,10 +1193,22 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Academics: Rubric Categories */
+        /**
+         * List Academics: Rubric Categories
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         *     - `archived` equal to `false`
+         */
         get: operations["list_academics_rubric_categories"];
         put?: never;
-        /** Create Academics: Rubric Categories */
+        /**
+         * Create Academics: Rubric Categories
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         *     - `archived` equal to `false`
+         */
         post: operations["create_academics_rubric_categories"];
         delete?: never;
         options?: never;
@@ -966,14 +1229,26 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Academics: Rubric Categories */
+        /**
+         * Read Academics: Rubric Categories
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         *     - `archived` equal to `false`
+         */
         get: operations["read_academics_rubric_categories"];
         put?: never;
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        /** Update Academics: Rubric Categories */
+        /**
+         * Update Academics: Rubric Categories
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         *     - `archived` equal to `false`
+         */
         patch: operations["update_academics_rubric_categories"];
         trace?: never;
     };
@@ -987,10 +1262,22 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Academics: Rubric Criteria */
+        /**
+         * List Academics: Rubric Criteria
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         *     - `archived` equal to `false`
+         */
         get: operations["list_academics_rubric_criteria"];
         put?: never;
-        /** Create Academics: Rubric Criteria */
+        /**
+         * Create Academics: Rubric Criteria
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         *     - `archived` equal to `false`
+         */
         post: operations["create_academics_rubric_criteria"];
         delete?: never;
         options?: never;
@@ -1011,14 +1298,26 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Academics: Rubric Criteria */
+        /**
+         * Read Academics: Rubric Criteria
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         *     - `archived` equal to `false`
+         */
         get: operations["read_academics_rubric_criteria"];
         put?: never;
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        /** Update Academics: Rubric Criteria */
+        /**
+         * Update Academics: Rubric Criteria
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         *     - `archived` equal to `false`
+         */
         patch: operations["update_academics_rubric_criteria"];
         trace?: never;
     };
@@ -1032,10 +1331,22 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Academics: Rubric Scales */
+        /**
+         * List Academics: Rubric Scales
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         *     - `archived` equal to `false`
+         */
         get: operations["list_academics_rubric_scales"];
         put?: never;
-        /** Create Academics: Rubric Scales */
+        /**
+         * Create Academics: Rubric Scales
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         *     - `archived` equal to `false`
+         */
         post: operations["create_academics_rubric_scales"];
         delete?: never;
         options?: never;
@@ -1056,14 +1367,26 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Academics: Rubric Scales */
+        /**
+         * Read Academics: Rubric Scales
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         *     - `archived` equal to `false`
+         */
         get: operations["read_academics_rubric_scales"];
         put?: never;
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        /** Update Academics: Rubric Scales */
+        /**
+         * Update Academics: Rubric Scales
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         *     - `archived` equal to `false`
+         */
         patch: operations["update_academics_rubric_scales"];
         trace?: never;
     };
@@ -1077,10 +1400,20 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Academics: Rubric Scales - Levels */
+        /**
+         * List Academics: Rubric Scales - Levels
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         */
         get: operations["list_academics_rubric_scales_levels"];
         put?: never;
-        /** Create Academics: Rubric Scales - Levels */
+        /**
+         * Create Academics: Rubric Scales - Levels
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         */
         post: operations["create_academics_rubric_scales_levels"];
         delete?: never;
         options?: never;
@@ -1101,14 +1434,24 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Academics: Rubric Scales - Levels */
+        /**
+         * Read Academics: Rubric Scales - Levels
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         */
         get: operations["read_academics_rubric_scales_levels"];
         put?: never;
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        /** Update Academics: Rubric Scales - Levels */
+        /**
+         * Update Academics: Rubric Scales - Levels
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         */
         patch: operations["update_academics_rubric_scales_levels"];
         trace?: never;
     };
@@ -1122,10 +1465,22 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Academics: Rubrics */
+        /**
+         * List Academics: Rubrics
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         *     - `archived` equal to `false`
+         */
         get: operations["list_academics_rubrics"];
         put?: never;
-        /** Create Academics: Rubrics */
+        /**
+         * Create Academics: Rubrics
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         *     - `archived` equal to `false`
+         */
         post: operations["create_academics_rubrics"];
         delete?: never;
         options?: never;
@@ -1146,14 +1501,26 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Academics: Rubrics */
+        /**
+         * Read Academics: Rubrics
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         *     - `archived` equal to `false`
+         */
         get: operations["read_academics_rubrics"];
         put?: never;
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        /** Update Academics: Rubrics */
+        /**
+         * Update Academics: Rubrics
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         *     - `archived` equal to `false`
+         */
         patch: operations["update_academics_rubrics"];
         trace?: never;
     };
@@ -1167,7 +1534,12 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Academics: Student Alerts */
+        /**
+         * List Academics: Student Alerts
+         * @description Default criteria:
+         *
+         *     - `role` is in (1)
+         */
         get: operations["list_academics_student_alerts"];
         put?: never;
         post?: never;
@@ -1190,14 +1562,24 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Academics: Student Alerts */
+        /**
+         * Read Academics: Student Alerts
+         * @description Default criteria:
+         *
+         *     - `role` is in (1)
+         */
         get: operations["read_academics_student_alerts"];
         put?: never;
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        /** Update Academics: Student Alerts */
+        /**
+         * Update Academics: Student Alerts
+         * @description Default criteria:
+         *
+         *     - `role` is in (1)
+         */
         patch: operations["update_academics_student_alerts"];
         trace?: never;
     };
@@ -1211,7 +1593,12 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Academics: Student Assignments */
+        /**
+         * List Academics: Student Assignments
+         * @description Default criteria:
+         *
+         *     - `school_year` is in (`{Current_School_Year}`)
+         */
         get: operations["list_academics_student_assignments"];
         put?: never;
         post?: never;
@@ -1254,7 +1641,12 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Academics: Student Daily Schedules */
+        /**
+         * List Academics: Student Daily Schedules
+         * @description Default criteria:
+         *
+         *     - `school_year` is in (`{Current_School_Year}`)
+         */
         get: operations["list_academics_student_daily_schedules"];
         put?: never;
         post?: never;
@@ -1274,7 +1666,13 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Academics: Subjects */
+        /**
+         * List Academics: Subjects
+         * @description Default criteria:
+         *
+         *     - `id` greater than 0
+         *     - `obsolete` equal to `false`
+         */
         get: operations["list_academics_subjects"];
         put?: never;
         post?: never;
@@ -1297,7 +1695,13 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Academics: Subjects */
+        /**
+         * Read Academics: Subjects
+         * @description Default criteria:
+         *
+         *     - `id` greater than 0
+         *     - `obsolete` equal to `false`
+         */
         get: operations["read_academics_subjects"];
         put?: never;
         post?: never;
@@ -1387,10 +1791,20 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Admission: Applicants */
+        /**
+         * List Admission: Applicants
+         * @description Default criteria:
+         *
+         *     - `is_admission_candidate` equal to `true`
+         */
         get: operations["list_admission_applicants"];
         put?: never;
-        /** Create Admission: Applicants */
+        /**
+         * Create Admission: Applicants
+         * @description Default criteria:
+         *
+         *     - `year_applying_for` is in (`{Active_Admissions_Year}`)
+         */
         post: operations["create_admission_applicants"];
         delete?: never;
         options?: never;
@@ -1411,14 +1825,24 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Admission: Applicants */
+        /**
+         * Read Admission: Applicants
+         * @description Default criteria:
+         *
+         *     - `is_admission_candidate` equal to `true`
+         */
         get: operations["read_admission_applicants"];
         put?: never;
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        /** Update Admission: Applicants */
+        /**
+         * Update Admission: Applicants
+         * @description Default criteria:
+         *
+         *     - `is_admission_candidate` equal to `true`
+         */
         patch: operations["update_admission_applicants"];
         trace?: never;
     };
@@ -1516,6 +1940,63 @@ export interface paths {
         patch: operations["update_admission_applications"];
         trace?: never;
     };
+    "/admissions/candidate_files": {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description API Revision */
+                "X-API-Revision"?: components["parameters"]["api_revision"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Admission: Candidate Files
+         * @description Files on admission candidates' records, in file classifications the school marks "Include In Admission Review". This is the set of files staff see in admission review, including files families upload through the Admission Portal checklist. Staff role restrictions on those classifications don't apply here: the school shares them by granting this endpoint's scopes.
+         *
+         *     Only original files on candidates are returned: people with an admission record. download_url is a link that expires after 1 hour, so download the file right after reading it, or read the file by id again for a new link. download_url is null until the file passes its virus scan.
+         *
+         *     year_applying_for is the year of the application the file belongs to. Use on_or_after_last_modified_date to fetch only new and changed files.
+         */
+        get: operations["list_admission_candidate_files"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admissions/candidate_files/{id}": {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description API Revision */
+                "X-API-Revision"?: components["parameters"]["api_revision"];
+            };
+            path: {
+                /** @description File ID */
+                id: number;
+            };
+            cookie?: never;
+        };
+        /**
+         * Read Admission: Candidate Files
+         * @description Files on admission candidates' records, in file classifications the school marks "Include In Admission Review". This is the set of files staff see in admission review, including files families upload through the Admission Portal checklist. Staff role restrictions on those classifications don't apply here: the school shares them by granting this endpoint's scopes.
+         *
+         *     Only original files on candidates are returned: people with an admission record. download_url is a link that expires after 1 hour, so download the file right after reading it, or read the file by id again for a new link. download_url is null until the file passes its virus scan.
+         *
+         *     year_applying_for is the year of the application the file belongs to. Use on_or_after_last_modified_date to fetch only new and changed files.
+         */
+        get: operations["read_admission_candidate_files"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/admission/citizenships": {
         parameters: {
             query?: never;
@@ -1526,10 +2007,24 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Admission: Citizenships */
+        /**
+         * List Admission: Citizenships
+         * @description Default criteria:
+         *
+         *     - `country_filter` is not in (0)
+         *     - `is_admission_candidate` equal to `true`
+         *     - `is_relative_of_candidate` equal to `true`
+         */
         get: operations["list_admission_citizenships"];
         put?: never;
-        /** Create Admission: Citizenships */
+        /**
+         * Create Admission: Citizenships
+         * @description Default criteria:
+         *
+         *     - `country_filter` is not in (0)
+         *     - `is_admission_candidate` equal to `true`
+         *     - `is_relative_of_candidate` equal to `true`
+         */
         post: operations["create_admission_citizenships"];
         delete?: never;
         options?: never;
@@ -1550,14 +2045,28 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Admission: Citizenships */
+        /**
+         * Read Admission: Citizenships
+         * @description Default criteria:
+         *
+         *     - `country_filter` is not in (0)
+         *     - `is_admission_candidate` equal to `true`
+         *     - `is_relative_of_candidate` equal to `true`
+         */
         get: operations["read_admission_citizenships"];
         put?: never;
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        /** Update Admission: Citizenships */
+        /**
+         * Update Admission: Citizenships
+         * @description Default criteria:
+         *
+         *     - `country_filter` is not in (0)
+         *     - `is_admission_candidate` equal to `true`
+         *     - `is_relative_of_candidate` equal to `true`
+         */
         patch: operations["update_admission_citizenships"];
         trace?: never;
     };
@@ -1574,7 +2083,13 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** List Admission: Configuration - Checklists */
+        /**
+         * List Admission: Configuration - Checklists
+         * @description Default criteria:
+         *
+         *     - `registration_season_type_system_type` is in (1)
+         *     - `default_system_type` equal to `true`
+         */
         get: operations["list_admission_configuration_checklists"];
         put?: never;
         post?: never;
@@ -1599,7 +2114,13 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Admission: Configuration - Checklists */
+        /**
+         * Read Admission: Configuration - Checklists
+         * @description Default criteria:
+         *
+         *     - `registration_season_type_system_type` is in (1)
+         *     - `default_system_type` equal to `true`
+         */
         get: operations["read_admission_configuration_checklists"];
         put?: never;
         post?: never;
@@ -1619,7 +2140,14 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Admission: Configuration - Years */
+        /**
+         * List Admission: Configuration - Years
+         * @description Default criteria:
+         *
+         *     - `registration_season_id` not equal to 0
+         *     - `registration_season_type_system_type` is in (1)
+         *     - `default_for_system_type` equal to `true`
+         */
         get: operations["list_admission_configuration_years"];
         put?: never;
         post?: never;
@@ -1642,7 +2170,14 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Admission: Configuration - Years */
+        /**
+         * Read Admission: Configuration - Years
+         * @description Default criteria:
+         *
+         *     - `registration_season_id` not equal to 0
+         *     - `registration_season_type_system_type` is in (1)
+         *     - `default_for_system_type` equal to `true`
+         */
         get: operations["read_admission_configuration_years"];
         put?: never;
         post?: never;
@@ -1685,7 +2220,12 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Admission: Households */
+        /**
+         * List Admission: Households
+         * @description Default criteria:
+         *
+         *     - `related_to_applicant` equal to `true`
+         */
         get: operations["list_admission_households"];
         put?: never;
         post?: never;
@@ -1708,14 +2248,24 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Admission: Households */
+        /**
+         * Read Admission: Households
+         * @description Default criteria:
+         *
+         *     - `related_to_applicant` equal to `true`
+         */
         get: operations["read_admission_households"];
         put?: never;
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        /** Update Admission: Households */
+        /**
+         * Update Admission: Households
+         * @description Default criteria:
+         *
+         *     - `related_to_applicant` equal to `true`
+         */
         patch: operations["update_admission_households"];
         trace?: never;
     };
@@ -1729,10 +2279,24 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Admission: Languages */
+        /**
+         * List Admission: Languages
+         * @description Default criteria:
+         *
+         *     - `is_admission_candidate` equal to `true`
+         *     - `is_relative_of_candidate` equal to `true`
+         *     - `language_filter` is not in (0)
+         */
         get: operations["list_admission_languages"];
         put?: never;
-        /** Create Admission: Languages */
+        /**
+         * Create Admission: Languages
+         * @description Default criteria:
+         *
+         *     - `is_admission_candidate` equal to `true`
+         *     - `is_relative_of_candidate` equal to `true`
+         *     - `language_filter` is not in (0)
+         */
         post: operations["create_admission_languages"];
         delete?: never;
         options?: never;
@@ -1753,14 +2317,28 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Admission: Languages */
+        /**
+         * Read Admission: Languages
+         * @description Default criteria:
+         *
+         *     - `is_admission_candidate` equal to `true`
+         *     - `is_relative_of_candidate` equal to `true`
+         *     - `language_filter` is not in (0)
+         */
         get: operations["read_admission_languages"];
         put?: never;
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        /** Update Admission: Languages */
+        /**
+         * Update Admission: Languages
+         * @description Default criteria:
+         *
+         *     - `is_admission_candidate` equal to `true`
+         *     - `is_relative_of_candidate` equal to `true`
+         *     - `language_filter` is not in (0)
+         */
         patch: operations["update_admission_languages"];
         trace?: never;
     };
@@ -1824,7 +2402,12 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Admission: Relatives */
+        /**
+         * List Admission: Relatives
+         * @description Default criteria:
+         *
+         *     - `is_relative_of_candidate` equal to `true`
+         */
         get: operations["list_admission_relatives"];
         put?: never;
         /** Create Admission: Relatives */
@@ -1848,14 +2431,24 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Admission: Relatives */
+        /**
+         * Read Admission: Relatives
+         * @description Default criteria:
+         *
+         *     - `is_relative_of_candidate` equal to `true`
+         */
         get: operations["read_admission_relatives"];
         put?: never;
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        /** Update Admission: Relatives */
+        /**
+         * Update Admission: Relatives
+         * @description Default criteria:
+         *
+         *     - `is_relative_of_candidate` equal to `true`
+         */
         patch: operations["update_admission_relatives"];
         trace?: never;
     };
@@ -1869,7 +2462,13 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Alumni: Demographics */
+        /**
+         * List Alumni: Demographics
+         * @description Default criteria:
+         *
+         *     - `role_restriction` is in (2, 3)
+         *     - `role` is in (2, 3)
+         */
         get: operations["list_alumni_demographics"];
         put?: never;
         post?: never;
@@ -1892,7 +2491,13 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Alumni: Demographics */
+        /**
+         * Read Alumni: Demographics
+         * @description Default criteria:
+         *
+         *     - `role_restriction` is in (2, 3)
+         *     - `role` is in (2, 3)
+         */
         get: operations["read_alumni_demographics"];
         put?: never;
         post?: never;
@@ -1900,6 +2505,67 @@ export interface paths {
         options?: never;
         head?: never;
         patch?: never;
+        trace?: never;
+    };
+    "/ancestral_affiliations": {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description API Revision */
+                "X-API-Revision"?: components["parameters"]["api_revision"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Ancestral Affiliations
+         * @description NOTE: This endpoint (and the corresponding schema concept) is currently available for schools in New Zealand only. It will be made available to all other schools in Q1 2027.
+         */
+        get: operations["list_ancestral_affiliations"];
+        put?: never;
+        /**
+         * Create Ancestral Affiliations
+         * @description NOTE: This endpoint (and the corresponding schema concept) is currently available for schools in New Zealand only. It will be made available to all other schools in Q1 2027.
+         */
+        post: operations["create_ancestral_affiliations"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/ancestral_affiliations/{id}": {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description API Revision */
+                "X-API-Revision"?: components["parameters"]["api_revision"];
+            };
+            path: {
+                /** @description Person Ancestral Affiliation ID */
+                id: number;
+            };
+            cookie?: never;
+        };
+        /**
+         * Read Ancestral Affiliations
+         * @description NOTE: This endpoint (and the corresponding schema concept) is currently available for schools in New Zealand only. It will be made available to all other schools in Q1 2027.
+         */
+        get: operations["read_ancestral_affiliations"];
+        put?: never;
+        post?: never;
+        /**
+         * Delete Ancestral Affiliations
+         * @description NOTE: This endpoint (and the corresponding schema concept) is currently available for schools in New Zealand only. It will be made available to all other schools in Q1 2027.
+         */
+        delete: operations["delete_ancestral_affiliations"];
+        options?: never;
+        head?: never;
+        /**
+         * Update Ancestral Affiliations
+         * @description NOTE: This endpoint (and the corresponding schema concept) is currently available for schools in New Zealand only. It will be made available to all other schools in Q1 2027.
+         */
+        patch: operations["update_ancestral_affiliations"];
         trace?: never;
     };
     "/athletics/rosters": {
@@ -1912,10 +2578,20 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Athletics: Rosters */
+        /**
+         * List Athletics: Rosters
+         * @description Default criteria:
+         *
+         *     - `course_type_include` is in (15)
+         */
         get: operations["list_athletics_rosters"];
         put?: never;
-        /** Create Athletics: Rosters */
+        /**
+         * Create Athletics: Rosters
+         * @description Default criteria:
+         *
+         *     - `course_type_include` is in (15)
+         */
         post: operations["create_athletics_rosters"];
         delete?: never;
         options?: never;
@@ -1936,14 +2612,24 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Athletics: Rosters */
+        /**
+         * Read Athletics: Rosters
+         * @description Default criteria:
+         *
+         *     - `course_type_include` is in (15)
+         */
         get: operations["read_athletics_rosters"];
         put?: never;
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        /** Update Athletics: Rosters */
+        /**
+         * Update Athletics: Rosters
+         * @description Default criteria:
+         *
+         *     - `course_type_include` is in (15)
+         */
         patch: operations["update_athletics_rosters"];
         trace?: never;
     };
@@ -1957,7 +2643,12 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Athletics: Sports */
+        /**
+         * List Athletics: Sports
+         * @description Default criteria:
+         *
+         *     - `course_type` is in (15)
+         */
         get: operations["list_athletics_sports"];
         put?: never;
         /** Create Athletics: Sports */
@@ -1981,14 +2672,24 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Athletics: Sports */
+        /**
+         * Read Athletics: Sports
+         * @description Default criteria:
+         *
+         *     - `course_type` is in (15)
+         */
         get: operations["read_athletics_sports"];
         put?: never;
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        /** Update Athletics: Sports */
+        /**
+         * Update Athletics: Sports
+         * @description Default criteria:
+         *
+         *     - `course_type` is in (15)
+         */
         patch: operations["update_athletics_sports"];
         trace?: never;
     };
@@ -2002,7 +2703,14 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Athletics: Team - Coaches */
+        /**
+         * List Athletics: Team - Coaches
+         * @description Default criteria:
+         *
+         *     - `school_year` is in (`{Next_School_Year}, {Current_School_Year}`)
+         *     - `role` is in (10, 11)
+         *     - `course_type` is in (15)
+         */
         get: operations["list_athletics_team_coaches"];
         put?: never;
         post?: never;
@@ -2025,7 +2733,12 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** List Athletics: Team Practice Schedules */
+        /**
+         * List Athletics: Team Practice Schedules
+         * @description Default criteria:
+         *
+         *     - `event_type` is in (0, 18)
+         */
         get: operations["list_athletics_team_practice_schedules"];
         put?: never;
         post?: never;
@@ -2045,10 +2758,23 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Athletics: Teams */
+        /**
+         * List Athletics: Teams
+         * @description Default criteria:
+         *
+         *     - `status` is in (1, 2, 3)
+         *     - `School Year` is in (`{Current_School_Year}`)
+         *     - `course_type` is in (15)
+         */
         get: operations["list_athletics_teams"];
         put?: never;
-        /** Create Athletics: Teams */
+        /**
+         * Create Athletics: Teams
+         * @description Default criteria:
+         *
+         *     - `status` is in (1, 2, 3)
+         *     - `course_type` is in (15)
+         */
         post: operations["create_athletics_teams"];
         delete?: never;
         options?: never;
@@ -2069,14 +2795,26 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Athletics: Teams */
+        /**
+         * Read Athletics: Teams
+         * @description Default criteria:
+         *
+         *     - `status` is in (1, 2, 3)
+         *     - `course_type` is in (15)
+         */
         get: operations["read_athletics_teams"];
         put?: never;
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        /** Update Athletics: Teams */
+        /**
+         * Update Athletics: Teams
+         * @description Default criteria:
+         *
+         *     - `status` is in (1, 2, 3)
+         *     - `course_type` is in (15)
+         */
         patch: operations["update_athletics_teams"];
         trace?: never;
     };
@@ -2090,7 +2828,13 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Attendance Status Codes */
+        /**
+         * List Attendance Status Codes
+         * @description Default criteria:
+         *
+         *     - `Type` is in (1, 2)
+         *     - `Obsolete` equal to `false`
+         */
         get: operations["list_attendance_status_codes"];
         put?: never;
         post?: never;
@@ -2110,10 +2854,22 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Behavior */
+        /**
+         * List Behavior
+         * @description Default criteria:
+         *
+         *     - `record_type` is in (1)
+         *     - `school_year` is in (`{Current_School_Year}`)
+         */
         get: operations["list_behavior"];
         put?: never;
-        /** Create Behavior */
+        /**
+         * Create Behavior
+         * @description Default criteria:
+         *
+         *     - `record_type` is in (1)
+         *     - `school_year` is in (`{Current_School_Year}`)
+         */
         post: operations["create_behavior"];
         delete?: never;
         options?: never;
@@ -2134,14 +2890,26 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Behavior */
+        /**
+         * Read Behavior
+         * @description Default criteria:
+         *
+         *     - `record_type` is in (1)
+         *     - `school_year` is in (`{Current_School_Year}`)
+         */
         get: operations["read_behavior"];
         put?: never;
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        /** Update Behavior */
+        /**
+         * Update Behavior
+         * @description Default criteria:
+         *
+         *     - `record_type` is in (1)
+         *     - `school_year` is in (`{Current_School_Year}`)
+         */
         patch: operations["update_behavior"];
         trace?: never;
     };
@@ -2155,7 +2923,12 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Behavior Incident Types */
+        /**
+         * List Behavior Incident Types
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         */
         get: operations["list_behavior_incident_types"];
         put?: never;
         post?: never;
@@ -2178,14 +2951,24 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Behavior Incident Types */
+        /**
+         * Read Behavior Incident Types
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         */
         get: operations["read_behavior_incident_types"];
         put?: never;
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        /** Update Behavior Incident Types */
+        /**
+         * Update Behavior Incident Types
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         */
         patch: operations["update_behavior_incident_types"];
         trace?: never;
     };
@@ -2202,7 +2985,14 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** List Boarding: Dorm Attendance */
+        /**
+         * List Boarding: Dorm Attendance
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         *     - `course_type` is in (40)
+         *     - `school_year` is in (`{Current_School_Year}`)
+         */
         get: operations["list_boarding_dorm_attendance"];
         put?: never;
         post?: never;
@@ -2227,14 +3017,28 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Boarding: Dorm Attendance */
+        /**
+         * Read Boarding: Dorm Attendance
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         *     - `course_type` is in (40)
+         *     - `school_year` is in (`{Current_School_Year}`)
+         */
         get: operations["read_boarding_dorm_attendance"];
         put?: never;
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        /** Update Boarding: Dorm Attendance */
+        /**
+         * Update Boarding: Dorm Attendance
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         *     - `course_type` is in (40)
+         *     - `school_year` is in (`{Current_School_Year}`)
+         */
         patch: operations["update_boarding_dorm_attendance"];
         trace?: never;
     };
@@ -2251,7 +3055,13 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** List Boarding: Dorm Students */
+        /**
+         * List Boarding: Dorm Students
+         * @description Default criteria:
+         *
+         *     - `course_type` is in (40)
+         *     - `school_year` is in (`{Current_School_Year}`)
+         */
         get: operations["list_boarding_dorm_students"];
         put?: never;
         post?: never;
@@ -2276,14 +3086,26 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Boarding: Dorm Students */
+        /**
+         * Read Boarding: Dorm Students
+         * @description Default criteria:
+         *
+         *     - `course_type` is in (40)
+         *     - `school_year` is in (`{Current_School_Year}`)
+         */
         get: operations["read_boarding_dorm_students"];
         put?: never;
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        /** Update Boarding: Dorm Students */
+        /**
+         * Update Boarding: Dorm Students
+         * @description Default criteria:
+         *
+         *     - `course_type` is in (40)
+         *     - `school_year` is in (`{Current_School_Year}`)
+         */
         patch: operations["update_boarding_dorm_students"];
         trace?: never;
     };
@@ -2297,7 +3119,14 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Boarding: Dorms */
+        /**
+         * List Boarding: Dorms
+         * @description Default criteria:
+         *
+         *     - `status` is in (1, 2, 3)
+         *     - `school_year` is in (`{Current_School_Year}`)
+         *     - `course_type` is in (40)
+         */
         get: operations["list_boarding_dorms"];
         put?: never;
         post?: never;
@@ -2320,7 +3149,14 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Boarding: Dorms */
+        /**
+         * Read Boarding: Dorms
+         * @description Default criteria:
+         *
+         *     - `status` is in (1, 2, 3)
+         *     - `school_year` is in (`{Current_School_Year}`)
+         *     - `course_type` is in (40)
+         */
         get: operations["read_boarding_dorms"];
         put?: never;
         post?: never;
@@ -2386,7 +3222,12 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Class - Permissions */
+        /**
+         * List Class - Permissions
+         * @description Default criteria:
+         *
+         *     - `school_year` is in (`{Next_School_Year}, {Current_School_Year}`)
+         */
         get: operations["list_class_permissions"];
         put?: never;
         post?: never;
@@ -2409,7 +3250,12 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** List Class Attendance */
+        /**
+         * List Class Attendance
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         */
         get: operations["list_class_attendance"];
         put?: never;
         post?: never;
@@ -2434,14 +3280,24 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Class Attendance */
+        /**
+         * Read Class Attendance
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         */
         get: operations["read_class_attendance"];
         put?: never;
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        /** Update Class Attendance */
+        /**
+         * Update Class Attendance
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         */
         patch: operations["update_class_attendance"];
         trace?: never;
     };
@@ -2455,7 +3311,13 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Classes */
+        /**
+         * List Classes
+         * @description Default criteria:
+         *
+         *     - `status` is in (1, 2, 3)
+         *     - `school_year` is in (`{Active_Summer_Year}, {Current_School_Year}`)
+         */
         get: operations["list_classes"];
         put?: never;
         post?: never;
@@ -2478,7 +3340,13 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Classes */
+        /**
+         * Read Classes
+         * @description Default criteria:
+         *
+         *     - `status` is in (1, 2, 3)
+         *     - `school_year` is in (`{Active_Summer_Year}, {Current_School_Year}`)
+         */
         get: operations["read_classes"];
         put?: never;
         post?: never;
@@ -2498,7 +3366,12 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Contact Info */
+        /**
+         * List Contact Info
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         */
         get: operations["list_contact_info"];
         put?: never;
         post?: never;
@@ -2521,14 +3394,24 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Contact Info */
+        /**
+         * Read Contact Info
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         */
         get: operations["read_contact_info"];
         put?: never;
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        /** Update Contact Info */
+        /**
+         * Update Contact Info
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         */
         patch: operations["update_contact_info"];
         trace?: never;
     };
@@ -2547,6 +3430,10 @@ export interface paths {
         /**
          * Create Convert Parent Account to Staff Account
          * @description This converts a parent account to a staff account, as in the Axiom UI. The person ID for conversion must have a qualifying person role (eg, Staff, Faculty) assigned.
+         *
+         *     Default criteria:
+         *
+         *     - `id` not equal to 0
          */
         post: operations["create_convert_parent_account_to_staff_account"];
         delete?: never;
@@ -2565,7 +3452,13 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Courses */
+        /**
+         * List Courses
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         *     - `archive` equal to `false`
+         */
         get: operations["list_courses"];
         put?: never;
         post?: never;
@@ -2588,15 +3481,338 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Courses */
+        /**
+         * Read Courses
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         *     - `archive` equal to `false`
+         */
         get: operations["read_courses"];
         put?: never;
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        /** Update Courses */
+        /**
+         * Update Courses
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         *     - `archive` equal to `false`
+         */
         patch: operations["update_courses"];
+        trace?: never;
+    };
+    "/cover/events": {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description API Revision */
+                "X-API-Revision"?: components["parameters"]["api_revision"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Cover: Events
+         * @description A cover event is one class meeting that a cover request needs covered. Events are created when a request is approved, so there's no create or delete.
+         *
+         *     The list returns events on or after the first day of the current week ("calendar_date"). Use on_or_after_calendar_date to see older ones. "last_modified_date" is UTC.
+         *
+         *     "start_time" and "end_time" are when the cover teacher is needed: the earliest start and latest end of the event's class meetings, limited to the request's times and any override. They're null when the event covers no meetings. "calendar_date" is null on a few old events.
+         *
+         *     Approving a request sets "override_start_time" and "override_end_time" on an event when the request covers only part of the class meeting.
+         *
+         *     What happens when you write:
+         *     - To publish an event, set "published" to true with "covering_person_id" set, or with "cover_not_required" true. Publishing with a cover teacher gives them access to the class for that day and sends the school's cover emails, if they have them turned on.
+         *     - Once an event is published, only "override_start_time" and "override_end_time" can change, and changing them sends the cover emails if turned on. Set "published" to false to change anything else.
+         *     - "notes_for_cover" and "notes_from_cover" are read-only.
+         *
+         *     These are rejected with a 400 and a message:
+         *     - Publishing with nobody assigned while "cover_not_required" is false.
+         *     - Changing anything but the override times on a published event.
+         *
+         *     Default criteria:
+         *
+         *     - `on_or_after_calendar_date` greater than or equal to `{Current_Week_Begin_Date}`
+         *     - `Cover Event ID` not equal to 0
+         */
+        get: operations["list_cover_events"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/cover/events/{id}": {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description API Revision */
+                "X-API-Revision"?: components["parameters"]["api_revision"];
+            };
+            path: {
+                /** @description Cover Event ID */
+                id: number;
+            };
+            cookie?: never;
+        };
+        /**
+         * Read Cover: Events
+         * @description A cover event is one class meeting that a cover request needs covered. Events are created when a request is approved, so there's no create or delete.
+         *
+         *     The list returns events on or after the first day of the current week ("calendar_date"). Use on_or_after_calendar_date to see older ones. "last_modified_date" is UTC.
+         *
+         *     "start_time" and "end_time" are when the cover teacher is needed: the earliest start and latest end of the event's class meetings, limited to the request's times and any override. They're null when the event covers no meetings. "calendar_date" is null on a few old events.
+         *
+         *     Approving a request sets "override_start_time" and "override_end_time" on an event when the request covers only part of the class meeting.
+         *
+         *     What happens when you write:
+         *     - To publish an event, set "published" to true with "covering_person_id" set, or with "cover_not_required" true. Publishing with a cover teacher gives them access to the class for that day and sends the school's cover emails, if they have them turned on.
+         *     - Once an event is published, only "override_start_time" and "override_end_time" can change, and changing them sends the cover emails if turned on. Set "published" to false to change anything else.
+         *     - "notes_for_cover" and "notes_from_cover" are read-only.
+         *
+         *     These are rejected with a 400 and a message:
+         *     - Publishing with nobody assigned while "cover_not_required" is false.
+         *     - Changing anything but the override times on a published event.
+         *
+         *     Default criteria:
+         *
+         *     - `on_or_after_calendar_date` greater than or equal to `{Current_Week_Begin_Date}`
+         *     - `Cover Event ID` not equal to 0
+         */
+        get: operations["read_cover_events"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Update Cover: Events
+         * @description A cover event is one class meeting that a cover request needs covered. Events are created when a request is approved, so there's no create or delete.
+         *
+         *     The list returns events on or after the first day of the current week ("calendar_date"). Use on_or_after_calendar_date to see older ones. "last_modified_date" is UTC.
+         *
+         *     "start_time" and "end_time" are when the cover teacher is needed: the earliest start and latest end of the event's class meetings, limited to the request's times and any override. They're null when the event covers no meetings. "calendar_date" is null on a few old events.
+         *
+         *     Approving a request sets "override_start_time" and "override_end_time" on an event when the request covers only part of the class meeting.
+         *
+         *     What happens when you write:
+         *     - To publish an event, set "published" to true with "covering_person_id" set, or with "cover_not_required" true. Publishing with a cover teacher gives them access to the class for that day and sends the school's cover emails, if they have them turned on.
+         *     - Once an event is published, only "override_start_time" and "override_end_time" can change, and changing them sends the cover emails if turned on. Set "published" to false to change anything else.
+         *     - "notes_for_cover" and "notes_from_cover" are read-only.
+         *
+         *     These are rejected with a 400 and a message:
+         *     - Publishing with nobody assigned while "cover_not_required" is false.
+         *     - Changing anything but the override times on a published event.
+         *
+         *     Default criteria:
+         *
+         *     - `on_or_after_calendar_date` greater than or equal to `{Current_Week_Begin_Date}`
+         *     - `Cover Event ID` not equal to 0
+         */
+        patch: operations["update_cover_events"];
+        trace?: never;
+    };
+    "/cover/requests/{request_id}/affected_classes": {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description API Revision */
+                "X-API-Revision"?: components["parameters"]["api_revision"];
+            };
+            path: {
+                /** @description Cover Request */
+                request_id: number;
+            };
+            cookie?: never;
+        };
+        /**
+         * List Cover: Request Affected Classes
+         * @description The class meetings a cover request affects. Approving the request creates one cover event (cover/events) for each.
+         *
+         *     Meetings where the requesting teacher is already the cover teacher are left out. "partial_coverage" is true when the request covers only part of the meeting. "block" and "class.subject" are value list IDs; send the header X-API-Value-Lists: include to get the options.
+         *
+         *     Default criteria:
+         *
+         *     - `Is Cover?` equal to `false`
+         */
+        get: operations["list_cover_request_affected_classes"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/cover/requests": {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description API Revision */
+                "X-API-Revision"?: components["parameters"]["api_revision"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Cover: Requests
+         * @description A cover request is a teacher's absence that needs their classes covered. Approving one creates its cover events (cover/events).
+         *
+         *     "requesting_person_id", "start_date", "start_time", "end_date" and "end_time" are required to create a request. "approval_status" and "request_reason" are value list IDs; send the header X-API-Value-Lists: include to get the options.
+         *
+         *     The list returns requests ending on or after the first day of the current month. Use on_or_after_end_date to see older ones. "approval_date" and "last_modified_date" are UTC.
+         *
+         *     What happens when you write:
+         *     - Creating a request sends the school's "request submitted" email, if they have it turned on. A request whose reason doesn't need approval is approved straight away.
+         *     - If the school links cover requests to time off, creating one also creates a time off request, and deleting it deletes that time off request.
+         *     - Setting "approval_status" to Approved creates one cover event for each class meeting in cover/requests/{id}/affected_classes, and sends the approval email if turned on. A request approved through the API has no approver: "approval_person_id" is 0 and "approval_person_name" is null.
+         *     - Setting it back to Pending or Denied, or deleting the request, deletes its unpublished cover events.
+         *
+         *     These are rejected with a 400 and a message:
+         *     - A request that overlaps another one for the same teacher.
+         *     - Changing the dates or times of an approved request. Set it back to Pending first.
+         *     - Changing "requesting_person_id".
+         *     - Setting a request back to Pending or Denied, or deleting it, while one of its cover events is published.
+         *
+         *     Default criteria:
+         *
+         *     - `on_or_after_end_date` greater than or equal to `{Current_Month_Begin_Date}`
+         *     - `Cover Request ID` not equal to 0
+         */
+        get: operations["list_cover_requests"];
+        put?: never;
+        /**
+         * Create Cover: Requests
+         * @description A cover request is a teacher's absence that needs their classes covered. Approving one creates its cover events (cover/events).
+         *
+         *     "requesting_person_id", "start_date", "start_time", "end_date" and "end_time" are required to create a request. "approval_status" and "request_reason" are value list IDs; send the header X-API-Value-Lists: include to get the options.
+         *
+         *     The list returns requests ending on or after the first day of the current month. Use on_or_after_end_date to see older ones. "approval_date" and "last_modified_date" are UTC.
+         *
+         *     What happens when you write:
+         *     - Creating a request sends the school's "request submitted" email, if they have it turned on. A request whose reason doesn't need approval is approved straight away.
+         *     - If the school links cover requests to time off, creating one also creates a time off request, and deleting it deletes that time off request.
+         *     - Setting "approval_status" to Approved creates one cover event for each class meeting in cover/requests/{id}/affected_classes, and sends the approval email if turned on. A request approved through the API has no approver: "approval_person_id" is 0 and "approval_person_name" is null.
+         *     - Setting it back to Pending or Denied, or deleting the request, deletes its unpublished cover events.
+         *
+         *     These are rejected with a 400 and a message:
+         *     - A request that overlaps another one for the same teacher.
+         *     - Changing the dates or times of an approved request. Set it back to Pending first.
+         *     - Changing "requesting_person_id".
+         *     - Setting a request back to Pending or Denied, or deleting it, while one of its cover events is published.
+         *
+         *     Default criteria:
+         *
+         *     - `on_or_after_end_date` greater than or equal to `{Current_Month_Begin_Date}`
+         *     - `Cover Request ID` not equal to 0
+         */
+        post: operations["create_cover_requests"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/cover/requests/{id}": {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description API Revision */
+                "X-API-Revision"?: components["parameters"]["api_revision"];
+            };
+            path: {
+                /** @description Cover Request ID */
+                id: number;
+            };
+            cookie?: never;
+        };
+        /**
+         * Read Cover: Requests
+         * @description A cover request is a teacher's absence that needs their classes covered. Approving one creates its cover events (cover/events).
+         *
+         *     "requesting_person_id", "start_date", "start_time", "end_date" and "end_time" are required to create a request. "approval_status" and "request_reason" are value list IDs; send the header X-API-Value-Lists: include to get the options.
+         *
+         *     The list returns requests ending on or after the first day of the current month. Use on_or_after_end_date to see older ones. "approval_date" and "last_modified_date" are UTC.
+         *
+         *     What happens when you write:
+         *     - Creating a request sends the school's "request submitted" email, if they have it turned on. A request whose reason doesn't need approval is approved straight away.
+         *     - If the school links cover requests to time off, creating one also creates a time off request, and deleting it deletes that time off request.
+         *     - Setting "approval_status" to Approved creates one cover event for each class meeting in cover/requests/{id}/affected_classes, and sends the approval email if turned on. A request approved through the API has no approver: "approval_person_id" is 0 and "approval_person_name" is null.
+         *     - Setting it back to Pending or Denied, or deleting the request, deletes its unpublished cover events.
+         *
+         *     These are rejected with a 400 and a message:
+         *     - A request that overlaps another one for the same teacher.
+         *     - Changing the dates or times of an approved request. Set it back to Pending first.
+         *     - Changing "requesting_person_id".
+         *     - Setting a request back to Pending or Denied, or deleting it, while one of its cover events is published.
+         *
+         *     Default criteria:
+         *
+         *     - `on_or_after_end_date` greater than or equal to `{Current_Month_Begin_Date}`
+         *     - `Cover Request ID` not equal to 0
+         */
+        get: operations["read_cover_requests"];
+        put?: never;
+        post?: never;
+        /**
+         * Delete Cover: Requests
+         * @description A cover request is a teacher's absence that needs their classes covered. Approving one creates its cover events (cover/events).
+         *
+         *     "requesting_person_id", "start_date", "start_time", "end_date" and "end_time" are required to create a request. "approval_status" and "request_reason" are value list IDs; send the header X-API-Value-Lists: include to get the options.
+         *
+         *     The list returns requests ending on or after the first day of the current month. Use on_or_after_end_date to see older ones. "approval_date" and "last_modified_date" are UTC.
+         *
+         *     What happens when you write:
+         *     - Creating a request sends the school's "request submitted" email, if they have it turned on. A request whose reason doesn't need approval is approved straight away.
+         *     - If the school links cover requests to time off, creating one also creates a time off request, and deleting it deletes that time off request.
+         *     - Setting "approval_status" to Approved creates one cover event for each class meeting in cover/requests/{id}/affected_classes, and sends the approval email if turned on. A request approved through the API has no approver: "approval_person_id" is 0 and "approval_person_name" is null.
+         *     - Setting it back to Pending or Denied, or deleting the request, deletes its unpublished cover events.
+         *
+         *     These are rejected with a 400 and a message:
+         *     - A request that overlaps another one for the same teacher.
+         *     - Changing the dates or times of an approved request. Set it back to Pending first.
+         *     - Changing "requesting_person_id".
+         *     - Setting a request back to Pending or Denied, or deleting it, while one of its cover events is published.
+         *
+         *     Default criteria:
+         *
+         *     - `on_or_after_end_date` greater than or equal to `{Current_Month_Begin_Date}`
+         *     - `Cover Request ID` not equal to 0
+         */
+        delete: operations["delete_cover_requests"];
+        options?: never;
+        head?: never;
+        /**
+         * Update Cover: Requests
+         * @description A cover request is a teacher's absence that needs their classes covered. Approving one creates its cover events (cover/events).
+         *
+         *     "requesting_person_id", "start_date", "start_time", "end_date" and "end_time" are required to create a request. "approval_status" and "request_reason" are value list IDs; send the header X-API-Value-Lists: include to get the options.
+         *
+         *     The list returns requests ending on or after the first day of the current month. Use on_or_after_end_date to see older ones. "approval_date" and "last_modified_date" are UTC.
+         *
+         *     What happens when you write:
+         *     - Creating a request sends the school's "request submitted" email, if they have it turned on. A request whose reason doesn't need approval is approved straight away.
+         *     - If the school links cover requests to time off, creating one also creates a time off request, and deleting it deletes that time off request.
+         *     - Setting "approval_status" to Approved creates one cover event for each class meeting in cover/requests/{id}/affected_classes, and sends the approval email if turned on. A request approved through the API has no approver: "approval_person_id" is 0 and "approval_person_name" is null.
+         *     - Setting it back to Pending or Denied, or deleting the request, deletes its unpublished cover events.
+         *
+         *     These are rejected with a 400 and a message:
+         *     - A request that overlaps another one for the same teacher.
+         *     - Changing the dates or times of an approved request. Set it back to Pending first.
+         *     - Changing "requesting_person_id".
+         *     - Setting a request back to Pending or Denied, or deleting it, while one of its cover events is published.
+         *
+         *     Default criteria:
+         *
+         *     - `on_or_after_end_date` greater than or equal to `{Current_Month_Begin_Date}`
+         *     - `Cover Request ID` not equal to 0
+         */
+        patch: operations["update_cover_requests"];
         trace?: never;
     };
     "/development/constituents": {
@@ -2609,7 +3825,12 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Development: Constituents */
+        /**
+         * List Development: Constituents
+         * @description Default criteria:
+         *
+         *     - `gift_count` greater than or equal to 1
+         */
         get: operations["list_development_constituents"];
         put?: never;
         post?: never;
@@ -2632,7 +3853,12 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Development: Constituents */
+        /**
+         * Read Development: Constituents
+         * @description Default criteria:
+         *
+         *     - `gift_count` greater than or equal to 1
+         */
         get: operations["read_development_constituents"];
         put?: never;
         post?: never;
@@ -2652,7 +3878,14 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Development: Gifts */
+        /**
+         * List Development: Gifts
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         *     - `on_or_after_gift_date` greater than or equal to `{One_Year_Ago}`
+         *     - `gift_type (static)` is in (1, 2, 3, 5)
+         */
         get: operations["list_development_gifts"];
         put?: never;
         post?: never;
@@ -2675,7 +3908,14 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Development: Gifts */
+        /**
+         * Read Development: Gifts
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         *     - `on_or_after_gift_date` greater than or equal to `{One_Year_Ago}`
+         *     - `gift_type (static)` is in (1, 2, 3, 5)
+         */
         get: operations["read_development_gifts"];
         put?: never;
         post?: never;
@@ -2783,7 +4023,12 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Directory Type Configurations */
+        /**
+         * List Directory Type Configurations
+         * @description Default criteria:
+         *
+         *     - `system` equal to `false`
+         */
         get: operations["list_directory_type_configurations"];
         put?: never;
         post?: never;
@@ -2875,12 +4120,20 @@ export interface paths {
         /**
          * List Emergency Contacts
          * @description Either "person_id", or "first_name" and "last_name", is required to create an emergency contact.
+         *
+         *     Default criteria:
+         *
+         *     - `student_role` is in (1, 7)
          */
         get: operations["list_emergency_contacts"];
         put?: never;
         /**
          * Create Emergency Contacts
          * @description Either "person_id", or "first_name" and "last_name", is required to create an emergency contact.
+         *
+         *     Default criteria:
+         *
+         *     - `student_role` is in (1, 7)
          */
         post: operations["create_emergency_contacts"];
         delete?: never;
@@ -2924,7 +4177,12 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Ethnicities */
+        /**
+         * List Ethnicities
+         * @description Default criteria:
+         *
+         *     - `id_not` not equal to 0
+         */
         get: operations["list_ethnicities"];
         put?: never;
         post?: never;
@@ -3004,6 +4262,12 @@ export interface paths {
         /**
          * List Event Groups Members
          * @description This endpoint provides, based on an event ID supplied, the group IDs of the groups attached to the event and the person IDs of people attached to the groups. If a person is in more than one group attached to the event, their ID will be returned more than once for the event and associated with each group they are a part of related to the event.
+         *
+         *     Default criteria:
+         *
+         *     - `event_group_id` not equal to 0
+         *     - `event_id` not equal to 0
+         *     - `group_id` not equal to 0
          */
         get: operations["list_event_groups_members"];
         put?: never;
@@ -3033,6 +4297,11 @@ export interface paths {
          *     3. Primary Representative View Attendance - whether the teacher/coach that is a primary representative is able to view daily attendance records on the associated class/team.
          *
          *     It is possible for a person to be both a contact person and primary representative for a group event and will be denoted as such.
+         *
+         *     Default criteria:
+         *
+         *     - `on_or_before_start_date` less than or equal to `{today}`
+         *     - `on_or_after_start_date` greater than or equal to `{today}`
          */
         get: operations["list_event_representatives"];
         put?: never;
@@ -3077,10 +4346,22 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Events */
+        /**
+         * List Events
+         * @description Default criteria:
+         *
+         *     - `public` equal to `true`
+         *     - `start_date_reference` greater than or equal to `{calendar_reference_date}`
+         */
         get: operations["list_events"];
         put?: never;
-        /** Create Events */
+        /**
+         * Create Events
+         * @description Default criteria:
+         *
+         *     - `public` equal to `true`
+         *     - `start_date_reference` greater than or equal to `{calendar_reference_date}`
+         */
         post: operations["create_events"];
         delete?: never;
         options?: never;
@@ -3098,10 +4379,24 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Events: Athletics */
+        /**
+         * List Events: Athletics
+         * @description Default criteria:
+         *
+         *     - `event_type_id` is in (17, 19, 18, 22, 21, 20)
+         *     - `public` equal to `true`
+         *     - `start_date_reference` greater than or equal to `{calendar_reference_date}`
+         */
         get: operations["list_events_athletics"];
         put?: never;
-        /** Create Events: Athletics */
+        /**
+         * Create Events: Athletics
+         * @description Default criteria:
+         *
+         *     - `event_type_id` is in (17, 19, 18, 22, 21, 20)
+         *     - `public` equal to `true`
+         *     - `start_date_reference` greater than or equal to `{calendar_reference_date}`
+         */
         post: operations["create_events_athletics"];
         delete?: never;
         options?: never;
@@ -3122,14 +4417,24 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Events: Athletics */
+        /**
+         * Read Events: Athletics
+         * @description Default criteria:
+         *
+         *     - `event_type_id` is in (17, 19, 18, 22, 21, 20)
+         */
         get: operations["read_events_athletics"];
         put?: never;
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        /** Update Events: Athletics */
+        /**
+         * Update Events: Athletics
+         * @description Default criteria:
+         *
+         *     - `event_type_id` is in (17, 19, 18, 22, 21, 20)
+         */
         patch: operations["update_events_athletics"];
         trace?: never;
     };
@@ -3146,6 +4451,11 @@ export interface paths {
         /**
          * List Events: Athletics Opponents
          * @description Opponents
+         *
+         *     Default criteria:
+         *
+         *     - `event_type` is in (17, 19, 18, 22, 21, 20)
+         *     - `event_start_date` greater than or equal to `{calendar_reference_date}`
          */
         get: operations["list_events_athletics_opponents"];
         put?: never;
@@ -3172,6 +4482,11 @@ export interface paths {
         /**
          * Read Events: Athletics Opponents
          * @description Opponents
+         *
+         *     Default criteria:
+         *
+         *     - `event_type` is in (17, 19, 18, 22, 21, 20)
+         *     - `event_start_date` greater than or equal to `{calendar_reference_date}`
          */
         get: operations["read_events_athletics_opponents"];
         put?: never;
@@ -3195,14 +4510,24 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Events: Athletics Scores */
+        /**
+         * Read Events: Athletics Scores
+         * @description Default criteria:
+         *
+         *     - `event_type_id` is in (17, 19, 22, 21, 20)
+         */
         get: operations["read_events_athletics_scores"];
         put?: never;
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        /** Update Events: Athletics Scores */
+        /**
+         * Update Events: Athletics Scores
+         * @description Default criteria:
+         *
+         *     - `event_type_id` is in (17, 19, 22, 21, 20)
+         */
         patch: operations["update_events_athletics_scores"];
         trace?: never;
     };
@@ -3216,10 +4541,20 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Events: Attendance */
+        /**
+         * List Events: Attendance
+         * @description Default criteria:
+         *
+         *     - `group_event_id_filter` not equal to 0
+         */
         get: operations["list_events_attendance"];
         put?: never;
-        /** Create Events: Attendance */
+        /**
+         * Create Events: Attendance
+         * @description Default criteria:
+         *
+         *     - `group_event_id_filter` not equal to 0
+         */
         post: operations["create_events_attendance"];
         delete?: never;
         options?: never;
@@ -3240,16 +4575,610 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Events: Attendance */
+        /**
+         * Read Events: Attendance
+         * @description Default criteria:
+         *
+         *     - `group_event_id_filter` not equal to 0
+         */
         get: operations["read_events_attendance"];
         put?: never;
         post?: never;
-        /** Delete Events: Attendance */
+        /**
+         * Delete Events: Attendance
+         * @description Default criteria:
+         *
+         *     - `group_event_id_filter` not equal to 0
+         */
         delete: operations["delete_events_attendance"];
         options?: never;
         head?: never;
-        /** Update Events: Attendance */
+        /**
+         * Update Events: Attendance
+         * @description Default criteria:
+         *
+         *     - `group_event_id_filter` not equal to 0
+         */
         patch: operations["update_events_attendance"];
+        trace?: never;
+    };
+    "/exams/awarding_bodies": {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description API Revision */
+                "X-API-Revision"?: components["parameters"]["api_revision"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Exams: Awarding Bodies
+         * @description "awarding_body_id", "description" and "country" are required to create an awarding body. "country" is a value list ID; send the header X-API-Value-Lists: include to get the options.
+         *
+         *     Known limitations:
+         *     - "awarding_body_id", "description" and "country" can't be changed on an awarding body that belongs to a group ("awarding_body_group" isn't 0).
+         *
+         *     Default criteria:
+         *
+         *     - `is_obsolete` equal to `false`
+         *     - `id_not` not equal to 0
+         */
+        get: operations["list_exams_awarding_bodies"];
+        put?: never;
+        /**
+         * Create Exams: Awarding Bodies
+         * @description "awarding_body_id", "description" and "country" are required to create an awarding body. "country" is a value list ID; send the header X-API-Value-Lists: include to get the options.
+         *
+         *     Known limitations:
+         *     - "awarding_body_id", "description" and "country" can't be changed on an awarding body that belongs to a group ("awarding_body_group" isn't 0).
+         *
+         *     Default criteria:
+         *
+         *     - `is_obsolete` equal to `false`
+         *     - `id_not` not equal to 0
+         */
+        post: operations["create_exams_awarding_bodies"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/exams/awarding_bodies/{id}": {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description API Revision */
+                "X-API-Revision"?: components["parameters"]["api_revision"];
+            };
+            path: {
+                /** @description Internal Awarding Body ID */
+                id: number;
+            };
+            cookie?: never;
+        };
+        /**
+         * Read Exams: Awarding Bodies
+         * @description "awarding_body_id", "description" and "country" are required to create an awarding body. "country" is a value list ID; send the header X-API-Value-Lists: include to get the options.
+         *
+         *     Known limitations:
+         *     - "awarding_body_id", "description" and "country" can't be changed on an awarding body that belongs to a group ("awarding_body_group" isn't 0).
+         *
+         *     Default criteria:
+         *
+         *     - `is_obsolete` equal to `false`
+         *     - `id_not` not equal to 0
+         */
+        get: operations["read_exams_awarding_bodies"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Update Exams: Awarding Bodies
+         * @description "awarding_body_id", "description" and "country" are required to create an awarding body. "country" is a value list ID; send the header X-API-Value-Lists: include to get the options.
+         *
+         *     Known limitations:
+         *     - "awarding_body_id", "description" and "country" can't be changed on an awarding body that belongs to a group ("awarding_body_group" isn't 0).
+         *
+         *     Default criteria:
+         *
+         *     - `is_obsolete` equal to `false`
+         *     - `id_not` not equal to 0
+         */
+        patch: operations["update_exams_awarding_bodies"];
+        trace?: never;
+    };
+    "/exams/candidates": {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description API Revision */
+                "X-API-Revision"?: components["parameters"]["api_revision"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Exams: Candidates
+         * @description Default criteria:
+         *
+         *     - `school_year` is in (`{Current_School_Year}`)
+         *     - `role` is in (7, 56, 1)
+         *     - `id_not` not equal to 0
+         */
+        get: operations["list_exams_candidates"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/exams/candidates/{id}": {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description API Revision */
+                "X-API-Revision"?: components["parameters"]["api_revision"];
+            };
+            path: {
+                /** @description Exam Candidacy ID */
+                id: number;
+            };
+            cookie?: never;
+        };
+        /**
+         * Read Exams: Candidates
+         * @description Default criteria:
+         *
+         *     - `school_year` is in (`{Current_School_Year}`)
+         *     - `role` is in (7, 56, 1)
+         *     - `id_not` not equal to 0
+         */
+        get: operations["read_exams_candidates"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Update Exams: Candidates
+         * @description Default criteria:
+         *
+         *     - `school_year` is in (`{Current_School_Year}`)
+         *     - `role` is in (7, 56, 1)
+         *     - `id_not` not equal to 0
+         */
+        patch: operations["update_exams_candidates"];
+        trace?: never;
+    };
+    "/exams/entries": {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description API Revision */
+                "X-API-Revision"?: components["parameters"]["api_revision"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Exams: Entries
+         * @description Default criteria:
+         *
+         *     - `school_year` is in (`{Current_School_Year}`)
+         *     - `id_not` not equal to 0
+         */
+        get: operations["list_exams_entries"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/exams/entries/{id}": {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description API Revision */
+                "X-API-Revision"?: components["parameters"]["api_revision"];
+            };
+            path: {
+                /** @description Exam Entry ID */
+                id: number;
+            };
+            cookie?: never;
+        };
+        /**
+         * Read Exams: Entries
+         * @description Default criteria:
+         *
+         *     - `school_year` is in (`{Current_School_Year}`)
+         *     - `id_not` not equal to 0
+         */
+        get: operations["read_exams_entries"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Update Exams: Entries
+         * @description Default criteria:
+         *
+         *     - `school_year` is in (`{Current_School_Year}`)
+         *     - `id_not` not equal to 0
+         */
+        patch: operations["update_exams_entries"];
+        trace?: never;
+    };
+    "/exams/incidents": {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description API Revision */
+                "X-API-Revision"?: components["parameters"]["api_revision"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Exams: Incidents
+         * @description Time fields in this revision are presented in the HH:mm:ss format.
+         *
+         *     Default criteria:
+         *
+         *     - `id_not` not equal to 0
+         */
+        get: operations["list_exams_incidents"];
+        put?: never;
+        /**
+         * Create Exams: Incidents
+         * @description Time fields in this revision are presented in the HH:mm:ss format.
+         *
+         *     Default criteria:
+         *
+         *     - `id_not` not equal to 0
+         */
+        post: operations["create_exams_incidents"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/exams/incidents/{id}": {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description API Revision */
+                "X-API-Revision"?: components["parameters"]["api_revision"];
+            };
+            path: {
+                /** @description Exam Incident ID */
+                id: number;
+            };
+            cookie?: never;
+        };
+        /**
+         * Read Exams: Incidents
+         * @description Time fields in this revision are presented in the HH:mm:ss format.
+         *
+         *     Default criteria:
+         *
+         *     - `id_not` not equal to 0
+         */
+        get: operations["read_exams_incidents"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Update Exams: Incidents
+         * @description Time fields in this revision are presented in the HH:mm:ss format.
+         *
+         *     Default criteria:
+         *
+         *     - `id_not` not equal to 0
+         */
+        patch: operations["update_exams_incidents"];
+        trace?: never;
+    };
+    "/exams/qualification_components": {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description API Revision */
+                "X-API-Revision"?: components["parameters"]["api_revision"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Exams: Qualification Components
+         * @description Default criteria:
+         *
+         *     - `id_not` not equal to 0
+         */
+        get: operations["list_exams_qualification_components"];
+        put?: never;
+        /**
+         * Create Exams: Qualification Components
+         * @description Default criteria:
+         *
+         *     - `id_not` not equal to 0
+         */
+        post: operations["create_exams_qualification_components"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/exams/qualification_components/{id}": {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description API Revision */
+                "X-API-Revision"?: components["parameters"]["api_revision"];
+            };
+            path: {
+                /** @description Qualification Component ID */
+                id: number;
+            };
+            cookie?: never;
+        };
+        /**
+         * Read Exams: Qualification Components
+         * @description Default criteria:
+         *
+         *     - `id_not` not equal to 0
+         */
+        get: operations["read_exams_qualification_components"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Update Exams: Qualification Components
+         * @description Default criteria:
+         *
+         *     - `id_not` not equal to 0
+         */
+        patch: operations["update_exams_qualification_components"];
+        trace?: never;
+    };
+    "/exams/qualifications": {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description API Revision */
+                "X-API-Revision"?: components["parameters"]["api_revision"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Exams: Qualifications
+         * @description Default criteria:
+         *
+         *     - `is_obsolete` equal to `false`
+         *     - `id_not` not equal to 0
+         */
+        get: operations["list_exams_qualifications"];
+        put?: never;
+        /**
+         * Create Exams: Qualifications
+         * @description Default criteria:
+         *
+         *     - `is_obsolete` equal to `false`
+         *     - `id_not` not equal to 0
+         */
+        post: operations["create_exams_qualifications"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/exams/qualifications/{id}": {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description API Revision */
+                "X-API-Revision"?: components["parameters"]["api_revision"];
+            };
+            path: {
+                /** @description Qualification ID */
+                id: number;
+            };
+            cookie?: never;
+        };
+        /**
+         * Read Exams: Qualifications
+         * @description Default criteria:
+         *
+         *     - `is_obsolete` equal to `false`
+         *     - `id_not` not equal to 0
+         */
+        get: operations["read_exams_qualifications"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Update Exams: Qualifications
+         * @description Default criteria:
+         *
+         *     - `is_obsolete` equal to `false`
+         *     - `id_not` not equal to 0
+         */
+        patch: operations["update_exams_qualifications"];
+        trace?: never;
+    };
+    "/exams/seasons": {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description API Revision */
+                "X-API-Revision"?: components["parameters"]["api_revision"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Exams: Seasons
+         * @description Default criteria:
+         *
+         *     - `id_not` not equal to 0
+         */
+        get: operations["list_exams_seasons"];
+        put?: never;
+        /**
+         * Create Exams: Seasons
+         * @description Default criteria:
+         *
+         *     - `id_not` not equal to 0
+         */
+        post: operations["create_exams_seasons"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/exams/seasons/{id}": {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description API Revision */
+                "X-API-Revision"?: components["parameters"]["api_revision"];
+            };
+            path: {
+                /** @description Exam Season ID */
+                id: number;
+            };
+            cookie?: never;
+        };
+        /**
+         * Read Exams: Seasons
+         * @description Default criteria:
+         *
+         *     - `id_not` not equal to 0
+         */
+        get: operations["read_exams_seasons"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Update Exams: Seasons
+         * @description Default criteria:
+         *
+         *     - `id_not` not equal to 0
+         */
+        patch: operations["update_exams_seasons"];
+        trace?: never;
+    };
+    "/exams/sessions": {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description API Revision */
+                "X-API-Revision"?: components["parameters"]["api_revision"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Exams: Sessions
+         * @description Default Sorting:
+         *     1) `date` (asc)
+         *     2) `start_time` (asc)
+         *
+         *     Default criteria:
+         *
+         *     - `id_not` not equal to 0
+         */
+        get: operations["list_exams_sessions"];
+        put?: never;
+        /**
+         * Create Exams: Sessions
+         * @description Default Sorting:
+         *     1) `date` (asc)
+         *     2) `start_time` (asc)
+         *
+         *     Default criteria:
+         *
+         *     - `id_not` not equal to 0
+         */
+        post: operations["create_exams_sessions"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/exams/sessions/{id}": {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description API Revision */
+                "X-API-Revision"?: components["parameters"]["api_revision"];
+            };
+            path: {
+                /** @description Exam Session ID */
+                id: number;
+            };
+            cookie?: never;
+        };
+        /**
+         * Read Exams: Sessions
+         * @description Default Sorting:
+         *     1) `date` (asc)
+         *     2) `start_time` (asc)
+         *
+         *     Default criteria:
+         *
+         *     - `id_not` not equal to 0
+         */
+        get: operations["read_exams_sessions"];
+        put?: never;
+        post?: never;
+        /**
+         * Delete Exams: Sessions
+         * @description Default Sorting:
+         *     1) `date` (asc)
+         *     2) `start_time` (asc)
+         *
+         *     Default criteria:
+         *
+         *     - `id_not` not equal to 0
+         */
+        delete: operations["delete_exams_sessions"];
+        options?: never;
+        head?: never;
+        /**
+         * Update Exams: Sessions
+         * @description Default Sorting:
+         *     1) `date` (asc)
+         *     2) `start_time` (asc)
+         *
+         *     Default criteria:
+         *
+         *     - `id_not` not equal to 0
+         */
+        patch: operations["update_exams_sessions"];
         trace?: never;
     };
     "/extended_care/classes/{internal_class_id}/attendance": {
@@ -3313,7 +5242,14 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** List Extended Care: Class Meeting Times */
+        /**
+         * List Extended Care: Class Meeting Times
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         *     - `course_type` is in (25)
+         *     - `does_not_meet` equal to `false`
+         */
         get: operations["list_extended_care_class_meeting_times"];
         put?: never;
         post?: never;
@@ -3338,7 +5274,14 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Extended Care: Class Meeting Times */
+        /**
+         * Read Extended Care: Class Meeting Times
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         *     - `course_type` is in (25)
+         *     - `does_not_meet` equal to `false`
+         */
         get: operations["read_extended_care_class_meeting_times"];
         put?: never;
         post?: never;
@@ -3358,10 +5301,23 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Extended Care: Classes */
+        /**
+         * List Extended Care: Classes
+         * @description Default criteria:
+         *
+         *     - `status` is in (1, 2, 3)
+         *     - `school_year` is in (`{Current_School_Year}`)
+         *     - `course_type` is in (25)
+         */
         get: operations["list_extended_care_classes"];
         put?: never;
-        /** Create Extended Care: Classes */
+        /**
+         * Create Extended Care: Classes
+         * @description Default criteria:
+         *
+         *     - `status` is in (1, 2, 3)
+         *     - `course_type` is in (25)
+         */
         post: operations["create_extended_care_classes"];
         delete?: never;
         options?: never;
@@ -3382,14 +5338,26 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Extended Care: Classes */
+        /**
+         * Read Extended Care: Classes
+         * @description Default criteria:
+         *
+         *     - `status` is in (1, 2, 3)
+         *     - `course_type` is in (25)
+         */
         get: operations["read_extended_care_classes"];
         put?: never;
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        /** Update Extended Care: Classes */
+        /**
+         * Update Extended Care: Classes
+         * @description Default criteria:
+         *
+         *     - `status` is in (1, 2, 3)
+         *     - `course_type` is in (25)
+         */
         patch: operations["update_extended_care_classes"];
         trace?: never;
     };
@@ -3403,7 +5371,14 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Extended Care: Courses */
+        /**
+         * List Extended Care: Courses
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         *     - `archive` equal to `false`
+         *     - `course_type` is in (25)
+         */
         get: operations["list_extended_care_courses"];
         put?: never;
         /** Create Extended Care: Courses */
@@ -3427,14 +5402,28 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Extended Care: Courses */
+        /**
+         * Read Extended Care: Courses
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         *     - `archive` equal to `false`
+         *     - `course_type` is in (25)
+         */
         get: operations["read_extended_care_courses"];
         put?: never;
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        /** Update Extended Care: Courses */
+        /**
+         * Update Extended Care: Courses
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         *     - `archive` equal to `false`
+         *     - `course_type` is in (25)
+         */
         patch: operations["update_extended_care_courses"];
         trace?: never;
     };
@@ -3559,7 +5548,12 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Finance: AP Disbursement Items */
+        /**
+         * List Finance: AP Disbursement Items
+         * @description Default criteria:
+         *
+         *     - `Disbursement Item ID` not equal to 0
+         */
         get: operations["list_finance_ap_disbursement_items"];
         put?: never;
         post?: never;
@@ -3582,14 +5576,24 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Finance: AP Disbursement Items */
+        /**
+         * Read Finance: AP Disbursement Items
+         * @description Default criteria:
+         *
+         *     - `Disbursement Item ID` not equal to 0
+         */
         get: operations["read_finance_ap_disbursement_items"];
         put?: never;
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        /** Update Finance: AP Disbursement Items */
+        /**
+         * Update Finance: AP Disbursement Items
+         * @description Default criteria:
+         *
+         *     - `Disbursement Item ID` not equal to 0
+         */
         patch: operations["update_finance_ap_disbursement_items"];
         trace?: never;
     };
@@ -3603,10 +5607,22 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Finance: AP Disbursements */
+        /**
+         * List Finance: AP Disbursements
+         * @description Default criteria:
+         *
+         *     - `check_reference_number` not equal to 0
+         *     - `Disbursement Header` not equal to 0
+         */
         get: operations["list_finance_ap_disbursements"];
         put?: never;
-        /** Create Finance: AP Disbursements */
+        /**
+         * Create Finance: AP Disbursements
+         * @description Default criteria:
+         *
+         *     - `check_reference_number` not equal to 0
+         *     - `Disbursement Header` not equal to 0
+         */
         post: operations["create_finance_ap_disbursements"];
         delete?: never;
         options?: never;
@@ -3627,14 +5643,26 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Finance: AP Disbursements */
+        /**
+         * Read Finance: AP Disbursements
+         * @description Default criteria:
+         *
+         *     - `check_reference_number` not equal to 0
+         *     - `Disbursement Header` not equal to 0
+         */
         get: operations["read_finance_ap_disbursements"];
         put?: never;
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        /** Update Finance: AP Disbursements */
+        /**
+         * Update Finance: AP Disbursements
+         * @description Default criteria:
+         *
+         *     - `check_reference_number` not equal to 0
+         *     - `Disbursement Header` not equal to 0
+         */
         patch: operations["update_finance_ap_disbursements"];
         trace?: never;
     };
@@ -3653,7 +5681,12 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Create Finance: AP Invoice Items */
+        /**
+         * Create Finance: AP Invoice Items
+         * @description Default criteria:
+         *
+         *     - `AP Item` not equal to 0
+         */
         post: operations["create_finance_ap_invoice_items"];
         delete?: never;
         options?: never;
@@ -3671,7 +5704,12 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Finance: AP Invoice Items */
+        /**
+         * List Finance: AP Invoice Items
+         * @description Default criteria:
+         *
+         *     - `AP Item` not equal to 0
+         */
         get: operations["list_finance_ap_invoice_items"];
         put?: never;
         post?: never;
@@ -3694,14 +5732,24 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Finance: AP Invoice Items */
+        /**
+         * Read Finance: AP Invoice Items
+         * @description Default criteria:
+         *
+         *     - `AP Item` not equal to 0
+         */
         get: operations["read_finance_ap_invoice_items"];
         put?: never;
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        /** Update Finance: AP Invoice Items */
+        /**
+         * Update Finance: AP Invoice Items
+         * @description Default criteria:
+         *
+         *     - `AP Item` not equal to 0
+         */
         patch: operations["update_finance_ap_invoice_items"];
         trace?: never;
     };
@@ -3721,6 +5769,10 @@ export interface paths {
         /**
          * Create Finance: AP Invoices
          * @description The duplicate (non-shown) ID fields without `_id` are only for backwards compatibility, and should eventually be removed.
+         *
+         *     Default criteria:
+         *
+         *     - `invoice_id` not equal to 0
          */
         post: operations["create_finance_ap_invoices"];
         delete?: never;
@@ -3763,7 +5815,13 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Finance: GL Accounts */
+        /**
+         * List Finance: GL Accounts
+         * @description Default criteria:
+         *
+         *     - `posting_prohibited` equal to `false`
+         *     - `gl_account_key` not equal to 0
+         */
         get: operations["list_finance_gl_accounts"];
         put?: never;
         post?: never;
@@ -3786,7 +5844,12 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Finance: GL Accounts */
+        /**
+         * Read Finance: GL Accounts
+         * @description Default criteria:
+         *
+         *     - `gl_account_key` not equal to 0
+         */
         get: operations["read_finance_gl_accounts"];
         put?: never;
         post?: never;
@@ -3829,7 +5892,14 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Finance: Projects */
+        /**
+         * List Finance: Projects
+         * @description Default criteria:
+         *
+         *     - `close_date` is `null`
+         *     - `Project Number` not equal to 0
+         *     - `Project Key` not equal to 0
+         */
         get: operations["list_finance_projects"];
         put?: never;
         post?: never;
@@ -3852,7 +5922,14 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Finance: Projects */
+        /**
+         * Read Finance: Projects
+         * @description Default criteria:
+         *
+         *     - `close_date` is `null`
+         *     - `Project Number` not equal to 0
+         *     - `Project Key` not equal to 0
+         */
         get: operations["read_finance_projects"];
         put?: never;
         post?: never;
@@ -3872,7 +5949,12 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Finance: Purchase Request Workflow */
+        /**
+         * List Finance: Purchase Request Workflow
+         * @description Default criteria:
+         *
+         *     - `Obsolete` equal to `false`
+         */
         get: operations["list_finance_purchase_request_workflow"];
         put?: never;
         post?: never;
@@ -3895,7 +5977,12 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Finance: Purchase Request Workflow */
+        /**
+         * Read Finance: Purchase Request Workflow
+         * @description Default criteria:
+         *
+         *     - `Obsolete` equal to `false`
+         */
         get: operations["read_finance_purchase_request_workflow"];
         put?: never;
         post?: never;
@@ -3978,10 +6065,20 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Finance: Vendors */
+        /**
+         * List Finance: Vendors
+         * @description Default criteria:
+         *
+         *     - `show_inactive` is in (`false`)
+         */
         get: operations["list_finance_vendors"];
         put?: never;
-        /** Create Finance: Vendors */
+        /**
+         * Create Finance: Vendors
+         * @description Default criteria:
+         *
+         *     - `show_inactive` is in (`false`)
+         */
         post: operations["create_finance_vendors"];
         delete?: never;
         options?: never;
@@ -4006,14 +6103,26 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Finance: Vendors */
+        /**
+         * Read Finance: Vendors
+         * @description Default criteria:
+         *
+         *     - `vendor_id` equal to 0
+         *     - `Organization Role` equal to 1
+         */
         get: operations["read_finance_vendors"];
         put?: never;
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        /** Update Finance: Vendors */
+        /**
+         * Update Finance: Vendors
+         * @description Default criteria:
+         *
+         *     - `vendor_id` equal to 0
+         *     - `Organization Role` equal to 1
+         */
         patch: operations["update_finance_vendors"];
         trace?: never;
     };
@@ -4027,7 +6136,13 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Genders */
+        /**
+         * List Genders
+         * @description Default criteria:
+         *
+         *     - `id` greater than 0
+         *     - `id_not` greater than 0
+         */
         get: operations["list_genders"];
         put?: never;
         post?: never;
@@ -4050,6 +6165,10 @@ export interface paths {
         /**
          * List Health: All Patients Conditions
          * @description This endpoint can return all patient condition records in one call, but can be filtered by patient ID, patient role, and/or data modified parameters.
+         *
+         *     Default criteria:
+         *
+         *     - `medical_history_id` not equal to 0
          */
         get: operations["list_health_all_patients_conditions"];
         put?: never;
@@ -4073,7 +6192,12 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** List Health: Patient Conditions */
+        /**
+         * List Health: Patient Conditions
+         * @description Default criteria:
+         *
+         *     - `medical_history_id` not equal to 0
+         */
         get: operations["list_health_patient_conditions"];
         put?: never;
         /** Create Health: Patient Conditions */
@@ -4099,14 +6223,24 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Health: Patient Conditions */
+        /**
+         * Read Health: Patient Conditions
+         * @description Default criteria:
+         *
+         *     - `medical_history_id` not equal to 0
+         */
         get: operations["read_health_patient_conditions"];
         put?: never;
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        /** Update Health: Patient Conditions */
+        /**
+         * Update Health: Patient Conditions
+         * @description Default criteria:
+         *
+         *     - `medical_history_id` not equal to 0
+         */
         patch: operations["update_health_patient_conditions"];
         trace?: never;
     };
@@ -4174,7 +6308,14 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Health: Patients */
+        /**
+         * List Health: Patients
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         *     - `role_filter` is in (1, 7, 21, 22, 56, 54)
+         *     - `role` is in (1, 21, 22)
+         */
         get: operations["list_health_patients"];
         put?: never;
         post?: never;
@@ -4197,14 +6338,28 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Health: Patients */
+        /**
+         * Read Health: Patients
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         *     - `role_filter` is in (1, 7, 21, 22, 56, 54)
+         *     - `role` is in (1, 21, 22)
+         */
         get: operations["read_health_patients"];
         put?: never;
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        /** Update Health: Patients */
+        /**
+         * Update Health: Patients
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         *     - `role_filter` is in (1, 7, 21, 22, 56, 54)
+         *     - `role` is in (1, 21, 22)
+         */
         patch: operations["update_health_patients"];
         trace?: never;
     };
@@ -4261,7 +6416,12 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Households */
+        /**
+         * List Households
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         */
         get: operations["list_households"];
         put?: never;
         /** Create Households */
@@ -4285,14 +6445,24 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Households */
+        /**
+         * Read Households
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         */
         get: operations["read_households"];
         put?: never;
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        /** Update Households */
+        /**
+         * Update Households
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         */
         patch: operations["update_households"];
         trace?: never;
     };
@@ -4306,7 +6476,12 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Master Attendance */
+        /**
+         * List Master Attendance
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         */
         get: operations["list_master_attendance"];
         put?: never;
         post?: never;
@@ -4329,14 +6504,24 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Master Attendance */
+        /**
+         * Read Master Attendance
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         */
         get: operations["read_master_attendance"];
         put?: never;
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        /** Update Master Attendance */
+        /**
+         * Update Master Attendance
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         */
         patch: operations["update_master_attendance"];
         trace?: never;
     };
@@ -4350,7 +6535,13 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List News */
+        /**
+         * List News
+         * @description Default criteria:
+         *
+         *     - `composer_page_type` is in (0, 5)
+         *     - `portal_visibility` is in (1)
+         */
         get: operations["list_news"];
         put?: never;
         post?: never;
@@ -4373,7 +6564,13 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read News */
+        /**
+         * Read News
+         * @description Default criteria:
+         *
+         *     - `composer_page_type` is in (0, 5)
+         *     - `portal_visibility` is in (1)
+         */
         get: operations["read_news"];
         put?: never;
         post?: never;
@@ -4393,10 +6590,23 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Non-Academics: Classes */
+        /**
+         * List Non-Academics: Classes
+         * @description Default criteria:
+         *
+         *     - `status` is in (1, 2, 3)
+         *     - `school_year` is in (`{Current_School_Year}`)
+         *     - `course_type` is in (10)
+         */
         get: operations["list_non_academics_classes"];
         put?: never;
-        /** Create Non-Academics: Classes */
+        /**
+         * Create Non-Academics: Classes
+         * @description Default criteria:
+         *
+         *     - `status` is in (1, 2, 3)
+         *     - `course_type` is in (10)
+         */
         post: operations["create_non_academics_classes"];
         delete?: never;
         options?: never;
@@ -4417,14 +6627,26 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Non-Academics: Classes */
+        /**
+         * Read Non-Academics: Classes
+         * @description Default criteria:
+         *
+         *     - `status` is in (1, 2, 3)
+         *     - `course_type` is in (10)
+         */
         get: operations["read_non_academics_classes"];
         put?: never;
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        /** Update Non-Academics: Classes */
+        /**
+         * Update Non-Academics: Classes
+         * @description Default criteria:
+         *
+         *     - `status` is in (1, 2, 3)
+         *     - `course_type` is in (10)
+         */
         patch: operations["update_non_academics_classes"];
         trace?: never;
     };
@@ -4438,10 +6660,22 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Non-Academics: Courses */
+        /**
+         * List Non-Academics: Courses
+         * @description Default criteria:
+         *
+         *     - `course_type` is in (10)
+         *     - `id_not` not equal to 0
+         *     - `archive` equal to `false`
+         */
         get: operations["list_non_academics_courses"];
         put?: never;
-        /** Create Non-Academics: Courses */
+        /**
+         * Create Non-Academics: Courses
+         * @description Default criteria:
+         *
+         *     - `course_type` is in (10)
+         */
         post: operations["create_non_academics_courses"];
         delete?: never;
         options?: never;
@@ -4462,14 +6696,28 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Non-Academics: Courses */
+        /**
+         * Read Non-Academics: Courses
+         * @description Default criteria:
+         *
+         *     - `course_type` is in (10)
+         *     - `id_not` not equal to 0
+         *     - `archive` equal to `false`
+         */
         get: operations["read_non_academics_courses"];
         put?: never;
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        /** Update Non-Academics: Courses */
+        /**
+         * Update Non-Academics: Courses
+         * @description Default criteria:
+         *
+         *     - `course_type` is in (10)
+         *     - `id_not` not equal to 0
+         *     - `archive` equal to `false`
+         */
         patch: operations["update_non_academics_courses"];
         trace?: never;
     };
@@ -4499,6 +6747,13 @@ export interface paths {
          *     role=Prnt of Alum;Parent
          *
          *     Note: currently, special characters in the query parameter values must not be URL encoded.
+         *
+         *     Default criteria:
+         *
+         *     - `roles` any part like Parent, or Prnt of Alum, or Prnt of Fut Stud, or Prnt of Frmr Stud
+         *     - `role_filter` is in (10, 11, 13, 19, 58, 55)
+         *     - `date_of_death` is `null`
+         *     - `is_deceased` equal to `false`
          */
         get: operations["list_parents"];
         put?: never;
@@ -4522,7 +6777,12 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Parents */
+        /**
+         * Read Parents
+         * @description Default criteria:
+         *
+         *     - `role` is in (10, 11, 13, 19, 58, 55)
+         */
         get: operations["read_parents"];
         put?: never;
         post?: never;
@@ -4597,7 +6857,12 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Person Citizenships */
+        /**
+         * List Person Citizenships
+         * @description Default criteria:
+         *
+         *     - `country_filter` is not in (0)
+         */
         get: operations["list_person_citizenships"];
         put?: never;
         post?: never;
@@ -4620,7 +6885,12 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Person Citizenships */
+        /**
+         * Read Person Citizenships
+         * @description Default criteria:
+         *
+         *     - `country_filter` is not in (0)
+         */
         get: operations["read_person_citizenships"];
         put?: never;
         post?: never;
@@ -4640,7 +6910,13 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Person Enrollment History */
+        /**
+         * List Person Enrollment History
+         * @description Default criteria:
+         *
+         *     - `school_year` is in (`{Current_School_Year}`)
+         *     - `grading_period_id` is in (50)
+         */
         get: operations["list_person_enrollment_history"];
         put?: never;
         post?: never;
@@ -4663,7 +6939,13 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Person Enrollment History */
+        /**
+         * Read Person Enrollment History
+         * @description Default criteria:
+         *
+         *     - `school_year` is in (`{Current_School_Year}`)
+         *     - `grading_period_id` is in (50)
+         */
         get: operations["read_person_enrollment_history"];
         put?: never;
         post?: never;
@@ -4706,6 +6988,10 @@ export interface paths {
         /**
          * List Person Photo
          * @description This endpoint provides access to  multiple person photo URLs at one time or accessing a particular person photo URL based on a person ID. For security purposes, person photo URLs are being converted to include an expiration token of 24 hours, with nearly all photos now having this expiration token. As the remaining photos will be converted, integrations should be built as if all person photo URLs accessed via this endpoint include an expiration token.
+         *
+         *     Default criteria:
+         *
+         *     - `id` greater than 0
          */
         get: operations["list_person_photo"];
         put?: never;
@@ -4771,10 +7057,20 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Person Reference Number */
+        /**
+         * List Person Reference Number
+         * @description Default criteria:
+         *
+         *     - `REFERENCE TYPE: System Type` is not in (1, 2)
+         */
         get: operations["list_person_reference_number"];
         put?: never;
-        /** Create Person Reference Number */
+        /**
+         * Create Person Reference Number
+         * @description Default criteria:
+         *
+         *     - `REFERENCE TYPE: System Type` is not in (1, 2)
+         */
         post: operations["create_person_reference_number"];
         delete?: never;
         options?: never;
@@ -4795,15 +7091,30 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Person Reference Number */
+        /**
+         * Read Person Reference Number
+         * @description Default criteria:
+         *
+         *     - `REFERENCE TYPE: System Type` is not in (1, 2)
+         */
         get: operations["read_person_reference_number"];
         put?: never;
         post?: never;
-        /** Delete Person Reference Number */
+        /**
+         * Delete Person Reference Number
+         * @description Default criteria:
+         *
+         *     - `REFERENCE TYPE: System Type` is not in (1, 2)
+         */
         delete: operations["delete_person_reference_number"];
         options?: never;
         head?: never;
-        /** Update Person Reference Number */
+        /**
+         * Update Person Reference Number
+         * @description Default criteria:
+         *
+         *     - `REFERENCE TYPE: System Type` is not in (1, 2)
+         */
         patch: operations["update_person_reference_number"];
         trace?: never;
     };
@@ -4862,7 +7173,12 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Person Visas */
+        /**
+         * List Person Visas
+         * @description Default criteria:
+         *
+         *     - `person_id_not` not equal to 0
+         */
         get: operations["list_person_visas"];
         put?: never;
         post?: never;
@@ -4885,14 +7201,24 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Person Visas */
+        /**
+         * Read Person Visas
+         * @description Default criteria:
+         *
+         *     - `person_id_not` not equal to 0
+         */
         get: operations["read_person_visas"];
         put?: never;
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        /** Update Person Visas */
+        /**
+         * Update Person Visas
+         * @description Default criteria:
+         *
+         *     - `person_id_not` not equal to 0
+         */
         patch: operations["update_person_visas"];
         trace?: never;
     };
@@ -4953,7 +7279,13 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** List Programs: Class Attendance */
+        /**
+         * List Programs: Class Attendance
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         *     - `course_type` is in (20)
+         */
         get: operations["list_programs_class_attendance"];
         put?: never;
         post?: never;
@@ -4978,14 +7310,26 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Programs: Class Attendance */
+        /**
+         * Read Programs: Class Attendance
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         *     - `course_type` is in (20)
+         */
         get: operations["read_programs_class_attendance"];
         put?: never;
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        /** Update Programs: Class Attendance */
+        /**
+         * Update Programs: Class Attendance
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         *     - `course_type` is in (20)
+         */
         patch: operations["update_programs_class_attendance"];
         trace?: never;
     };
@@ -5002,7 +7346,14 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** List Programs: Class Meeting Times */
+        /**
+         * List Programs: Class Meeting Times
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         *     - `course_type` is in (20)
+         *     - `does_not_meet` equal to `false`
+         */
         get: operations["list_programs_class_meeting_times"];
         put?: never;
         post?: never;
@@ -5027,7 +7378,14 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Programs: Class Meeting Times */
+        /**
+         * Read Programs: Class Meeting Times
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         *     - `course_type` is in (20)
+         *     - `does_not_meet` equal to `false`
+         */
         get: operations["read_programs_class_meeting_times"];
         put?: never;
         post?: never;
@@ -5047,10 +7405,23 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Programs: Classes */
+        /**
+         * List Programs: Classes
+         * @description Default criteria:
+         *
+         *     - `status` is in (1, 2, 3)
+         *     - `school_year` is in (`{Active_Summer_Year}, {Next_School_Year}, {Current_School_Year}`)
+         *     - `course_type` is in (20)
+         */
         get: operations["list_programs_classes"];
         put?: never;
-        /** Create Programs: Classes */
+        /**
+         * Create Programs: Classes
+         * @description Default criteria:
+         *
+         *     - `status` is in (1, 2, 3)
+         *     - `course_type` is in (20)
+         */
         post: operations["create_programs_classes"];
         delete?: never;
         options?: never;
@@ -5071,14 +7442,26 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Programs: Classes */
+        /**
+         * Read Programs: Classes
+         * @description Default criteria:
+         *
+         *     - `status` is in (1, 2, 3)
+         *     - `course_type` is in (20)
+         */
         get: operations["read_programs_classes"];
         put?: never;
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        /** Update Programs: Classes */
+        /**
+         * Update Programs: Classes
+         * @description Default criteria:
+         *
+         *     - `status` is in (1, 2, 3)
+         *     - `course_type` is in (20)
+         */
         patch: operations["update_programs_classes"];
         trace?: never;
     };
@@ -5092,7 +7475,14 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Programs: Courses */
+        /**
+         * List Programs: Courses
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         *     - `archive` equal to `false`
+         *     - `course_type` is in (20)
+         */
         get: operations["list_programs_courses"];
         put?: never;
         /** Create Programs: Courses */
@@ -5116,14 +7506,28 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Programs: Courses */
+        /**
+         * Read Programs: Courses
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         *     - `archive` equal to `false`
+         *     - `course_type` is in (20)
+         */
         get: operations["read_programs_courses"];
         put?: never;
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        /** Update Programs: Courses */
+        /**
+         * Update Programs: Courses
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         *     - `archive` equal to `false`
+         *     - `course_type` is in (20)
+         */
         patch: operations["update_programs_courses"];
         trace?: never;
     };
@@ -5137,10 +7541,20 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Programs: Enrollments */
+        /**
+         * List Programs: Enrollments
+         * @description Default criteria:
+         *
+         *     - `course_type` is in (20)
+         */
         get: operations["list_programs_enrollments"];
         put?: never;
-        /** Create Programs: Enrollments */
+        /**
+         * Create Programs: Enrollments
+         * @description Default criteria:
+         *
+         *     - `course_type` is in (20)
+         */
         post: operations["create_programs_enrollments"];
         delete?: never;
         options?: never;
@@ -5161,14 +7575,24 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Programs: Enrollments */
+        /**
+         * Read Programs: Enrollments
+         * @description Default criteria:
+         *
+         *     - `course_type` is in (20)
+         */
         get: operations["read_programs_enrollments"];
         put?: never;
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        /** Update Programs: Enrollments */
+        /**
+         * Update Programs: Enrollments
+         * @description Default criteria:
+         *
+         *     - `course_type` is in (20)
+         */
         patch: operations["update_programs_enrollments"];
         trace?: never;
     };
@@ -5185,6 +7609,12 @@ export interface paths {
         /**
          * List Relationships
          * @description Deceased persons are included in the dataset by default, but may be filtered out via query parameter.
+         *
+         *     Default criteria:
+         *
+         *     - `relationship_filter` is not in (0, 67, 68, 80, 81, 82, 90, 91)
+         *     - `person_role` is in (1, 7, 10, 11, 13, 19, 21, 22, 36, 37, 24, 25, 56, 54, 58, 55)
+         *     - `role` is in (1, 7, 10, 11, 13, 19, 21, 22, 36, 37, 24, 25)
          */
         get: operations["list_relationships"];
         put?: never;
@@ -5211,6 +7641,12 @@ export interface paths {
         /**
          * Read Relationships
          * @description Deceased persons are included in the dataset by default, but may be filtered out via query parameter.
+         *
+         *     Default criteria:
+         *
+         *     - `relationship_filter` is not in (0, 67, 68, 80, 81, 82, 90, 91)
+         *     - `person_role` is in (1, 7, 10, 11, 13, 19, 21, 22, 36, 37, 24, 25, 56, 54, 58, 55)
+         *     - `role` is in (1, 7, 10, 11, 13, 19, 21, 22, 36, 37, 24, 25)
          */
         get: operations["read_relationships"];
         put?: never;
@@ -5234,7 +7670,13 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** List Relationships: DEPRECATED */
+        /**
+         * List Relationships: DEPRECATED
+         * @description Default criteria:
+         *
+         *     - `relationship_filter` is not in (0, 67, 68, 80, 81, 82, 90, 91)
+         *     - `person_role` is in (1, 10, 11, 13, 19, 21, 22, 36, 37, 24, 25)
+         */
         get: operations["list_relationships_deprecated"];
         put?: never;
         post?: never;
@@ -5257,7 +7699,13 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** List Report Cards: Academic Classifications */
+        /**
+         * List Report Cards: Academic Classifications
+         * @description Default criteria:
+         *
+         *     - `classification_level` is not in (0)
+         *     - `include_on_report_card` equal to `true`
+         */
         get: operations["list_report_cards_academic_classifications"];
         put?: never;
         post?: never;
@@ -5282,7 +7730,13 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Report Cards: Academic Classifications */
+        /**
+         * Read Report Cards: Academic Classifications
+         * @description Default criteria:
+         *
+         *     - `classification_level` is not in (0)
+         *     - `include_on_report_card` equal to `true`
+         */
         get: operations["read_report_cards_academic_classifications"];
         put?: never;
         post?: never;
@@ -5305,7 +7759,12 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** List Report Cards: Class Attendance */
+        /**
+         * List Report Cards: Class Attendance
+         * @description Default criteria:
+         *
+         *     - `school_year` is in (`{Current_School_Year}`)
+         */
         get: operations["list_report_cards_class_attendance"];
         put?: never;
         post?: never;
@@ -5328,7 +7787,12 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** List Report Cards: Class Curriculum */
+        /**
+         * List Report Cards: Class Curriculum
+         * @description Default criteria:
+         *
+         *     - `include_on_report_card` equal to `true`
+         */
         get: operations["list_report_cards_class_curriculum"];
         put?: never;
         post?: never;
@@ -5353,7 +7817,12 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Report Cards: Class Curriculum */
+        /**
+         * Read Report Cards: Class Curriculum
+         * @description Default criteria:
+         *
+         *     - `include_on_report_card` equal to `true`
+         */
         get: operations["read_report_cards_class_curriculum"];
         put?: never;
         post?: never;
@@ -5376,7 +7845,12 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** List Report Cards: Class Teachers */
+        /**
+         * List Report Cards: Class Teachers
+         * @description Default criteria:
+         *
+         *     - `include_on_report_card` equal to `true`
+         */
         get: operations["list_report_cards_class_teachers"];
         put?: never;
         post?: never;
@@ -5401,7 +7875,12 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Report Cards: Class Teachers */
+        /**
+         * Read Report Cards: Class Teachers
+         * @description Default criteria:
+         *
+         *     - `include_on_report_card` equal to `true`
+         */
         get: operations["read_report_cards_class_teachers"];
         put?: never;
         post?: never;
@@ -5424,7 +7903,12 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** List Report Cards: Daily Attendance */
+        /**
+         * List Report Cards: Daily Attendance
+         * @description Default criteria:
+         *
+         *     - `school_year` equal to `{Current_School_Year}`
+         */
         get: operations["list_report_cards_daily_attendance"];
         put?: never;
         post?: never;
@@ -5447,7 +7931,12 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Report Cards: Documents */
+        /**
+         * Read Report Cards: Documents
+         * @description Default criteria:
+         *
+         *     - `id` greater than 0
+         */
         get: operations["read_report_cards_documents"];
         put?: never;
         post?: never;
@@ -5467,7 +7956,13 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Report Cards: Documents */
+        /**
+         * List Report Cards: Documents
+         * @description Default criteria:
+         *
+         *     - `id` greater than 0
+         *     - `school_year.id` is in (`{Current_School_Year}`)
+         */
         get: operations["list_report_cards_documents"];
         put?: never;
         post?: never;
@@ -5487,7 +7982,14 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Report Cards: Enrollments */
+        /**
+         * List Report Cards: Enrollments
+         * @description Default criteria:
+         *
+         *     - `class.school_year` is in (`{Current_School_Year}`)
+         *     - `exclude_from_report_card` equal to `false`
+         *     - `include_on_report_card` equal to `true`
+         */
         get: operations["list_report_cards_enrollments"];
         put?: never;
         post?: never;
@@ -5510,7 +8012,14 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Report Cards: Enrollments */
+        /**
+         * Read Report Cards: Enrollments
+         * @description Default criteria:
+         *
+         *     - `class.school_year` is in (`{Current_School_Year}`)
+         *     - `exclude_from_report_card` equal to `false`
+         *     - `include_on_report_card` equal to `true`
+         */
         get: operations["read_report_cards_enrollments"];
         put?: never;
         post?: never;
@@ -5581,7 +8090,14 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** List Report Cards: Numeric Grades */
+        /**
+         * List Report Cards: Numeric Grades
+         * @description Default criteria:
+         *
+         *     - `rubric_criteria_id` equal to 0
+         *     - `include_on_report_card` equal to `true`
+         *     - `exclude_from_report_card` equal to `false`
+         */
         get: operations["list_report_cards_numeric_grades"];
         put?: never;
         post?: never;
@@ -5606,7 +8122,14 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Report Cards: Numeric Grades */
+        /**
+         * Read Report Cards: Numeric Grades
+         * @description Default criteria:
+         *
+         *     - `rubric_criteria_id` equal to 0
+         *     - `include_on_report_card` equal to `true`
+         *     - `exclude_from_report_card` equal to `false`
+         */
         get: operations["read_report_cards_numeric_grades"];
         put?: never;
         post?: never;
@@ -5629,7 +8152,17 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** List Report Cards: Qualitative Grades */
+        /**
+         * List Report Cards: Qualitative Grades
+         * @description Default criteria:
+         *
+         *     - `rubric_criteria_id` not equal to 0
+         *     - `rubric_criteria.obsolete` equal to `false`
+         *     - `rubric.obsolete` equal to `false`
+         *     - `rubric_category.obsolete` equal to `false`
+         *     - `include_on_report_card` equal to `true`
+         *     - `exclude_from_report_card` equal to `false`
+         */
         get: operations["list_report_cards_qualitative_grades"];
         put?: never;
         post?: never;
@@ -5654,7 +8187,17 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Report Cards: Qualitative Grades */
+        /**
+         * Read Report Cards: Qualitative Grades
+         * @description Default criteria:
+         *
+         *     - `rubric_criteria_id` not equal to 0
+         *     - `rubric_criteria.obsolete` equal to `false`
+         *     - `rubric.obsolete` equal to `false`
+         *     - `rubric_category.obsolete` equal to `false`
+         *     - `include_on_report_card` equal to `true`
+         *     - `exclude_from_report_card` equal to `false`
+         */
         get: operations["read_report_cards_qualitative_grades"];
         put?: never;
         post?: never;
@@ -5674,7 +8217,12 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Resident Statuses */
+        /**
+         * List Resident Statuses
+         * @description Default criteria:
+         *
+         *     - `id_not` not equal to 0
+         */
         get: operations["list_resident_statuses"];
         put?: never;
         post?: never;
@@ -5694,10 +8242,24 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Resource Reservations: Reservations */
+        /**
+         * List Resource Reservations: Reservations
+         * @description Default criteria:
+         *
+         *     - `start_date` greater than or equal to `{calendar_reference_date}`
+         *     - `series_event_type` is not in (1)
+         *     - `Class Schedule` equal to `false`
+         */
         get: operations["list_resource_reservations_reservations"];
         put?: never;
-        /** Create Resource Reservations: Reservations */
+        /**
+         * Create Resource Reservations: Reservations
+         * @description Default criteria:
+         *
+         *     - `start_date` greater than or equal to `{calendar_reference_date}`
+         *     - `series_event_type` is not in (1)
+         *     - `Class Schedule` equal to `false`
+         */
         post: operations["create_resource_reservations_reservations"];
         delete?: never;
         options?: never;
@@ -5718,14 +8280,28 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Resource Reservations: Reservations */
+        /**
+         * Read Resource Reservations: Reservations
+         * @description Default criteria:
+         *
+         *     - `start_date` greater than or equal to `{calendar_reference_date}`
+         *     - `series_event_type` is not in (1)
+         *     - `Class Schedule` equal to `false`
+         */
         get: operations["read_resource_reservations_reservations"];
         put?: never;
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        /** Update Resource Reservations: Reservations */
+        /**
+         * Update Resource Reservations: Reservations
+         * @description Default criteria:
+         *
+         *     - `start_date` greater than or equal to `{calendar_reference_date}`
+         *     - `series_event_type` is not in (1)
+         *     - `Class Schedule` equal to `false`
+         */
         patch: operations["update_resource_reservations_reservations"];
         trace?: never;
     };
@@ -5739,10 +8315,20 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Resource Reservations: Resources */
+        /**
+         * List Resource Reservations: Resources
+         * @description Default criteria:
+         *
+         *     - `resource_id` not equal to 0
+         */
         get: operations["list_resource_reservations_resources"];
         put?: never;
-        /** Create Resource Reservations: Resources */
+        /**
+         * Create Resource Reservations: Resources
+         * @description Default criteria:
+         *
+         *     - `resource_id` not equal to 0
+         */
         post: operations["create_resource_reservations_resources"];
         delete?: never;
         options?: never;
@@ -5763,14 +8349,24 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Resource Reservations: Resources */
+        /**
+         * Read Resource Reservations: Resources
+         * @description Default criteria:
+         *
+         *     - `resource_id` not equal to 0
+         */
         get: operations["read_resource_reservations_resources"];
         put?: never;
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        /** Update Resource Reservations: Resources */
+        /**
+         * Update Resource Reservations: Resources
+         * @description Default criteria:
+         *
+         *     - `resource_id` not equal to 0
+         */
         patch: operations["update_resource_reservations_resources"];
         trace?: never;
     };
@@ -5828,7 +8424,14 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Staff/Faculty */
+        /**
+         * List Staff/Faculty
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         *     - `role_restriction` is in (21, 22, 20, 36, 37, 24, 25, 27)
+         *     - `role` is in (21, 22, 20, 36, 37, 24, 25)
+         */
         get: operations["list_staff_faculty"];
         put?: never;
         /**
@@ -5865,14 +8468,28 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Staff/Faculty */
+        /**
+         * Read Staff/Faculty
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         *     - `role_restriction` is in (21, 22, 20, 36, 37, 24, 25, 27)
+         *     - `role` is in (21, 22, 20, 36, 37, 24, 25)
+         */
         get: operations["read_staff_faculty"];
         put?: never;
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        /** Update Staff/Faculty */
+        /**
+         * Update Staff/Faculty
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         *     - `role_restriction` is in (21, 22, 20, 36, 37, 24, 25, 27)
+         *     - `role` is in (21, 22, 20, 36, 37, 24, 25)
+         */
         patch: operations["update_staff_faculty"];
         trace?: never;
     };
@@ -5886,10 +8503,20 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Standardized Tests: Score Types */
+        /**
+         * List Standardized Tests: Score Types
+         * @description Default criteria:
+         *
+         *     - `id_not` not equal to 0
+         */
         get: operations["list_standardized_tests_score_types"];
         put?: never;
-        /** Create Standardized Tests: Score Types */
+        /**
+         * Create Standardized Tests: Score Types
+         * @description Default criteria:
+         *
+         *     - `id_not` not equal to 0
+         */
         post: operations["create_standardized_tests_score_types"];
         delete?: never;
         options?: never;
@@ -5910,14 +8537,24 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Standardized Tests: Score Types */
+        /**
+         * Read Standardized Tests: Score Types
+         * @description Default criteria:
+         *
+         *     - `id_not` not equal to 0
+         */
         get: operations["read_standardized_tests_score_types"];
         put?: never;
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        /** Update Standardized Tests: Score Types */
+        /**
+         * Update Standardized Tests: Score Types
+         * @description Default criteria:
+         *
+         *     - `id_not` not equal to 0
+         */
         patch: operations["update_standardized_tests_score_types"];
         trace?: never;
     };
@@ -5931,7 +8568,12 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Standardized Tests: Scores */
+        /**
+         * List Standardized Tests: Scores
+         * @description Default criteria:
+         *
+         *     - `id_not` not equal to 0
+         */
         get: operations["list_standardized_tests_scores"];
         put?: never;
         post?: never;
@@ -5954,14 +8596,24 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Standardized Tests: Scores */
+        /**
+         * Read Standardized Tests: Scores
+         * @description Default criteria:
+         *
+         *     - `id_not` not equal to 0
+         */
         get: operations["read_standardized_tests_scores"];
         put?: never;
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        /** Update Standardized Tests: Scores */
+        /**
+         * Update Standardized Tests: Scores
+         * @description Default criteria:
+         *
+         *     - `id_not` not equal to 0
+         */
         patch: operations["update_standardized_tests_scores"];
         trace?: never;
     };
@@ -5975,10 +8627,20 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Standardized Tests: Test Types */
+        /**
+         * List Standardized Tests: Test Types
+         * @description Default criteria:
+         *
+         *     - `id_not` not equal to 0
+         */
         get: operations["list_standardized_tests_test_types"];
         put?: never;
-        /** Create Standardized Tests: Test Types */
+        /**
+         * Create Standardized Tests: Test Types
+         * @description Default criteria:
+         *
+         *     - `id_not` not equal to 0
+         */
         post: operations["create_standardized_tests_test_types"];
         delete?: never;
         options?: never;
@@ -5999,14 +8661,24 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Standardized Tests: Test Types */
+        /**
+         * Read Standardized Tests: Test Types
+         * @description Default criteria:
+         *
+         *     - `id_not` not equal to 0
+         */
         get: operations["read_standardized_tests_test_types"];
         put?: never;
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        /** Update Standardized Tests: Test Types */
+        /**
+         * Update Standardized Tests: Test Types
+         * @description Default criteria:
+         *
+         *     - `id_not` not equal to 0
+         */
         patch: operations["update_standardized_tests_test_types"];
         trace?: never;
     };
@@ -6020,10 +8692,20 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Standardized Tests: Tests */
+        /**
+         * List Standardized Tests: Tests
+         * @description Default criteria:
+         *
+         *     - `id_not` not equal to 0
+         */
         get: operations["list_standardized_tests_tests"];
         put?: never;
-        /** Create Standardized Tests: Tests */
+        /**
+         * Create Standardized Tests: Tests
+         * @description Default criteria:
+         *
+         *     - `id_not` not equal to 0
+         */
         post: operations["create_standardized_tests_tests"];
         delete?: never;
         options?: never;
@@ -6044,14 +8726,24 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Standardized Tests: Tests */
+        /**
+         * Read Standardized Tests: Tests
+         * @description Default criteria:
+         *
+         *     - `id_not` not equal to 0
+         */
         get: operations["read_standardized_tests_tests"];
         put?: never;
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        /** Update Standardized Tests: Tests */
+        /**
+         * Update Standardized Tests: Tests
+         * @description Default criteria:
+         *
+         *     - `id_not` not equal to 0
+         */
         patch: operations["update_standardized_tests_tests"];
         trace?: never;
     };
@@ -6131,7 +8823,12 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Student Logistics Requests: Drop-Ins */
+        /**
+         * List Student Logistics Requests: Drop-Ins
+         * @description Default criteria:
+         *
+         *     - `calendar_date` is in (`{Today}`)
+         */
         get: operations["list_student_logistics_requests_drop_ins"];
         put?: never;
         post?: never;
@@ -6151,7 +8848,12 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Student Logistics Requests: Reasons */
+        /**
+         * List Student Logistics Requests: Reasons
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         */
         get: operations["list_student_logistics_requests_reasons"];
         put?: never;
         post?: never;
@@ -6171,7 +8873,13 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Students */
+        /**
+         * List Students
+         * @description Default criteria:
+         *
+         *     - `role_restriction` is in (1, 7, 56, 54)
+         *     - `role` is in (1)
+         */
         get: operations["list_students"];
         put?: never;
         post?: never;
@@ -6194,7 +8902,12 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Students */
+        /**
+         * Read Students
+         * @description Default criteria:
+         *
+         *     - `role` is in (1, 7, 56, 54)
+         */
         get: operations["read_students"];
         put?: never;
         post?: never;
@@ -6217,7 +8930,13 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** List Summer: Class Attendance */
+        /**
+         * List Summer: Class Attendance
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         *     - `course_type` is in (30)
+         */
         get: operations["list_summer_class_attendance"];
         put?: never;
         post?: never;
@@ -6242,14 +8961,26 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Summer: Class Attendance */
+        /**
+         * Read Summer: Class Attendance
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         *     - `course_type` is in (30)
+         */
         get: operations["read_summer_class_attendance"];
         put?: never;
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        /** Update Summer: Class Attendance */
+        /**
+         * Update Summer: Class Attendance
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         *     - `course_type` is in (30)
+         */
         patch: operations["update_summer_class_attendance"];
         trace?: never;
     };
@@ -6266,7 +8997,14 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** List Summer: Class Meeting Times */
+        /**
+         * List Summer: Class Meeting Times
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         *     - `course_type` is in (30)
+         *     - `does_not_meet` equal to `false`
+         */
         get: operations["list_summer_class_meeting_times"];
         put?: never;
         post?: never;
@@ -6291,7 +9029,14 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Summer: Class Meeting Times */
+        /**
+         * Read Summer: Class Meeting Times
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         *     - `course_type` is in (30)
+         *     - `does_not_meet` equal to `false`
+         */
         get: operations["read_summer_class_meeting_times"];
         put?: never;
         post?: never;
@@ -6311,10 +9056,23 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Summer: Classes */
+        /**
+         * List Summer: Classes
+         * @description Default criteria:
+         *
+         *     - `status` is in (1, 2, 3)
+         *     - `school_year` is in (`{Active_Summer_Year}`)
+         *     - `course_type` is in (30)
+         */
         get: operations["list_summer_classes"];
         put?: never;
-        /** Create Summer: Classes */
+        /**
+         * Create Summer: Classes
+         * @description Default criteria:
+         *
+         *     - `status` is in (1, 2, 3)
+         *     - `course_type` is in (30)
+         */
         post: operations["create_summer_classes"];
         delete?: never;
         options?: never;
@@ -6335,14 +9093,26 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Summer: Classes */
+        /**
+         * Read Summer: Classes
+         * @description Default criteria:
+         *
+         *     - `status` is in (1, 2, 3)
+         *     - `course_type` is in (30)
+         */
         get: operations["read_summer_classes"];
         put?: never;
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        /** Update Summer: Classes */
+        /**
+         * Update Summer: Classes
+         * @description Default criteria:
+         *
+         *     - `status` is in (1, 2, 3)
+         *     - `course_type` is in (30)
+         */
         patch: operations["update_summer_classes"];
         trace?: never;
     };
@@ -6356,7 +9126,14 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Summer: Courses */
+        /**
+         * List Summer: Courses
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         *     - `archive` equal to `false`
+         *     - `course_type` is in (30)
+         */
         get: operations["list_summer_courses"];
         put?: never;
         /** Create Summer: Courses */
@@ -6380,14 +9157,28 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Summer: Courses */
+        /**
+         * Read Summer: Courses
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         *     - `archive` equal to `false`
+         *     - `course_type` is in (30)
+         */
         get: operations["read_summer_courses"];
         put?: never;
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        /** Update Summer: Courses */
+        /**
+         * Update Summer: Courses
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         *     - `archive` equal to `false`
+         *     - `course_type` is in (30)
+         */
         patch: operations["update_summer_courses"];
         trace?: never;
     };
@@ -6401,10 +9192,20 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Summer: Enrollments */
+        /**
+         * List Summer: Enrollments
+         * @description Default criteria:
+         *
+         *     - `course_type_include` is in (30)
+         */
         get: operations["list_summer_enrollments"];
         put?: never;
-        /** Create Summer: Enrollments */
+        /**
+         * Create Summer: Enrollments
+         * @description Default criteria:
+         *
+         *     - `course_type_include` is in (30)
+         */
         post: operations["create_summer_enrollments"];
         delete?: never;
         options?: never;
@@ -6425,14 +9226,24 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Summer: Enrollments */
+        /**
+         * Read Summer: Enrollments
+         * @description Default criteria:
+         *
+         *     - `course_type_include` is in (30)
+         */
         get: operations["read_summer_enrollments"];
         put?: never;
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        /** Update Summer: Enrollments */
+        /**
+         * Update Summer: Enrollments
+         * @description Default criteria:
+         *
+         *     - `course_type_include` is in (30)
+         */
         patch: operations["update_summer_enrollments"];
         trace?: never;
     };
@@ -6449,7 +9260,13 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** List Transcripts: Academic Classifications */
+        /**
+         * List Transcripts: Academic Classifications
+         * @description Default criteria:
+         *
+         *     - `classification_level` is not in (0)
+         *     - `include_on_transcript` equal to `true`
+         */
         get: operations["list_transcripts_academic_classifications"];
         put?: never;
         post?: never;
@@ -6474,7 +9291,13 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Transcripts: Academic Classifications */
+        /**
+         * Read Transcripts: Academic Classifications
+         * @description Default criteria:
+         *
+         *     - `classification_level` is not in (0)
+         *     - `include_on_transcript` equal to `true`
+         */
         get: operations["read_transcripts_academic_classifications"];
         put?: never;
         post?: never;
@@ -6608,7 +9431,13 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Transportation: Bus Routes */
+        /**
+         * List Transportation: Bus Routes
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         *     - `archived` equal to `false`
+         */
         get: operations["list_transportation_bus_routes"];
         put?: never;
         post?: never;
@@ -6631,7 +9460,13 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Transportation: Bus Routes */
+        /**
+         * Read Transportation: Bus Routes
+         * @description Default criteria:
+         *
+         *     - `id` not equal to 0
+         *     - `archived` equal to `false`
+         */
         get: operations["read_transportation_bus_routes"];
         put?: never;
         post?: never;
@@ -6651,7 +9486,12 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Transportation: Bus Stops */
+        /**
+         * List Transportation: Bus Stops
+         * @description Default criteria:
+         *
+         *     - `id_not` not equal to 0
+         */
         get: operations["list_transportation_bus_stops"];
         put?: never;
         post?: never;
@@ -6674,7 +9514,12 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Transportation: Bus Stops */
+        /**
+         * Read Transportation: Bus Stops
+         * @description Default criteria:
+         *
+         *     - `id_not` not equal to 0
+         */
         get: operations["read_transportation_bus_stops"];
         put?: never;
         post?: never;
@@ -6737,7 +9582,12 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Transportation: Schedules */
+        /**
+         * List Transportation: Schedules
+         * @description Default criteria:
+         *
+         *     - `school_year` is in (`{Current_School_Year}`)
+         */
         get: operations["list_transportation_schedules"];
         put?: never;
         post?: never;
@@ -6762,15 +9612,16 @@ export interface paths {
         };
         /**
          * Read Transportation: Schedules
-         * @description Default Filters:
-         *     1) `school_year` =  {current_school_year}
-         *
-         *     Default Sorting:
+         * @description Default Sorting:
          *     1) `person_name` (asc)
          *     2) `school_year` (asc)
          *     3) `grading_period` (asc)
          *     4) `day` (asc)
          *     5) `am_pm` (asc)
+         *
+         *     Default criteria:
+         *
+         *     - `school_year` is in (`{Current_School_Year}`)
          */
         get: operations["read_transportation_schedules"];
         put?: never;
@@ -6834,7 +9685,12 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Volunteer Coordinator: Volunteers */
+        /**
+         * List Volunteer Coordinator: Volunteers
+         * @description Default criteria:
+         *
+         *     - `total_volunteer_hours` greater than 0
+         */
         get: operations["list_volunteer_coordinator_volunteers"];
         put?: never;
         post?: never;
@@ -6857,7 +9713,12 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Volunteer Coordinator: Volunteers */
+        /**
+         * Read Volunteer Coordinator: Volunteers
+         * @description Default criteria:
+         *
+         *     - `total_volunteer_hours` greater than 0
+         */
         get: operations["read_volunteer_coordinator_volunteers"];
         put?: never;
         post?: never;
@@ -6983,7 +9844,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("completion_status" | "dropbox_status" | "publish_status")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -7074,7 +9935,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("completion_status" | "dropbox_status" | "publish_status")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -7518,7 +10379,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: "school_year"[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -7617,7 +10478,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: "school_year"[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -7793,7 +10654,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("assignment_type" | "display_status")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -8024,7 +10885,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("assignment_type" | "display_status")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -8325,7 +11186,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("attendance_status" | "class.school_level" | "class.course_type" | "class.subject" | "course_type_not")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -8448,7 +11309,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("attendance_status" | "class.school_level" | "class.course_type" | "class.subject" | "course_type_not")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -8684,7 +11545,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("grading_period.id" | "day.id" | "block.id" | "room.id")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -8805,7 +11666,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("grading_period.id" | "day.id" | "block.id" | "room.id")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -8987,7 +11848,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("school_level" | "school_year" | "grading_period.id" | "day.id" | "block_group" | "block.id" | "room.id" | "grading_period_id" | "day_id" | "block_id")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -9242,7 +12103,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("status" | "school_year" | "school_level" | "course_type" | "subject_id" | "parent_portal_visibility" | "parent_portal_assignment_display" | "student_portal_visibility" | "student_portal_assignment_display" | "grading_period_group_id")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -9556,7 +12417,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("status" | "school_year" | "school_level" | "subject_id" | "parent_portal_visibility" | "parent_portal_assignment_display" | "student_portal_visibility" | "student_portal_assignment_display" | "grading_period_group_id")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -9865,7 +12726,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("school_year" | "school_level" | "course.course_type" | "role" | "course_type_not")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -10004,7 +12865,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("school_year" | "school_level" | "course.course_type" | "role" | "course_type_not")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -10596,7 +13457,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("school_level" | "primary_block_group")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -10707,7 +13568,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("classification" | "course_type" | "classification_not")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -10868,7 +13729,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("classification" | "course_type" | "classification_not")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -11289,6 +14150,12 @@ export interface operations {
                              *     Excludes posted grades for this enrollment from being posted to the transcript.  Selecting this option does NOT impact this student&#39;s GPA.
                              */
                             exclude_from_transcript: boolean;
+                            /**
+                             * @description Exclude From Report Card
+                             *
+                             *     Excludes posted grades for this enrollment from being displayed on the report-card.  Selecting this option does NOT impact this student&#39;s GPA.
+                             */
+                            exclude_from_report_card: boolean;
                             /** @description Notes */
                             notes: string;
                             /**
@@ -11299,7 +14166,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("class_status" | "level" | "school_year" | "course_type" | "subject")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -11397,6 +14264,12 @@ export interface operations {
                          *     Excludes posted grades for this enrollment from being posted to the transcript.  Selecting this option does NOT impact this student&#39;s GPA.
                          */
                         exclude_from_transcript?: boolean;
+                        /**
+                         * @description Exclude From Report Card
+                         *
+                         *     Excludes posted grades for this enrollment from being displayed on the report-card.  Selecting this option does NOT impact this student&#39;s GPA.
+                         */
+                        exclude_from_report_card?: boolean;
                         /** @description Notes */
                         notes?: string;
                     };
@@ -11536,6 +14409,12 @@ export interface operations {
                              *     Excludes posted grades for this enrollment from being posted to the transcript.  Selecting this option does NOT impact this student&#39;s GPA.
                              */
                             exclude_from_transcript: boolean;
+                            /**
+                             * @description Exclude From Report Card
+                             *
+                             *     Excludes posted grades for this enrollment from being displayed on the report-card.  Selecting this option does NOT impact this student&#39;s GPA.
+                             */
+                            exclude_from_report_card: boolean;
                             /** @description Notes */
                             notes: string;
                             /**
@@ -11546,7 +14425,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("class_status" | "level" | "school_year" | "course_type" | "subject")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -11677,6 +14556,12 @@ export interface operations {
                          *     Excludes posted grades for this enrollment from being posted to the transcript.  Selecting this option does NOT impact this student&#39;s GPA.
                          */
                         exclude_from_transcript?: boolean;
+                        /**
+                         * @description Exclude From Report Card
+                         *
+                         *     Excludes posted grades for this enrollment from being displayed on the report-card.  Selecting this option does NOT impact this student&#39;s GPA.
+                         */
+                        exclude_from_report_card?: boolean;
                         /** @description Notes */
                         notes?: string;
                         /**
@@ -11809,7 +14694,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("group.type" | "school_year")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -11918,7 +14803,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("group.type" | "school_year")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -12055,7 +14940,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: "status"[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -12334,7 +15219,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("status" | "school_year")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -12471,7 +15356,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: "rubric_criteria.scale"[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -12725,8 +15610,8 @@ export interface operations {
                             rubric_criteria: {
                                 /** @description Rubric Criteria ID */
                                 readonly id: number;
-                                /** @description Rubric Criteria */
-                                description: number;
+                                /** @description Description */
+                                description: string;
                                 /** @description Scale */
                                 scale: number;
                                 /** @description Expected Proficiency Level */
@@ -12750,8 +15635,8 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
-                            fields: ("rubric_criteria.description" | "rubric_criteria.scale" | "school_year")[];
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
+                            fields: ("rubric_criteria.scale" | "school_year")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
                                 id: string;
@@ -12887,7 +15772,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: "resource_type"[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -13004,7 +15889,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: "resource_type"[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -13540,7 +16425,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("category_id" | "type")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -13730,7 +16615,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("category_id" | "type")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -13898,7 +16783,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: "portal_display_format"[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -14034,7 +16919,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: "portal_display_format"[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -14942,6 +17827,8 @@ export interface operations {
                 student_id?: number;
                 /** @description Completion Status */
                 completion_status?: number;
+                /** @description Publish Status */
+                publish_status?: number;
                 /** @description Last Modified Date */
                 last_modified_date?: string;
                 /** @description School Year */
@@ -15058,6 +17945,8 @@ export interface operations {
                             readonly student_id: number;
                             /** @description Completion Status */
                             completion_status: number;
+                            /** @description Publish Status */
+                            publish_status: number;
                             /** @description Raw Score */
                             raw_score: number;
                             /** @description Private Notes for Teacher */
@@ -15070,8 +17959,8 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
-                            fields: ("assignment.grading_period_id" | "assignment.assignment_type" | "assignment.display_status" | "completion_status" | "school_year")[];
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
+                            fields: ("assignment.grading_period_id" | "assignment.assignment_type" | "assignment.display_status" | "completion_status" | "publish_status" | "school_year")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
                                 id: string;
@@ -15207,7 +18096,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("assignment.grading_period_id" | "assignment.assignment_type" | "assignment.display_status" | "completion_status")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -15326,7 +18215,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("record_type" | "record_type_is_not" | "school_year")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -15635,7 +18524,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: "record_type"[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -15741,7 +18630,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: "relationship"[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -15930,7 +18819,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: "relationship"[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -16162,7 +19051,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("name_prefix" | "name_suffix" | "gender" | "pronouns" | "ethnicity" | "current_grade" | "role")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -16442,7 +19331,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("name_prefix" | "name_suffix" | "gender" | "pronouns" | "ethnicity" | "current_grade" | "role")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -16949,7 +19838,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("year_applying_for" | "month_applying_for" | "grade_applying_for" | "resident_status_applying_for" | "campus_applying_for" | "student_group_applying_for" | "admission_source" | "candidate_pool" | "application_status" | "application_decision_response")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -17181,7 +20070,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("year_applying_for" | "month_applying_for" | "grade_applying_for" | "resident_status_applying_for" | "campus_applying_for" | "student_group_applying_for" | "admission_source" | "candidate_pool" | "application_status" | "application_decision_response")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -17328,6 +20217,184 @@ export interface operations {
             };
         };
     };
+    list_admission_candidate_files: {
+        parameters: {
+            query?: {
+                /** @description Person ID */
+                person_id?: number;
+                /** @description Year Applying For */
+                year_applying_for?: number;
+                /** @description Classification ID */
+                classification_id?: number;
+                /** @description Last Modified Date */
+                on_or_after_last_modified_date?: string;
+                /** @description Last Modified Date */
+                on_or_before_last_modified_date?: string;
+            };
+            header?: {
+                /** @description API Revision */
+                "X-API-Revision"?: components["parameters"]["api_revision"];
+                /** @description Page number */
+                "X-Page-Number"?: components["parameters"]["page_number"];
+                /** @description Number of records per page (for collection endpoints) */
+                "X-Page-Size"?: components["parameters"]["page_size"];
+                /** @description Include Value Lists in response */
+                "X-API-Value-Lists"?: components["parameters"]["value_lists"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description API Revision */
+                    "X-API-Revision": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            /** @description File ID */
+                            readonly id: number;
+                            /** @description Person ID */
+                            readonly person_id: number;
+                            /** @description Year Applying For */
+                            readonly year_applying_for: number;
+                            /** @description Classification ID */
+                            readonly classification_id: number;
+                            /** @description Classification */
+                            readonly classification: string;
+                            /** @description Description */
+                            readonly description: string;
+                            /** @description Name */
+                            readonly file_name: string;
+                            /** @description MIME Type */
+                            readonly mime_type: string;
+                            /** @description Size */
+                            readonly size: number;
+                            /**
+                             * Format: date
+                             * @description Date Published
+                             */
+                            readonly date_published: string;
+                            /**
+                             * Format: date-time
+                             * @description Last Modified Date
+                             */
+                            readonly last_modified_date: string;
+                            /** @description File Download */
+                            readonly download_url: string;
+                        }[];
+                        /** @description Present only with header `X-API-Value-Lists = include` */
+                        readonly value_lists?: Record<string, never>[];
+                    };
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+        };
+    };
+    read_admission_candidate_files: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description API Revision */
+                "X-API-Revision"?: components["parameters"]["api_revision"];
+                /** @description Include Value Lists in response */
+                "X-API-Value-Lists"?: components["parameters"]["value_lists"];
+            };
+            path: {
+                /** @description File ID */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description API Revision */
+                    "X-API-Revision": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            /** @description File ID */
+                            readonly id: number;
+                            /** @description Person ID */
+                            readonly person_id: number;
+                            /** @description Year Applying For */
+                            readonly year_applying_for: number;
+                            /** @description Classification ID */
+                            readonly classification_id: number;
+                            /** @description Classification */
+                            readonly classification: string;
+                            /** @description Description */
+                            readonly description: string;
+                            /** @description Name */
+                            readonly file_name: string;
+                            /** @description MIME Type */
+                            readonly mime_type: string;
+                            /** @description Size */
+                            readonly size: number;
+                            /**
+                             * Format: date
+                             * @description Date Published
+                             */
+                            readonly date_published: string;
+                            /**
+                             * Format: date-time
+                             * @description Last Modified Date
+                             */
+                            readonly last_modified_date: string;
+                            /** @description File Download */
+                            readonly download_url: string;
+                        };
+                        /** @description Present only with header `X-API-Value-Lists = include` */
+                        readonly value_lists?: Record<string, never>[];
+                    };
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+        };
+    };
     list_admission_citizenships: {
         parameters: {
             query?: {
@@ -17384,7 +20451,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: "country"[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -17548,7 +20615,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: "country"[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -17756,7 +20823,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("school_year" | "checklist_type" | "filter_by_from_grade" | "filter_by_to_grade" | "filter_by_campus" | "filter_by_resident_status" | "filter_by_international")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -17886,7 +20953,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("school_year" | "checklist_type" | "filter_by_from_grade" | "filter_by_to_grade" | "filter_by_campus" | "filter_by_resident_status" | "filter_by_international")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -17961,7 +21028,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: "id"[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -18035,7 +21102,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: "id"[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -18143,7 +21210,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("name_prefix" | "name_suffix" | "gender")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -18259,7 +21326,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: "country"[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -18357,7 +21424,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: "country"[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -18532,7 +21599,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("language" | "reading_proficiency" | "writing_proficiency" | "speaking_proficiency" | "listening_proficiency")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -18696,7 +21763,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("language" | "reading_proficiency" | "writing_proficiency" | "speaking_proficiency" | "listening_proficiency")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -18863,7 +21930,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: "relationship"[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -19028,7 +22095,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: "relationship"[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -19243,7 +22310,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("name_prefix" | "name_suffix" | "marital_status" | "gender" | "pronouns" | "ethnicity")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -19491,7 +22558,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("name_prefix" | "name_suffix" | "marital_status" | "gender" | "pronouns" | "ethnicity")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -19669,6 +22736,8 @@ export interface operations {
                 last_year_enrolled?: number;
                 /** @description Last Grade Enrolled At */
                 last_grade_enrolled_at?: number;
+                /** @description Role */
+                role?: number;
                 /**
                  * @description Entry Date
                  *
@@ -19778,8 +22847,8 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
-                            fields: ("gender" | "first_year_enrolled" | "first_grade_enrolled_at" | "last_year_enrolled" | "last_grade_enrolled_at")[];
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
+                            fields: ("gender" | "first_year_enrolled" | "first_grade_enrolled_at" | "last_year_enrolled" | "last_grade_enrolled_at" | "role")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
                                 id: string;
@@ -19904,8 +22973,8 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
-                            fields: ("gender" | "first_year_enrolled" | "first_grade_enrolled_at" | "last_year_enrolled" | "last_grade_enrolled_at")[];
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
+                            fields: ("gender" | "first_year_enrolled" | "first_grade_enrolled_at" | "last_year_enrolled" | "last_grade_enrolled_at" | "role")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
                                 id: string;
@@ -19923,6 +22992,421 @@ export interface operations {
                         }[];
                     };
                 };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+        };
+    };
+    list_ancestral_affiliations: {
+        parameters: {
+            query?: {
+                /** @description Person ID */
+                person_id?: number;
+                /** @description Affiliation ID */
+                affiliation_id?: number;
+                /** @description Code */
+                code?: string;
+                /** @description Category */
+                affiliation_type?: number;
+                /** @description Last Modified Date */
+                on_or_after_last_modified_date?: string;
+                /** @description Last Modified Date */
+                on_or_before_last_modified_date?: string;
+            };
+            header?: {
+                /** @description API Revision */
+                "X-API-Revision"?: components["parameters"]["api_revision"];
+                /** @description Page number */
+                "X-Page-Number"?: components["parameters"]["page_number"];
+                /** @description Number of records per page (for collection endpoints) */
+                "X-Page-Size"?: components["parameters"]["page_size"];
+                /** @description Include Value Lists in response */
+                "X-API-Value-Lists"?: components["parameters"]["value_lists"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description API Revision */
+                    "X-API-Revision": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            /** @description Person Ancestral Affiliation ID */
+                            readonly id: number;
+                            /** @description Person ID */
+                            person_id: number;
+                            /** @description Affiliation ID */
+                            affiliation_id: number;
+                            /** @description Code */
+                            code: string;
+                            /** @description Notes */
+                            notes: string;
+                            /** @description Source */
+                            source: number;
+                            /**
+                             * Format: date-time
+                             * @description Start Date
+                             */
+                            start_date: string;
+                            /**
+                             * Format: date-time
+                             * @description End Date
+                             */
+                            end_date: string;
+                            /** @description Category */
+                            readonly affiliation_type: number;
+                            /**
+                             * Format: date-time
+                             * @description Last Modified Date
+                             */
+                            readonly last_modified_date: string;
+                        }[];
+                        /** @description Present only with header `X-API-Value-Lists = include` */
+                        readonly value_lists?: {
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
+                            fields: ("affiliation_id" | "source" | "affiliation_type")[];
+                            /** @description An array of value list items whose `id` field matches the value in the response data */
+                            items: {
+                                id: string;
+                                description: string;
+                                category?: number;
+                                sort_key: number;
+                                obsolete?: boolean;
+                            }[];
+                            /** @description An array of "category" objects, which allow you to partition the value list items according to their category field */
+                            categories: {
+                                id: number;
+                                description: string;
+                                sort_key: number;
+                            }[];
+                        }[];
+                    };
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+        };
+    };
+    create_ancestral_affiliations: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description API Revision */
+                "X-API-Revision"?: components["parameters"]["api_revision"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": {
+                    data: {
+                        /** @description Person Ancestral Affiliation ID */
+                        readonly id?: number;
+                        /** @description Person ID */
+                        person_id: number;
+                        /** @description Affiliation ID */
+                        affiliation_id: number;
+                        /** @description Code */
+                        code: string;
+                        /** @description Notes */
+                        notes?: string;
+                        /** @description Source */
+                        source?: number;
+                        /**
+                         * Format: date-time
+                         * @description Start Date
+                         */
+                        start_date?: string;
+                        /**
+                         * Format: date-time
+                         * @description End Date
+                         */
+                        end_date?: string;
+                        /** @description Category */
+                        readonly affiliation_type?: number;
+                        /**
+                         * Format: date-time
+                         * @description Last Modified Date
+                         */
+                        readonly last_modified_date?: string;
+                    };
+                };
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    /** @description API Revision */
+                    "X-API-Revision": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["post"];
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+        };
+    };
+    read_ancestral_affiliations: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description API Revision */
+                "X-API-Revision"?: components["parameters"]["api_revision"];
+                /** @description Include Value Lists in response */
+                "X-API-Value-Lists"?: components["parameters"]["value_lists"];
+            };
+            path: {
+                /** @description Person Ancestral Affiliation ID */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description API Revision */
+                    "X-API-Revision": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            /** @description Person Ancestral Affiliation ID */
+                            readonly id: number;
+                            /** @description Person ID */
+                            person_id: number;
+                            /** @description Affiliation ID */
+                            affiliation_id: number;
+                            /** @description Code */
+                            code: string;
+                            /** @description Notes */
+                            notes: string;
+                            /** @description Source */
+                            source: number;
+                            /**
+                             * Format: date-time
+                             * @description Start Date
+                             */
+                            start_date: string;
+                            /**
+                             * Format: date-time
+                             * @description End Date
+                             */
+                            end_date: string;
+                            /** @description Category */
+                            readonly affiliation_type: number;
+                            /**
+                             * Format: date-time
+                             * @description Last Modified Date
+                             */
+                            readonly last_modified_date: string;
+                        };
+                        /** @description Present only with header `X-API-Value-Lists = include` */
+                        readonly value_lists?: {
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
+                            fields: ("affiliation_id" | "source" | "affiliation_type")[];
+                            /** @description An array of value list items whose `id` field matches the value in the response data */
+                            items: {
+                                id: string;
+                                description: string;
+                                category?: number;
+                                sort_key: number;
+                                obsolete?: boolean;
+                            }[];
+                            /** @description An array of "category" objects, which allow you to partition the value list items according to their category field */
+                            categories: {
+                                id: number;
+                                description: string;
+                                sort_key: number;
+                            }[];
+                        }[];
+                    };
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+        };
+    };
+    delete_ancestral_affiliations: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description API Revision */
+                "X-API-Revision"?: components["parameters"]["api_revision"];
+            };
+            path: {
+                /** @description Person Ancestral Affiliation ID */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    /** @description API Revision */
+                    "X-API-Revision": string;
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+        };
+    };
+    update_ancestral_affiliations: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description API Revision */
+                "X-API-Revision"?: components["parameters"]["api_revision"];
+            };
+            path: {
+                /** @description Person Ancestral Affiliation ID */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": {
+                    data: {
+                        /** @description Person Ancestral Affiliation ID */
+                        readonly id?: number;
+                        /** @description Person ID */
+                        person_id?: number;
+                        /** @description Affiliation ID */
+                        affiliation_id?: number;
+                        /** @description Code */
+                        code?: string;
+                        /** @description Notes */
+                        notes?: string;
+                        /** @description Source */
+                        source?: number;
+                        /**
+                         * Format: date-time
+                         * @description Start Date
+                         */
+                        start_date?: string;
+                        /**
+                         * Format: date-time
+                         * @description End Date
+                         */
+                        end_date?: string;
+                        /** @description Category */
+                        readonly affiliation_type?: number;
+                        /**
+                         * Format: date-time
+                         * @description Last Modified Date
+                         */
+                        readonly last_modified_date?: string;
+                    };
+                };
+            };
+        };
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    /** @description API Revision */
+                    "X-API-Revision": string;
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description > Note: Be sure to check the HTTP response code for these errors as well */
             "4XX": {
@@ -19995,6 +23479,8 @@ export interface operations {
                             person_id: number;
                             /** @description First Name */
                             first_name: string;
+                            /** @description Preferred Name */
+                            preferred_name: string;
                             /** @description Last Name */
                             last_name: string;
                             /** @description Name Suffix */
@@ -20051,12 +23537,18 @@ export interface operations {
                              *     Excludes posted grades for this enrollment from being posted to the transcript.  Selecting this option does NOT impact this student&#39;s GPA.
                              */
                             exclude_from_transcript: boolean;
+                            /**
+                             * @description Exclude From Report Card
+                             *
+                             *     Excludes posted grades for this enrollment from being displayed on the report-card.  Selecting this option does NOT impact this student&#39;s GPA.
+                             */
+                            exclude_from_report_card: boolean;
                             /** @description Notes */
                             notes: string;
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("suffix" | "grade_level_id" | "level" | "jersey_size" | "school_year" | "sport")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -20118,6 +23610,8 @@ export interface operations {
                         person_id: number;
                         /** @description First Name */
                         first_name?: string;
+                        /** @description Preferred Name */
+                        preferred_name?: string;
                         /** @description Last Name */
                         last_name: string;
                         /** @description Name Suffix */
@@ -20174,6 +23668,12 @@ export interface operations {
                          *     Excludes posted grades for this enrollment from being posted to the transcript.  Selecting this option does NOT impact this student&#39;s GPA.
                          */
                         exclude_from_transcript?: boolean;
+                        /**
+                         * @description Exclude From Report Card
+                         *
+                         *     Excludes posted grades for this enrollment from being displayed on the report-card.  Selecting this option does NOT impact this student&#39;s GPA.
+                         */
+                        exclude_from_report_card?: boolean;
                         /** @description Notes */
                         notes?: string;
                     };
@@ -20247,6 +23747,8 @@ export interface operations {
                             person_id: number;
                             /** @description First Name */
                             first_name: string;
+                            /** @description Preferred Name */
+                            preferred_name: string;
                             /** @description Last Name */
                             last_name: string;
                             /** @description Name Suffix */
@@ -20303,12 +23805,18 @@ export interface operations {
                              *     Excludes posted grades for this enrollment from being posted to the transcript.  Selecting this option does NOT impact this student&#39;s GPA.
                              */
                             exclude_from_transcript: boolean;
+                            /**
+                             * @description Exclude From Report Card
+                             *
+                             *     Excludes posted grades for this enrollment from being displayed on the report-card.  Selecting this option does NOT impact this student&#39;s GPA.
+                             */
+                            exclude_from_report_card: boolean;
                             /** @description Notes */
                             notes: string;
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("suffix" | "grade_level_id" | "level" | "jersey_size" | "school_year" | "sport")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -20373,6 +23881,8 @@ export interface operations {
                         person_id?: number;
                         /** @description First Name */
                         first_name?: string;
+                        /** @description Preferred Name */
+                        preferred_name?: string;
                         /** @description Last Name */
                         last_name?: string;
                         /** @description Name Suffix */
@@ -20429,6 +23939,12 @@ export interface operations {
                          *     Excludes posted grades for this enrollment from being posted to the transcript.  Selecting this option does NOT impact this student&#39;s GPA.
                          */
                         exclude_from_transcript?: boolean;
+                        /**
+                         * @description Exclude From Report Card
+                         *
+                         *     Excludes posted grades for this enrollment from being displayed on the report-card.  Selecting this option does NOT impact this student&#39;s GPA.
+                         */
+                        exclude_from_report_card?: boolean;
                         /** @description Notes */
                         notes?: string;
                     };
@@ -20515,7 +24031,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: "gender"[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -20657,7 +24173,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: "gender"[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -20902,7 +24418,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("school_year" | "role" | "teacher_portal_visibility")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -21025,7 +24541,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: "event_type"[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -21139,7 +24655,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("school_level" | "campus_id" | "sport_id" | "School Year")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -21200,7 +24716,7 @@ export interface operations {
                         /** @description Campus */
                         campus_id?: number;
                         /** @description Sport ID */
-                        internal_sport_id: number;
+                        readonly internal_sport_id?: number;
                         /** @description Team ID */
                         team_id: string;
                         /** @description Description */
@@ -21295,7 +24811,7 @@ export interface operations {
                             /** @description Campus */
                             campus_id: number;
                             /** @description Sport ID */
-                            internal_sport_id: number;
+                            readonly internal_sport_id: number;
                             /** @description Team ID */
                             team_id: string;
                             /** @description Description */
@@ -21323,7 +24839,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("school_level" | "campus_id" | "sport_id")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -21387,7 +24903,7 @@ export interface operations {
                         /** @description Campus */
                         campus_id?: number;
                         /** @description Sport ID */
-                        internal_sport_id?: number;
+                        readonly internal_sport_id?: number;
                         /** @description Team ID */
                         team_id?: string;
                         /** @description Description */
@@ -21510,7 +25026,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: "attendance_category"[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -21677,7 +25193,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("incident_type" | "status" | "outcome_type" | "follow_up_status" | "school_year" | "grading_period")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -21935,7 +25451,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("incident_type" | "status" | "outcome_type" | "follow_up_status" | "school_year" | "grading_period")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -22197,7 +25713,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("category" | "default_status" | "default_outcome" | "default_email_template" | "default_internal_email_template" | "reporting_person_notification" | "assigned_to_person_notification" | "student_notification" | "parent_notification" | "advisor_notification" | "homeroom_teacher_notification" | "teacher_notification" | "coach_notification" | "program_teacher_notification" | "dorm_parent_notification" | "dorm_head_notification")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -22331,7 +25847,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("category" | "default_status" | "default_outcome" | "default_email_template" | "default_internal_email_template" | "reporting_person_notification" | "assigned_to_person_notification" | "student_notification" | "parent_notification" | "advisor_notification" | "homeroom_teacher_notification" | "teacher_notification" | "coach_notification" | "program_teacher_notification" | "dorm_parent_notification" | "dorm_head_notification")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -22563,7 +26079,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("block" | "status" | "school_year")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -22667,7 +26183,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("block" | "status" | "school_year")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -22869,7 +26385,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: "school_year"[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -22981,7 +26497,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: "school_year"[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -23197,7 +26713,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("status" | "school_year")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -23312,7 +26828,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("status" | "school_year")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -23746,7 +27262,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("school_year" | "course_type" | "role" | "teacher_portal_visibility" | "course_type_exclude" | "course_type_include")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -23875,7 +27391,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: "status"[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -23991,7 +27507,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: "status"[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -24267,7 +27783,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("status" | "school_year" | "primary_grade_level" | "school_level" | "course.course_type" | "subject.id" | "department.id")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -24422,7 +27938,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("status" | "school_year" | "primary_grade_level" | "school_level" | "course.course_type" | "subject.id" | "department.id")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -24537,7 +28053,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: "role"[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -24644,7 +28160,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: "role"[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -24889,7 +28405,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("course_type" | "department.id")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -24988,7 +28504,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("course_type" | "department.id")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -25069,6 +28585,1015 @@ export interface operations {
                             /** @description Description */
                             description: string;
                         };
+                        /**
+                         * Format: date-time
+                         * @description Last Modified Date
+                         */
+                        readonly last_modified_date?: string;
+                    };
+                };
+            };
+        };
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    /** @description API Revision */
+                    "X-API-Revision": string;
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+        };
+    };
+    list_cover_events: {
+        parameters: {
+            query?: {
+                /** @description Cover Request ID */
+                cover_request_id?: number;
+                /** @description Requesting Person ID */
+                requesting_person_id?: number;
+                /** @description Internal Class ID */
+                internal_class_id?: number;
+                /** @description Covering Person ID */
+                covering_person_id?: number;
+                /**
+                 * @description Cover Not Required
+                 *
+                 *     Must be enabled in order to publish a Cover Event with no Covering Person selected.
+                 */
+                cover_not_required?: boolean;
+                /** @description Published */
+                published?: boolean;
+                /** @description Cover Date */
+                on_or_before_calendar_date?: string;
+                /** @description Cover Date */
+                on_or_after_calendar_date?: string;
+                /** @description Last Modified Date */
+                on_or_before_last_modified_date?: string;
+                /** @description Last Modified Date */
+                on_or_after_last_modified_date?: string;
+            };
+            header?: {
+                /** @description API Revision */
+                "X-API-Revision"?: components["parameters"]["api_revision"];
+                /** @description Page number */
+                "X-Page-Number"?: components["parameters"]["page_number"];
+                /** @description Number of records per page (for collection endpoints) */
+                "X-Page-Size"?: components["parameters"]["page_size"];
+                /** @description Include Value Lists in response */
+                "X-API-Value-Lists"?: components["parameters"]["value_lists"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description API Revision */
+                    "X-API-Revision": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            /** @description Cover Event ID */
+                            readonly id: number;
+                            /** @description Cover Request ID */
+                            readonly cover_request_id: number;
+                            /** @description Requesting Person ID */
+                            readonly requesting_person_id: number;
+                            /** @description Full Name (Null for None) */
+                            readonly requesting_person_name: string;
+                            /** @description Internal Class ID */
+                            readonly internal_class_id: number;
+                            readonly class: {
+                                /**
+                                 * @description Class ID
+                                 *
+                                 *     Class ID associated with this class. School-defined value. Must be unique in the school year. Special characters, punctuation, and spaces are not sufficient for uniqueness.
+                                 *
+                                 *
+                                 *
+                                 *     Example: GYM 1 and GYM: 1 are not unique. GYM 1a and GYM 1b are unique.
+                                 */
+                                readonly id: string;
+                                /** @description Description */
+                                readonly description: string;
+                            };
+                            /**
+                             * Format: date
+                             * @description Cover Date
+                             */
+                            readonly calendar_date: string;
+                            /**
+                             * Format: time-local
+                             * @description Covered Start Time
+                             */
+                            readonly start_time: string;
+                            /**
+                             * Format: time-local
+                             * @description Covered End Time
+                             */
+                            readonly end_time: string;
+                            /**
+                             * Format: time-local
+                             * @description Override Start Time
+                             */
+                            override_start_time: string;
+                            /**
+                             * Format: time-local
+                             * @description Override End Time
+                             */
+                            override_end_time: string;
+                            /** @description Covering Person ID */
+                            covering_person_id: number;
+                            /** @description Full Name (Null for None) */
+                            readonly covering_person_name: string;
+                            /**
+                             * @description Cover Not Required
+                             *
+                             *     Must be enabled in order to publish a Cover Event with no Covering Person selected.
+                             */
+                            cover_not_required: boolean;
+                            /** @description Published */
+                            published: boolean;
+                            /** @description Has Lesson Plan */
+                            readonly has_lesson_plan: boolean;
+                            /** @description Notes by Teacher */
+                            readonly notes_for_cover: string;
+                            /** @description Notes by Cover */
+                            readonly notes_from_cover: string;
+                            /**
+                             * Format: date-time
+                             * @description Last Modified Date
+                             */
+                            readonly last_modified_date: string;
+                        }[];
+                        /** @description Present only with header `X-API-Value-Lists = include` */
+                        readonly value_lists?: Record<string, never>[];
+                    };
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+        };
+    };
+    read_cover_events: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description API Revision */
+                "X-API-Revision"?: components["parameters"]["api_revision"];
+                /** @description Include Value Lists in response */
+                "X-API-Value-Lists"?: components["parameters"]["value_lists"];
+            };
+            path: {
+                /** @description Cover Event ID */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description API Revision */
+                    "X-API-Revision": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            /** @description Cover Event ID */
+                            readonly id: number;
+                            /** @description Cover Request ID */
+                            readonly cover_request_id: number;
+                            /** @description Requesting Person ID */
+                            readonly requesting_person_id: number;
+                            /** @description Full Name (Null for None) */
+                            readonly requesting_person_name: string;
+                            /** @description Internal Class ID */
+                            readonly internal_class_id: number;
+                            readonly class: {
+                                /**
+                                 * @description Class ID
+                                 *
+                                 *     Class ID associated with this class. School-defined value. Must be unique in the school year. Special characters, punctuation, and spaces are not sufficient for uniqueness.
+                                 *
+                                 *
+                                 *
+                                 *     Example: GYM 1 and GYM: 1 are not unique. GYM 1a and GYM 1b are unique.
+                                 */
+                                readonly id: string;
+                                /** @description Description */
+                                readonly description: string;
+                            };
+                            /**
+                             * Format: date
+                             * @description Cover Date
+                             */
+                            readonly calendar_date: string;
+                            /**
+                             * Format: time-local
+                             * @description Covered Start Time
+                             */
+                            readonly start_time: string;
+                            /**
+                             * Format: time-local
+                             * @description Covered End Time
+                             */
+                            readonly end_time: string;
+                            /**
+                             * Format: time-local
+                             * @description Override Start Time
+                             */
+                            override_start_time: string;
+                            /**
+                             * Format: time-local
+                             * @description Override End Time
+                             */
+                            override_end_time: string;
+                            /** @description Covering Person ID */
+                            covering_person_id: number;
+                            /** @description Full Name (Null for None) */
+                            readonly covering_person_name: string;
+                            /**
+                             * @description Cover Not Required
+                             *
+                             *     Must be enabled in order to publish a Cover Event with no Covering Person selected.
+                             */
+                            cover_not_required: boolean;
+                            /** @description Published */
+                            published: boolean;
+                            /** @description Has Lesson Plan */
+                            readonly has_lesson_plan: boolean;
+                            /** @description Notes by Teacher */
+                            readonly notes_for_cover: string;
+                            /** @description Notes by Cover */
+                            readonly notes_from_cover: string;
+                            /**
+                             * Format: date-time
+                             * @description Last Modified Date
+                             */
+                            readonly last_modified_date: string;
+                        };
+                        /** @description Present only with header `X-API-Value-Lists = include` */
+                        readonly value_lists?: Record<string, never>[];
+                    };
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+        };
+    };
+    update_cover_events: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description API Revision */
+                "X-API-Revision"?: components["parameters"]["api_revision"];
+            };
+            path: {
+                /** @description Cover Event ID */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": {
+                    data: {
+                        /** @description Cover Event ID */
+                        readonly id?: number;
+                        /** @description Cover Request ID */
+                        readonly cover_request_id?: number;
+                        /** @description Requesting Person ID */
+                        readonly requesting_person_id?: number;
+                        /** @description Full Name (Null for None) */
+                        readonly requesting_person_name?: string;
+                        /** @description Internal Class ID */
+                        readonly internal_class_id?: number;
+                        readonly class?: {
+                            /**
+                             * @description Class ID
+                             *
+                             *     Class ID associated with this class. School-defined value. Must be unique in the school year. Special characters, punctuation, and spaces are not sufficient for uniqueness.
+                             *
+                             *
+                             *
+                             *     Example: GYM 1 and GYM: 1 are not unique. GYM 1a and GYM 1b are unique.
+                             */
+                            readonly id: string;
+                            /** @description Description */
+                            readonly description: string;
+                        };
+                        /**
+                         * Format: date
+                         * @description Cover Date
+                         */
+                        readonly calendar_date?: string;
+                        /**
+                         * Format: time-local
+                         * @description Covered Start Time
+                         */
+                        readonly start_time?: string;
+                        /**
+                         * Format: time-local
+                         * @description Covered End Time
+                         */
+                        readonly end_time?: string;
+                        /**
+                         * Format: time-local
+                         * @description Override Start Time
+                         */
+                        override_start_time?: string;
+                        /**
+                         * Format: time-local
+                         * @description Override End Time
+                         */
+                        override_end_time?: string;
+                        /** @description Covering Person ID */
+                        covering_person_id?: number;
+                        /** @description Full Name (Null for None) */
+                        readonly covering_person_name?: string;
+                        /**
+                         * @description Cover Not Required
+                         *
+                         *     Must be enabled in order to publish a Cover Event with no Covering Person selected.
+                         */
+                        cover_not_required?: boolean;
+                        /** @description Published */
+                        published?: boolean;
+                        /** @description Has Lesson Plan */
+                        readonly has_lesson_plan?: boolean;
+                        /** @description Notes by Teacher */
+                        readonly notes_for_cover?: string;
+                        /** @description Notes by Cover */
+                        readonly notes_from_cover?: string;
+                        /**
+                         * Format: date-time
+                         * @description Last Modified Date
+                         */
+                        readonly last_modified_date?: string;
+                    };
+                };
+            };
+        };
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    /** @description API Revision */
+                    "X-API-Revision": string;
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+        };
+    };
+    list_cover_request_affected_classes: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description API Revision */
+                "X-API-Revision"?: components["parameters"]["api_revision"];
+                /** @description Page number */
+                "X-Page-Number"?: components["parameters"]["page_number"];
+                /** @description Number of records per page (for collection endpoints) */
+                "X-Page-Size"?: components["parameters"]["page_size"];
+                /** @description Include Value Lists in response */
+                "X-API-Value-Lists"?: components["parameters"]["value_lists"];
+            };
+            path: {
+                /** @description Cover Request */
+                request_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description API Revision */
+                    "X-API-Revision": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            /** @description Internal Class ID */
+                            readonly internal_class_id: number;
+                            class: {
+                                /** @description Class ID */
+                                id: string;
+                                /** @description Class Description */
+                                description: string;
+                                /** @description Subject */
+                                subject: number;
+                            };
+                            /**
+                             * Format: date
+                             * @description Calendar Date
+                             */
+                            calendar_date: string;
+                            /**
+                             * Format: time-local
+                             * @description Start Time
+                             */
+                            start_time: string;
+                            /**
+                             * Format: time-local
+                             * @description End Time
+                             */
+                            end_time: string;
+                            /** @description Block */
+                            block: number;
+                            /** @description Room */
+                            room: string;
+                            /** @description Partial Coverage (Yes/No) */
+                            readonly partial_coverage: boolean;
+                        }[];
+                        /** @description Present only with header `X-API-Value-Lists = include` */
+                        readonly value_lists?: {
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
+                            fields: ("class.subject" | "block")[];
+                            /** @description An array of value list items whose `id` field matches the value in the response data */
+                            items: {
+                                id: string;
+                                description: string;
+                                category?: number;
+                                sort_key: number;
+                                obsolete?: boolean;
+                            }[];
+                            /** @description An array of "category" objects, which allow you to partition the value list items according to their category field */
+                            categories: {
+                                id: number;
+                                description: string;
+                                sort_key: number;
+                            }[];
+                        }[];
+                    };
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+        };
+    };
+    list_cover_requests: {
+        parameters: {
+            query?: {
+                /** @description Requesting Person ID */
+                requesting_person_id?: number;
+                /** @description Approval Status */
+                approval_status?: number;
+                /** @description Request Reason */
+                request_reason?: number;
+                /** @description Start Date */
+                on_or_before_start_date?: string;
+                /** @description Start Date */
+                on_or_after_start_date?: string;
+                /** @description End Date */
+                on_or_before_end_date?: string;
+                /** @description End Date */
+                on_or_after_end_date?: string;
+                /** @description Last Modified Date */
+                on_or_before_last_modified_date?: string;
+                /** @description Last Modified Date */
+                on_or_after_last_modified_date?: string;
+            };
+            header?: {
+                /** @description API Revision */
+                "X-API-Revision"?: components["parameters"]["api_revision"];
+                /** @description Page number */
+                "X-Page-Number"?: components["parameters"]["page_number"];
+                /** @description Number of records per page (for collection endpoints) */
+                "X-Page-Size"?: components["parameters"]["page_size"];
+                /** @description Include Value Lists in response */
+                "X-API-Value-Lists"?: components["parameters"]["value_lists"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description API Revision */
+                    "X-API-Revision": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            /** @description Cover Request ID */
+                            readonly id: number;
+                            /** @description Requesting Person ID */
+                            requesting_person_id: number;
+                            /** @description Full Name (Null for None) */
+                            readonly requesting_person_name: string;
+                            /**
+                             * Format: date
+                             * @description Start Date
+                             */
+                            start_date: string;
+                            /**
+                             * Format: time-local
+                             * @description Start Time
+                             */
+                            start_time: string;
+                            /**
+                             * Format: date
+                             * @description End Date
+                             */
+                            end_date: string;
+                            /**
+                             * Format: time-local
+                             * @description End Time
+                             */
+                            end_time: string;
+                            /** @description Approval Status */
+                            approval_status: number;
+                            /** @description Approval Person ID */
+                            readonly approval_person_id: number;
+                            /** @description Full Name (Null for None) */
+                            readonly approval_person_name: string;
+                            /**
+                             * Format: date-time
+                             * @description Approval Date (UTC)
+                             */
+                            readonly approval_date: string;
+                            /** @description Request Reason */
+                            request_reason: number;
+                            /** @description Notes */
+                            notes: string;
+                            /** @description Number of Cover Events */
+                            readonly cover_event_count: number;
+                            /** @description # of Unassigned Cover Events */
+                            readonly unassigned_cover_event_count: number;
+                            /**
+                             * Format: date-time
+                             * @description Last Modified Date
+                             */
+                            readonly last_modified_date: string;
+                        }[];
+                        /** @description Present only with header `X-API-Value-Lists = include` */
+                        readonly value_lists?: {
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
+                            fields: ("approval_status" | "request_reason")[];
+                            /** @description An array of value list items whose `id` field matches the value in the response data */
+                            items: {
+                                id: string;
+                                description: string;
+                                category?: number;
+                                sort_key: number;
+                                obsolete?: boolean;
+                            }[];
+                            /** @description An array of "category" objects, which allow you to partition the value list items according to their category field */
+                            categories: {
+                                id: number;
+                                description: string;
+                                sort_key: number;
+                            }[];
+                        }[];
+                    };
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+        };
+    };
+    create_cover_requests: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description API Revision */
+                "X-API-Revision"?: components["parameters"]["api_revision"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": {
+                    data: {
+                        /** @description Cover Request ID */
+                        readonly id?: number;
+                        /** @description Requesting Person ID */
+                        requesting_person_id: number;
+                        /** @description Full Name (Null for None) */
+                        readonly requesting_person_name?: string;
+                        /**
+                         * Format: date
+                         * @description Start Date
+                         */
+                        start_date?: string;
+                        /**
+                         * Format: time-local
+                         * @description Start Time
+                         */
+                        start_time?: string;
+                        /**
+                         * Format: date
+                         * @description End Date
+                         */
+                        end_date?: string;
+                        /**
+                         * Format: time-local
+                         * @description End Time
+                         */
+                        end_time?: string;
+                        /** @description Approval Status */
+                        approval_status?: number;
+                        /** @description Approval Person ID */
+                        readonly approval_person_id?: number;
+                        /** @description Full Name (Null for None) */
+                        readonly approval_person_name?: string;
+                        /**
+                         * Format: date-time
+                         * @description Approval Date (UTC)
+                         */
+                        readonly approval_date?: string;
+                        /** @description Request Reason */
+                        request_reason?: number;
+                        /** @description Notes */
+                        notes?: string;
+                        /** @description Number of Cover Events */
+                        readonly cover_event_count?: number;
+                        /** @description # of Unassigned Cover Events */
+                        readonly unassigned_cover_event_count?: number;
+                        /**
+                         * Format: date-time
+                         * @description Last Modified Date
+                         */
+                        readonly last_modified_date?: string;
+                    };
+                };
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    /** @description API Revision */
+                    "X-API-Revision": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["post"];
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+        };
+    };
+    read_cover_requests: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description API Revision */
+                "X-API-Revision"?: components["parameters"]["api_revision"];
+                /** @description Include Value Lists in response */
+                "X-API-Value-Lists"?: components["parameters"]["value_lists"];
+            };
+            path: {
+                /** @description Cover Request ID */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description API Revision */
+                    "X-API-Revision": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            /** @description Cover Request ID */
+                            readonly id: number;
+                            /** @description Requesting Person ID */
+                            requesting_person_id: number;
+                            /** @description Full Name (Null for None) */
+                            readonly requesting_person_name: string;
+                            /**
+                             * Format: date
+                             * @description Start Date
+                             */
+                            start_date: string;
+                            /**
+                             * Format: time-local
+                             * @description Start Time
+                             */
+                            start_time: string;
+                            /**
+                             * Format: date
+                             * @description End Date
+                             */
+                            end_date: string;
+                            /**
+                             * Format: time-local
+                             * @description End Time
+                             */
+                            end_time: string;
+                            /** @description Approval Status */
+                            approval_status: number;
+                            /** @description Approval Person ID */
+                            readonly approval_person_id: number;
+                            /** @description Full Name (Null for None) */
+                            readonly approval_person_name: string;
+                            /**
+                             * Format: date-time
+                             * @description Approval Date (UTC)
+                             */
+                            readonly approval_date: string;
+                            /** @description Request Reason */
+                            request_reason: number;
+                            /** @description Notes */
+                            notes: string;
+                            /** @description Number of Cover Events */
+                            readonly cover_event_count: number;
+                            /** @description # of Unassigned Cover Events */
+                            readonly unassigned_cover_event_count: number;
+                            /**
+                             * Format: date-time
+                             * @description Last Modified Date
+                             */
+                            readonly last_modified_date: string;
+                        };
+                        /** @description Present only with header `X-API-Value-Lists = include` */
+                        readonly value_lists?: {
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
+                            fields: ("approval_status" | "request_reason")[];
+                            /** @description An array of value list items whose `id` field matches the value in the response data */
+                            items: {
+                                id: string;
+                                description: string;
+                                category?: number;
+                                sort_key: number;
+                                obsolete?: boolean;
+                            }[];
+                            /** @description An array of "category" objects, which allow you to partition the value list items according to their category field */
+                            categories: {
+                                id: number;
+                                description: string;
+                                sort_key: number;
+                            }[];
+                        }[];
+                    };
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+        };
+    };
+    delete_cover_requests: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description API Revision */
+                "X-API-Revision"?: components["parameters"]["api_revision"];
+            };
+            path: {
+                /** @description Cover Request ID */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    /** @description API Revision */
+                    "X-API-Revision": string;
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+        };
+    };
+    update_cover_requests: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description API Revision */
+                "X-API-Revision"?: components["parameters"]["api_revision"];
+            };
+            path: {
+                /** @description Cover Request ID */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": {
+                    data: {
+                        /** @description Cover Request ID */
+                        readonly id?: number;
+                        /** @description Requesting Person ID */
+                        requesting_person_id?: number;
+                        /** @description Full Name (Null for None) */
+                        readonly requesting_person_name?: string;
+                        /**
+                         * Format: date
+                         * @description Start Date
+                         */
+                        start_date?: string;
+                        /**
+                         * Format: time-local
+                         * @description Start Time
+                         */
+                        start_time?: string;
+                        /**
+                         * Format: date
+                         * @description End Date
+                         */
+                        end_date?: string;
+                        /**
+                         * Format: time-local
+                         * @description End Time
+                         */
+                        end_time?: string;
+                        /** @description Approval Status */
+                        approval_status?: number;
+                        /** @description Approval Person ID */
+                        readonly approval_person_id?: number;
+                        /** @description Full Name (Null for None) */
+                        readonly approval_person_name?: string;
+                        /**
+                         * Format: date-time
+                         * @description Approval Date (UTC)
+                         */
+                        readonly approval_date?: string;
+                        /** @description Request Reason */
+                        request_reason?: number;
+                        /** @description Notes */
+                        notes?: string;
+                        /** @description Number of Cover Events */
+                        readonly cover_event_count?: number;
+                        /** @description # of Unassigned Cover Events */
+                        readonly unassigned_cover_event_count?: number;
                         /**
                          * Format: date-time
                          * @description Last Modified Date
@@ -25287,7 +29812,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("record_type" | "primary_development_role" | "primary_dev_rating" | "country")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -25486,7 +30011,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("record_type" | "primary_development_role" | "primary_dev_rating" | "country")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -25764,7 +30289,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("gift_type" | "constituent_record_type" | "fiscal_year" | "payment_method" | "payment_category" | "pledge.payment_frequency" | "soft_credit_type" | "fund")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -25986,7 +30511,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("gift_type" | "constituent_record_type" | "fiscal_year" | "payment_method" | "payment_category" | "pledge.payment_frequency" | "soft_credit_type" | "fund")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -26082,7 +30607,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("directory_type" | "status" | "visibility" | "address_display" | "phone_display")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -26168,7 +30693,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("directory_type" | "status" | "visibility" | "address_display" | "phone_display")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -26345,7 +30870,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("directory_type" | "status" | "parents_display" | "photo_display" | "mobile_phone_display" | "email_1_display" | "email_2_display" | "business_phone_display")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -26445,7 +30970,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("directory_type" | "status" | "parents_display" | "photo_display" | "mobile_phone_display" | "email_1_display" | "email_2_display" | "business_phone_display")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -26624,7 +31149,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: "directory_type"[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -27026,7 +31551,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("grade_level_id" | "student_group_id" | "homeroom_id" | "campus_id" | "school_level_id")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -27187,7 +31712,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("relationship" | "country" | "student_role")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -27423,7 +31948,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("relationship" | "country")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -28230,7 +32755,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("campus_id" | "student_group_id" | "event_type_id" | "event_status_id" | "grade_level" | "school_level_id" | "attendance_taken" | "class_attendance_status" | "daily_attendance_status")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -28693,7 +33218,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("campus_id" | "student_group_id" | "event_type_id" | "event_status_id" | "grade_level" | "school_level_id" | "school_level" | "event_type" | "attendance_taken" | "class_attendance_status" | "daily_attendance_status")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -28944,6 +33469,8 @@ export interface operations {
                 school_level?: number;
                 /** @description Internal Class ID */
                 internal_class_id?: number;
+                /** @description Campus */
+                campus?: number;
                 /** @description Event Type */
                 event_type?: number;
                 /** @description Internal Group ID */
@@ -29072,6 +33599,10 @@ export interface operations {
                             readonly google_map: string;
                             /** @description Directions from School */
                             readonly google_directions_from_school: string;
+                            /** @description Campus */
+                            campus_id: number;
+                            /** @description Campus Description */
+                            readonly campus_description: string;
                             /** @description Event Status */
                             event_status_id: number;
                             /** @description Event Status Description */
@@ -29149,8 +33680,8 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
-                            fields: ("event_type_id" | "school_level_id" | "game_type_id" | "home_away_id" | "transportation_id" | "event_status_id" | "game_outcome_id" | "placement_id" | "event_type" | "daily_attendance_status" | "class_attendance_status" | "attendance_taken")[];
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
+                            fields: ("event_type_id" | "school_level_id" | "game_type_id" | "home_away_id" | "transportation_id" | "campus_id" | "event_status_id" | "game_outcome_id" | "placement_id" | "event_type" | "daily_attendance_status" | "class_attendance_status" | "attendance_taken")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
                                 id: string;
@@ -29279,6 +33810,10 @@ export interface operations {
                         readonly google_map?: string;
                         /** @description Directions from School */
                         readonly google_directions_from_school?: string;
+                        /** @description Campus */
+                        campus_id?: number;
+                        /** @description Campus Description */
+                        readonly campus_description?: string;
                         /** @description Event Status */
                         event_status_id?: number;
                         /** @description Event Status Description */
@@ -29492,6 +34027,10 @@ export interface operations {
                             readonly google_map: string;
                             /** @description Directions from School */
                             readonly google_directions_from_school: string;
+                            /** @description Campus */
+                            campus_id: number;
+                            /** @description Campus Description */
+                            readonly campus_description: string;
                             /** @description Event Status */
                             event_status_id: number;
                             /** @description Event Status Description */
@@ -29569,8 +34108,8 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
-                            fields: ("event_type_id" | "school_level_id" | "game_type_id" | "home_away_id" | "transportation_id" | "event_status_id" | "game_outcome_id" | "placement_id" | "daily_attendance_status" | "class_attendance_status" | "attendance_taken")[];
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
+                            fields: ("event_type_id" | "school_level_id" | "game_type_id" | "home_away_id" | "transportation_id" | "campus_id" | "event_status_id" | "game_outcome_id" | "placement_id" | "daily_attendance_status" | "class_attendance_status" | "attendance_taken")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
                                 id: string;
@@ -29702,6 +34241,10 @@ export interface operations {
                         readonly google_map?: string;
                         /** @description Directions from School */
                         readonly google_directions_from_school?: string;
+                        /** @description Campus */
+                        campus_id?: number;
+                        /** @description Campus Description */
+                        readonly campus_description?: string;
                         /** @description Event Status */
                         event_status_id?: number;
                         /** @description Event Status Description */
@@ -29860,7 +34403,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: "placement"[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -29946,7 +34489,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: "placement"[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -30047,7 +34590,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("game_outcome_id" | "placement_id")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -30250,7 +34793,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("attendance_status" | "event_type")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -30452,7 +34995,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("attendance_status" | "event_type")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -30594,6 +35137,3100 @@ export interface operations {
                          * @description Last Modified Date
                          */
                         readonly last_modified_date?: string;
+                    };
+                };
+            };
+        };
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    /** @description API Revision */
+                    "X-API-Revision": string;
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+        };
+    };
+    list_exams_awarding_bodies: {
+        parameters: {
+            query?: {
+                /** @description Awarding Body ID */
+                code?: string;
+                /** @description Description */
+                description?: string;
+                /** @description Country */
+                country?: number;
+                /** @description Awarding Body Group */
+                awarding_body_group?: number;
+                /** @description Obsolete? */
+                is_obsolete?: boolean;
+                /** @description Notes */
+                notes?: string;
+            };
+            header?: {
+                /** @description API Revision */
+                "X-API-Revision"?: components["parameters"]["api_revision"];
+                /** @description Page number */
+                "X-Page-Number"?: components["parameters"]["page_number"];
+                /** @description Number of records per page (for collection endpoints) */
+                "X-Page-Size"?: components["parameters"]["page_size"];
+                /** @description Include Value Lists in response */
+                "X-API-Value-Lists"?: components["parameters"]["value_lists"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description API Revision */
+                    "X-API-Revision": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            /** @description Internal Awarding Body ID */
+                            readonly id: number;
+                            /** @description Awarding Body ID */
+                            code: string;
+                            /** @description Description */
+                            description: string;
+                            /** @description Country */
+                            country: number;
+                            /** @description Awarding Body Group */
+                            awarding_body_group: number;
+                            /** @description Obsolete? */
+                            is_obsolete: boolean;
+                            /** @description Notes */
+                            notes: string;
+                        }[];
+                        /** @description Present only with header `X-API-Value-Lists = include` */
+                        readonly value_lists?: {
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
+                            fields: ("country" | "awarding_body_group")[];
+                            /** @description An array of value list items whose `id` field matches the value in the response data */
+                            items: {
+                                id: string;
+                                description: string;
+                                category?: number;
+                                sort_key: number;
+                                obsolete?: boolean;
+                            }[];
+                            /** @description An array of "category" objects, which allow you to partition the value list items according to their category field */
+                            categories: {
+                                id: number;
+                                description: string;
+                                sort_key: number;
+                            }[];
+                        }[];
+                    };
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+        };
+    };
+    create_exams_awarding_bodies: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description API Revision */
+                "X-API-Revision"?: components["parameters"]["api_revision"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": {
+                    data: {
+                        /** @description Internal Awarding Body ID */
+                        readonly id?: number;
+                        /** @description Awarding Body ID */
+                        code?: string;
+                        /** @description Description */
+                        description: string;
+                        /** @description Country */
+                        country?: number;
+                        /** @description Awarding Body Group */
+                        awarding_body_group?: number;
+                        /** @description Obsolete? */
+                        is_obsolete?: boolean;
+                        /** @description Notes */
+                        notes?: string;
+                    };
+                };
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    /** @description API Revision */
+                    "X-API-Revision": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["post"];
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+        };
+    };
+    read_exams_awarding_bodies: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description API Revision */
+                "X-API-Revision"?: components["parameters"]["api_revision"];
+                /** @description Include Value Lists in response */
+                "X-API-Value-Lists"?: components["parameters"]["value_lists"];
+            };
+            path: {
+                /** @description Internal Awarding Body ID */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description API Revision */
+                    "X-API-Revision": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            /** @description Internal Awarding Body ID */
+                            readonly id: number;
+                            /** @description Awarding Body ID */
+                            code: string;
+                            /** @description Description */
+                            description: string;
+                            /** @description Country */
+                            country: number;
+                            /** @description Awarding Body Group */
+                            awarding_body_group: number;
+                            /** @description Obsolete? */
+                            is_obsolete: boolean;
+                            /** @description Notes */
+                            notes: string;
+                        };
+                        /** @description Present only with header `X-API-Value-Lists = include` */
+                        readonly value_lists?: {
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
+                            fields: ("country" | "awarding_body_group")[];
+                            /** @description An array of value list items whose `id` field matches the value in the response data */
+                            items: {
+                                id: string;
+                                description: string;
+                                category?: number;
+                                sort_key: number;
+                                obsolete?: boolean;
+                            }[];
+                            /** @description An array of "category" objects, which allow you to partition the value list items according to their category field */
+                            categories: {
+                                id: number;
+                                description: string;
+                                sort_key: number;
+                            }[];
+                        }[];
+                    };
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+        };
+    };
+    update_exams_awarding_bodies: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description API Revision */
+                "X-API-Revision"?: components["parameters"]["api_revision"];
+            };
+            path: {
+                /** @description Internal Awarding Body ID */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": {
+                    data: {
+                        /** @description Internal Awarding Body ID */
+                        readonly id?: number;
+                        /** @description Awarding Body ID */
+                        code?: string;
+                        /** @description Description */
+                        description?: string;
+                        /** @description Country */
+                        country?: number;
+                        /** @description Awarding Body Group */
+                        awarding_body_group?: number;
+                        /** @description Obsolete? */
+                        is_obsolete?: boolean;
+                        /** @description Notes */
+                        notes?: string;
+                    };
+                };
+            };
+        };
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    /** @description API Revision */
+                    "X-API-Revision": string;
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+        };
+    };
+    list_exams_candidates: {
+        parameters: {
+            query?: {
+                /** @description Description */
+                description?: string;
+                /** @description Preferred Name */
+                preferred_name?: string;
+                /** @description Middle Name */
+                middle_name?: string;
+                /** @description Person ID */
+                person_id?: number;
+                /** @description First Name */
+                first_name?: string;
+                /** @description Last Name */
+                last_name?: string;
+                /** @description Person */
+                person?: string;
+                /** @description Has Access Arrangements? */
+                has_access_arrangements?: boolean;
+                /** @description Exam Season ID */
+                exam_season_id?: number;
+                /** @description Exam Season */
+                exam_season?: string;
+                /** @description School Year */
+                school_year?: number;
+                /** @description Schedule Document */
+                schedule_document?: string;
+                /** @description Notes */
+                notes?: string;
+                /** @description Role */
+                role?: number;
+                /**
+                 * @description Posted?
+                 *
+                 *     Indicates that the data for this record are locked and cannot be changed.
+                 */
+                season_posted?: boolean;
+                /** @description Start Date */
+                on_or_after_start_date?: string;
+                /** @description Start Date */
+                on_or_before_start_date?: string;
+                /** @description End Date */
+                on_or_after_end_date?: string;
+                /** @description End Date */
+                on_or_before_end_date?: string;
+            };
+            header?: {
+                /** @description API Revision */
+                "X-API-Revision"?: components["parameters"]["api_revision"];
+                /** @description Page number */
+                "X-Page-Number"?: components["parameters"]["page_number"];
+                /** @description Number of records per page (for collection endpoints) */
+                "X-Page-Size"?: components["parameters"]["page_size"];
+                /** @description Include Value Lists in response */
+                "X-API-Value-Lists"?: components["parameters"]["value_lists"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description API Revision */
+                    "X-API-Revision": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            /** @description Exam Candidacy ID */
+                            readonly id: number;
+                            /** @description Description */
+                            readonly description: string;
+                            /** @description Preferred Name */
+                            readonly preferred_name: string;
+                            /** @description Middle Name */
+                            readonly middle_name: string;
+                            /** @description Person ID */
+                            person_id: number;
+                            /** @description First Name */
+                            readonly first_name: string;
+                            /** @description Last Name */
+                            readonly last_name: string;
+                            /** @description Person */
+                            readonly person: string;
+                            /** @description Has Access Arrangements? */
+                            readonly has_access_arrangements: boolean;
+                            /** @description Exam Season ID */
+                            exam_season_id: number;
+                            /** @description Exam Season */
+                            readonly exam_season: string;
+                            /** @description School Year */
+                            readonly school_year: number;
+                            /** @description Schedule Document */
+                            readonly schedule_document: string;
+                            /** @description Notes */
+                            notes: string;
+                        }[];
+                        /** @description Present only with header `X-API-Value-Lists = include` */
+                        readonly value_lists?: {
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
+                            fields: ("school_year" | "role")[];
+                            /** @description An array of value list items whose `id` field matches the value in the response data */
+                            items: {
+                                id: string;
+                                description: string;
+                                category?: number;
+                                sort_key: number;
+                                obsolete?: boolean;
+                            }[];
+                            /** @description An array of "category" objects, which allow you to partition the value list items according to their category field */
+                            categories: {
+                                id: number;
+                                description: string;
+                                sort_key: number;
+                            }[];
+                        }[];
+                    };
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+        };
+    };
+    read_exams_candidates: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description API Revision */
+                "X-API-Revision"?: components["parameters"]["api_revision"];
+                /** @description Include Value Lists in response */
+                "X-API-Value-Lists"?: components["parameters"]["value_lists"];
+            };
+            path: {
+                /** @description Exam Candidacy ID */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description API Revision */
+                    "X-API-Revision": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            /** @description Exam Candidacy ID */
+                            readonly id: number;
+                            /** @description Description */
+                            readonly description: string;
+                            /** @description Preferred Name */
+                            readonly preferred_name: string;
+                            /** @description Middle Name */
+                            readonly middle_name: string;
+                            /** @description Person ID */
+                            person_id: number;
+                            /** @description First Name */
+                            readonly first_name: string;
+                            /** @description Last Name */
+                            readonly last_name: string;
+                            /** @description Person */
+                            readonly person: string;
+                            /** @description Has Access Arrangements? */
+                            readonly has_access_arrangements: boolean;
+                            /** @description Exam Season ID */
+                            exam_season_id: number;
+                            /** @description Exam Season */
+                            readonly exam_season: string;
+                            /** @description School Year */
+                            readonly school_year: number;
+                            /** @description Schedule Document */
+                            readonly schedule_document: string;
+                            /** @description Notes */
+                            notes: string;
+                        };
+                        /** @description Present only with header `X-API-Value-Lists = include` */
+                        readonly value_lists?: {
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
+                            fields: ("school_year" | "role")[];
+                            /** @description An array of value list items whose `id` field matches the value in the response data */
+                            items: {
+                                id: string;
+                                description: string;
+                                category?: number;
+                                sort_key: number;
+                                obsolete?: boolean;
+                            }[];
+                            /** @description An array of "category" objects, which allow you to partition the value list items according to their category field */
+                            categories: {
+                                id: number;
+                                description: string;
+                                sort_key: number;
+                            }[];
+                        }[];
+                    };
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+        };
+    };
+    update_exams_candidates: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description API Revision */
+                "X-API-Revision"?: components["parameters"]["api_revision"];
+            };
+            path: {
+                /** @description Exam Candidacy ID */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": {
+                    data: {
+                        /** @description Exam Candidacy ID */
+                        readonly id?: number;
+                        /** @description Description */
+                        readonly description?: string;
+                        /** @description Preferred Name */
+                        readonly preferred_name?: string;
+                        /** @description Middle Name */
+                        readonly middle_name?: string;
+                        /** @description Person ID */
+                        person_id?: number;
+                        /** @description First Name */
+                        readonly first_name?: string;
+                        /** @description Last Name */
+                        readonly last_name?: string;
+                        /** @description Person */
+                        readonly person?: string;
+                        /** @description Has Access Arrangements? */
+                        readonly has_access_arrangements?: boolean;
+                        /** @description Exam Season ID */
+                        exam_season_id?: number;
+                        /** @description Exam Season */
+                        readonly exam_season?: string;
+                        /** @description School Year */
+                        readonly school_year?: number;
+                        /** @description Schedule Document */
+                        readonly schedule_document?: string;
+                        /** @description Notes */
+                        notes?: string;
+                    };
+                };
+            };
+        };
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    /** @description API Revision */
+                    "X-API-Revision": string;
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+        };
+    };
+    list_exams_entries: {
+        parameters: {
+            query?: {
+                /** @description School Year */
+                school_year?: number;
+                /** @description Exam Season ID */
+                exam_season_id?: number;
+                /** @description Description */
+                exam_season?: string;
+                /** @description Internal Awarding Body ID */
+                awarding_body_id?: number;
+                /** @description Awarding Body ID */
+                awarding_body_code?: string;
+                /** @description Awarding Body */
+                awarding_body?: string;
+                /** @description Qualification ID */
+                qualification_id?: number;
+                /** @description Qualification */
+                qualification?: string;
+                /** @description Exam Candidacy ID */
+                exam_candidacy_id?: number;
+                /** @description First Name */
+                first_name?: string;
+                /** @description Preferred Name */
+                preferred_name?: string;
+                /** @description Middle Name */
+                middle_name?: string;
+                /** @description Last Name */
+                last_name?: string;
+                /** @description Date Withdrawn */
+                date_withdrawn?: string;
+                /** @description Fee Required? */
+                fee_required?: boolean;
+                /** @description Fee Paid? */
+                fee_paid?: boolean;
+                /** @description Fee Amount */
+                fee_amount?: number;
+                /** @description Fee Override */
+                fee_override?: number;
+                /** @description Grade */
+                grade?: string;
+                /** @description Mark Equivalent */
+                mark_equivalent?: string;
+                /** @description Notes */
+                notes?: string;
+                /** @description Update Date */
+                update_date?: string;
+                /** @description Date Withdrawn */
+                on_or_after_date_withdrawn?: string;
+                /** @description Update Date */
+                on_or_after_update_date?: string;
+                /** @description Date Withdrawn */
+                on_or_before_date_withdrawn?: string;
+                /** @description Update Date */
+                on_or_before_update_date?: string;
+                /** @description Role */
+                role?: number;
+                /**
+                 * @description Posted?
+                 *
+                 *     Indicates that the data for this record are locked and cannot be changed.
+                 */
+                season_posted?: boolean;
+            };
+            header?: {
+                /** @description API Revision */
+                "X-API-Revision"?: components["parameters"]["api_revision"];
+                /** @description Page number */
+                "X-Page-Number"?: components["parameters"]["page_number"];
+                /** @description Number of records per page (for collection endpoints) */
+                "X-Page-Size"?: components["parameters"]["page_size"];
+                /** @description Include Value Lists in response */
+                "X-API-Value-Lists"?: components["parameters"]["value_lists"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description API Revision */
+                    "X-API-Revision": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            /** @description Exam Entry ID */
+                            readonly id: number;
+                            /** @description School Year */
+                            readonly school_year: number;
+                            /** @description Exam Season ID */
+                            readonly exam_season_id: number;
+                            /** @description Description */
+                            readonly exam_season: string;
+                            /** @description Internal Awarding Body ID */
+                            readonly awarding_body_id: number;
+                            /** @description Awarding Body ID */
+                            readonly awarding_body_code: string;
+                            /** @description Awarding Body */
+                            readonly awarding_body: string;
+                            /** @description Qualification ID */
+                            qualification_id: number;
+                            /** @description Qualification */
+                            readonly qualification: string;
+                            /** @description Exam Candidacy ID */
+                            exam_candidacy_id: number;
+                            /** @description Exam Candidacy */
+                            readonly exam_candidacy: string;
+                            /** @description First Name */
+                            readonly first_name: string;
+                            /** @description Preferred Name */
+                            readonly preferred_name: string;
+                            /** @description Middle Name */
+                            readonly middle_name: string;
+                            /** @description Last Name */
+                            readonly last_name: string;
+                            /**
+                             * Format: date
+                             * @description Date Withdrawn
+                             */
+                            date_withdrawn: string;
+                            /** @description Fee Required? */
+                            readonly fee_required: boolean;
+                            /** @description Fee Paid? */
+                            fee_paid: boolean;
+                            /** @description Fee Amount */
+                            readonly fee_amount: number;
+                            /** @description Fee Override */
+                            fee_override: number;
+                            /** @description Grade */
+                            grade: string;
+                            /** @description Mark Equivalent */
+                            mark_equivalent: string;
+                            /** @description Notes */
+                            notes: string;
+                            /**
+                             * Format: date
+                             * @description Update Date
+                             */
+                            readonly update_date: string;
+                        }[];
+                        /** @description Present only with header `X-API-Value-Lists = include` */
+                        readonly value_lists?: {
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
+                            fields: ("school_year" | "role")[];
+                            /** @description An array of value list items whose `id` field matches the value in the response data */
+                            items: {
+                                id: string;
+                                description: string;
+                                category?: number;
+                                sort_key: number;
+                                obsolete?: boolean;
+                            }[];
+                            /** @description An array of "category" objects, which allow you to partition the value list items according to their category field */
+                            categories: {
+                                id: number;
+                                description: string;
+                                sort_key: number;
+                            }[];
+                        }[];
+                    };
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+        };
+    };
+    read_exams_entries: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description API Revision */
+                "X-API-Revision"?: components["parameters"]["api_revision"];
+                /** @description Include Value Lists in response */
+                "X-API-Value-Lists"?: components["parameters"]["value_lists"];
+            };
+            path: {
+                /** @description Exam Entry ID */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description API Revision */
+                    "X-API-Revision": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            /** @description Exam Entry ID */
+                            readonly id: number;
+                            /** @description School Year */
+                            readonly school_year: number;
+                            /** @description Exam Season ID */
+                            readonly exam_season_id: number;
+                            /** @description Description */
+                            readonly exam_season: string;
+                            /** @description Internal Awarding Body ID */
+                            readonly awarding_body_id: number;
+                            /** @description Awarding Body ID */
+                            readonly awarding_body_code: string;
+                            /** @description Awarding Body */
+                            readonly awarding_body: string;
+                            /** @description Qualification ID */
+                            qualification_id: number;
+                            /** @description Qualification */
+                            readonly qualification: string;
+                            /** @description Exam Candidacy ID */
+                            exam_candidacy_id: number;
+                            /** @description Exam Candidacy */
+                            readonly exam_candidacy: string;
+                            /** @description First Name */
+                            readonly first_name: string;
+                            /** @description Preferred Name */
+                            readonly preferred_name: string;
+                            /** @description Middle Name */
+                            readonly middle_name: string;
+                            /** @description Last Name */
+                            readonly last_name: string;
+                            /**
+                             * Format: date
+                             * @description Date Withdrawn
+                             */
+                            date_withdrawn: string;
+                            /** @description Fee Required? */
+                            readonly fee_required: boolean;
+                            /** @description Fee Paid? */
+                            fee_paid: boolean;
+                            /** @description Fee Amount */
+                            readonly fee_amount: number;
+                            /** @description Fee Override */
+                            fee_override: number;
+                            /** @description Grade */
+                            grade: string;
+                            /** @description Mark Equivalent */
+                            mark_equivalent: string;
+                            /** @description Notes */
+                            notes: string;
+                            /**
+                             * Format: date
+                             * @description Update Date
+                             */
+                            readonly update_date: string;
+                        };
+                        /** @description Present only with header `X-API-Value-Lists = include` */
+                        readonly value_lists?: {
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
+                            fields: ("school_year" | "role")[];
+                            /** @description An array of value list items whose `id` field matches the value in the response data */
+                            items: {
+                                id: string;
+                                description: string;
+                                category?: number;
+                                sort_key: number;
+                                obsolete?: boolean;
+                            }[];
+                            /** @description An array of "category" objects, which allow you to partition the value list items according to their category field */
+                            categories: {
+                                id: number;
+                                description: string;
+                                sort_key: number;
+                            }[];
+                        }[];
+                    };
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+        };
+    };
+    update_exams_entries: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description API Revision */
+                "X-API-Revision"?: components["parameters"]["api_revision"];
+            };
+            path: {
+                /** @description Exam Entry ID */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": {
+                    data: {
+                        /** @description Exam Entry ID */
+                        readonly id?: number;
+                        /** @description School Year */
+                        readonly school_year?: number;
+                        /** @description Exam Season ID */
+                        readonly exam_season_id?: number;
+                        /** @description Description */
+                        readonly exam_season?: string;
+                        /** @description Internal Awarding Body ID */
+                        readonly awarding_body_id?: number;
+                        /** @description Awarding Body ID */
+                        readonly awarding_body_code?: string;
+                        /** @description Awarding Body */
+                        readonly awarding_body?: string;
+                        /** @description Qualification ID */
+                        qualification_id?: number;
+                        /** @description Qualification */
+                        readonly qualification?: string;
+                        /** @description Exam Candidacy ID */
+                        exam_candidacy_id?: number;
+                        /** @description Exam Candidacy */
+                        readonly exam_candidacy?: string;
+                        /** @description First Name */
+                        readonly first_name?: string;
+                        /** @description Preferred Name */
+                        readonly preferred_name?: string;
+                        /** @description Middle Name */
+                        readonly middle_name?: string;
+                        /** @description Last Name */
+                        readonly last_name?: string;
+                        /**
+                         * Format: date
+                         * @description Date Withdrawn
+                         */
+                        date_withdrawn?: string;
+                        /** @description Fee Required? */
+                        readonly fee_required?: boolean;
+                        /** @description Fee Paid? */
+                        fee_paid?: boolean;
+                        /** @description Fee Amount */
+                        readonly fee_amount?: number;
+                        /** @description Fee Override */
+                        fee_override?: number;
+                        /** @description Grade */
+                        grade?: string;
+                        /** @description Mark Equivalent */
+                        mark_equivalent?: string;
+                        /** @description Notes */
+                        notes?: string;
+                        /**
+                         * Format: date
+                         * @description Update Date
+                         */
+                        readonly update_date?: string;
+                    };
+                };
+            };
+        };
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    /** @description API Revision */
+                    "X-API-Revision": string;
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+        };
+    };
+    list_exams_incidents: {
+        parameters: {
+            query?: {
+                /** @description Date */
+                incident_date?: string;
+                /** @description Incident Time */
+                incident_time?: string;
+                /** @description Description */
+                description?: string;
+                /** @description Notes */
+                notes?: string;
+                /** @description Input User */
+                reporter?: string;
+                /** @description Exam Session */
+                session_id?: number;
+                /** @description Description */
+                session_description?: string;
+                /** @description Start Time */
+                session_start_time?: string;
+                /** @description End Time */
+                session_end_time?: string;
+                /** @description Room ID */
+                room_id?: number;
+                /** @description Has Proctor Assigned? */
+                has_proctor_assigned?: boolean;
+                /** @description Date */
+                on_or_after_incident_date?: string;
+                /** @description Date */
+                on_or_before_incident_date?: string;
+                /** @description Incident Time */
+                on_or_after_incident_time?: string;
+                /** @description Incident Time */
+                on_or_before_incident_time?: string;
+            };
+            header?: {
+                /** @description API Revision */
+                "X-API-Revision"?: components["parameters"]["api_revision"];
+                /** @description Page number */
+                "X-Page-Number"?: components["parameters"]["page_number"];
+                /** @description Number of records per page (for collection endpoints) */
+                "X-Page-Size"?: components["parameters"]["page_size"];
+                /** @description Include Value Lists in response */
+                "X-API-Value-Lists"?: components["parameters"]["value_lists"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description API Revision */
+                    "X-API-Revision": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            /** @description Exam Incident ID */
+                            readonly id: number;
+                            /**
+                             * Format: date
+                             * @description Date
+                             */
+                            readonly incident_date: string;
+                            /**
+                             * Format: time-local
+                             * @description Incident Time
+                             */
+                            incident_time: string;
+                            /** @description Description */
+                            description: string;
+                            /** @description Notes */
+                            notes: string;
+                            /** @description Input User */
+                            reporter: string;
+                            /** @description Exam Session */
+                            session_id: number;
+                            /** @description Description */
+                            readonly session_description: string;
+                            /**
+                             * Format: time-local
+                             * @description Start Time
+                             */
+                            readonly session_start_time: string;
+                            /**
+                             * Format: time-local
+                             * @description End Time
+                             */
+                            readonly session_end_time: string;
+                            /** @description Room ID */
+                            readonly room_id: number;
+                            /** @description Has Proctor Assigned? */
+                            readonly has_proctor_assigned: boolean;
+                        }[];
+                        /** @description Present only with header `X-API-Value-Lists = include` */
+                        readonly value_lists?: Record<string, never>[];
+                    };
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+        };
+    };
+    create_exams_incidents: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description API Revision */
+                "X-API-Revision"?: components["parameters"]["api_revision"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": {
+                    data: {
+                        /** @description Exam Incident ID */
+                        readonly id?: number;
+                        /**
+                         * Format: date
+                         * @description Date
+                         */
+                        readonly incident_date?: string;
+                        /**
+                         * Format: time-local
+                         * @description Incident Time
+                         */
+                        incident_time?: string;
+                        /** @description Description */
+                        description: string;
+                        /** @description Notes */
+                        notes?: string;
+                        /** @description Input User */
+                        reporter?: string;
+                        /** @description Exam Session */
+                        session_id?: number;
+                        /** @description Description */
+                        readonly session_description?: string;
+                        /**
+                         * Format: time-local
+                         * @description Start Time
+                         */
+                        readonly session_start_time?: string;
+                        /**
+                         * Format: time-local
+                         * @description End Time
+                         */
+                        readonly session_end_time?: string;
+                        /** @description Room ID */
+                        readonly room_id?: number;
+                        /** @description Has Proctor Assigned? */
+                        readonly has_proctor_assigned?: boolean;
+                    };
+                };
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    /** @description API Revision */
+                    "X-API-Revision": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["post"];
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+        };
+    };
+    read_exams_incidents: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description API Revision */
+                "X-API-Revision"?: components["parameters"]["api_revision"];
+                /** @description Include Value Lists in response */
+                "X-API-Value-Lists"?: components["parameters"]["value_lists"];
+            };
+            path: {
+                /** @description Exam Incident ID */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description API Revision */
+                    "X-API-Revision": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            /** @description Exam Incident ID */
+                            readonly id: number;
+                            /**
+                             * Format: date
+                             * @description Date
+                             */
+                            readonly incident_date: string;
+                            /**
+                             * Format: time-local
+                             * @description Incident Time
+                             */
+                            incident_time: string;
+                            /** @description Description */
+                            description: string;
+                            /** @description Notes */
+                            notes: string;
+                            /** @description Input User */
+                            reporter: string;
+                            /** @description Exam Session */
+                            session_id: number;
+                            /** @description Description */
+                            readonly session_description: string;
+                            /**
+                             * Format: time-local
+                             * @description Start Time
+                             */
+                            readonly session_start_time: string;
+                            /**
+                             * Format: time-local
+                             * @description End Time
+                             */
+                            readonly session_end_time: string;
+                            /** @description Room ID */
+                            readonly room_id: number;
+                            /** @description Has Proctor Assigned? */
+                            readonly has_proctor_assigned: boolean;
+                        };
+                        /** @description Present only with header `X-API-Value-Lists = include` */
+                        readonly value_lists?: Record<string, never>[];
+                    };
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+        };
+    };
+    update_exams_incidents: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description API Revision */
+                "X-API-Revision"?: components["parameters"]["api_revision"];
+            };
+            path: {
+                /** @description Exam Incident ID */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": {
+                    data: {
+                        /** @description Exam Incident ID */
+                        readonly id?: number;
+                        /**
+                         * Format: date
+                         * @description Date
+                         */
+                        readonly incident_date?: string;
+                        /**
+                         * Format: time-local
+                         * @description Incident Time
+                         */
+                        incident_time?: string;
+                        /** @description Description */
+                        description?: string;
+                        /** @description Notes */
+                        notes?: string;
+                        /** @description Input User */
+                        reporter?: string;
+                        /** @description Exam Session */
+                        session_id?: number;
+                        /** @description Description */
+                        readonly session_description?: string;
+                        /**
+                         * Format: time-local
+                         * @description Start Time
+                         */
+                        readonly session_start_time?: string;
+                        /**
+                         * Format: time-local
+                         * @description End Time
+                         */
+                        readonly session_end_time?: string;
+                        /** @description Room ID */
+                        readonly room_id?: number;
+                        /** @description Has Proctor Assigned? */
+                        readonly has_proctor_assigned?: boolean;
+                    };
+                };
+            };
+        };
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    /** @description API Revision */
+                    "X-API-Revision": string;
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+        };
+    };
+    list_exams_qualification_components: {
+        parameters: {
+            query?: {
+                /** @description Qualification ID */
+                qualification_id?: number;
+                /** @description Description */
+                qualification?: string;
+                /** @description Awarding Body */
+                awarding_body?: string;
+                /** @description Primary ID */
+                qualification_primary_code?: string;
+                /** @description Secondary ID */
+                qualification_secondary_code?: string;
+                /** @description Tertiary ID */
+                qualification_tertiary_code?: string;
+                /** @description Description */
+                description?: string;
+                /**
+                 * @description Code
+                 *
+                 *     UK-based schools should enter the Component Code as provided by the relevant Exam Board&#39;s basedata.
+                 *
+                 *
+                 *
+                 *     Otherwise, this can be used as an Abbreviation field.
+                 */
+                code?: string;
+                /** @description Graded By */
+                graded_by?: number;
+                /** @description Notes */
+                notes?: string;
+            };
+            header?: {
+                /** @description API Revision */
+                "X-API-Revision"?: components["parameters"]["api_revision"];
+                /** @description Page number */
+                "X-Page-Number"?: components["parameters"]["page_number"];
+                /** @description Number of records per page (for collection endpoints) */
+                "X-Page-Size"?: components["parameters"]["page_size"];
+                /** @description Include Value Lists in response */
+                "X-API-Value-Lists"?: components["parameters"]["value_lists"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description API Revision */
+                    "X-API-Revision": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            /** @description Qualification Component ID */
+                            readonly id: number;
+                            /** @description Qualification ID */
+                            qualification_id: number;
+                            /** @description Description */
+                            readonly qualification: string;
+                            /** @description Awarding Body */
+                            readonly awarding_body: string;
+                            /** @description Primary ID */
+                            readonly qualification_primary_code: string;
+                            /** @description Secondary ID */
+                            readonly qualification_secondary_code: string;
+                            /** @description Tertiary ID */
+                            readonly qualification_tertiary_code: string;
+                            /** @description Description */
+                            description: string;
+                            /**
+                             * @description Code
+                             *
+                             *     UK-based schools should enter the Component Code as provided by the relevant Exam Board&#39;s basedata.
+                             *
+                             *
+                             *
+                             *     Otherwise, this can be used as an Abbreviation field.
+                             */
+                            code: string;
+                            /** @description Graded By */
+                            graded_by: number;
+                            /** @description Notes */
+                            notes: string;
+                        }[];
+                        /** @description Present only with header `X-API-Value-Lists = include` */
+                        readonly value_lists?: {
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
+                            fields: "graded_by"[];
+                            /** @description An array of value list items whose `id` field matches the value in the response data */
+                            items: {
+                                id: string;
+                                description: string;
+                                category?: number;
+                                sort_key: number;
+                                obsolete?: boolean;
+                            }[];
+                            /** @description An array of "category" objects, which allow you to partition the value list items according to their category field */
+                            categories: {
+                                id: number;
+                                description: string;
+                                sort_key: number;
+                            }[];
+                        }[];
+                    };
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+        };
+    };
+    create_exams_qualification_components: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description API Revision */
+                "X-API-Revision"?: components["parameters"]["api_revision"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": {
+                    data: {
+                        /** @description Qualification Component ID */
+                        readonly id?: number;
+                        /** @description Qualification ID */
+                        qualification_id: number;
+                        /** @description Description */
+                        readonly qualification?: string;
+                        /** @description Awarding Body */
+                        readonly awarding_body?: string;
+                        /** @description Primary ID */
+                        readonly qualification_primary_code?: string;
+                        /** @description Secondary ID */
+                        readonly qualification_secondary_code?: string;
+                        /** @description Tertiary ID */
+                        readonly qualification_tertiary_code?: string;
+                        /** @description Description */
+                        description: string;
+                        /**
+                         * @description Code
+                         *
+                         *     UK-based schools should enter the Component Code as provided by the relevant Exam Board&#39;s basedata.
+                         *
+                         *
+                         *
+                         *     Otherwise, this can be used as an Abbreviation field.
+                         */
+                        code?: string;
+                        /** @description Graded By */
+                        graded_by?: number;
+                        /** @description Notes */
+                        notes?: string;
+                    };
+                };
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    /** @description API Revision */
+                    "X-API-Revision": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["post"];
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+        };
+    };
+    read_exams_qualification_components: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description API Revision */
+                "X-API-Revision"?: components["parameters"]["api_revision"];
+                /** @description Include Value Lists in response */
+                "X-API-Value-Lists"?: components["parameters"]["value_lists"];
+            };
+            path: {
+                /** @description Qualification Component ID */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description API Revision */
+                    "X-API-Revision": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            /** @description Qualification Component ID */
+                            readonly id: number;
+                            /** @description Qualification ID */
+                            qualification_id: number;
+                            /** @description Description */
+                            readonly qualification: string;
+                            /** @description Awarding Body */
+                            readonly awarding_body: string;
+                            /** @description Primary ID */
+                            readonly qualification_primary_code: string;
+                            /** @description Secondary ID */
+                            readonly qualification_secondary_code: string;
+                            /** @description Tertiary ID */
+                            readonly qualification_tertiary_code: string;
+                            /** @description Description */
+                            description: string;
+                            /**
+                             * @description Code
+                             *
+                             *     UK-based schools should enter the Component Code as provided by the relevant Exam Board&#39;s basedata.
+                             *
+                             *
+                             *
+                             *     Otherwise, this can be used as an Abbreviation field.
+                             */
+                            code: string;
+                            /** @description Graded By */
+                            graded_by: number;
+                            /** @description Notes */
+                            notes: string;
+                        };
+                        /** @description Present only with header `X-API-Value-Lists = include` */
+                        readonly value_lists?: {
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
+                            fields: "graded_by"[];
+                            /** @description An array of value list items whose `id` field matches the value in the response data */
+                            items: {
+                                id: string;
+                                description: string;
+                                category?: number;
+                                sort_key: number;
+                                obsolete?: boolean;
+                            }[];
+                            /** @description An array of "category" objects, which allow you to partition the value list items according to their category field */
+                            categories: {
+                                id: number;
+                                description: string;
+                                sort_key: number;
+                            }[];
+                        }[];
+                    };
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+        };
+    };
+    update_exams_qualification_components: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description API Revision */
+                "X-API-Revision"?: components["parameters"]["api_revision"];
+            };
+            path: {
+                /** @description Qualification Component ID */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": {
+                    data: {
+                        /** @description Qualification Component ID */
+                        readonly id?: number;
+                        /** @description Qualification ID */
+                        qualification_id?: number;
+                        /** @description Description */
+                        readonly qualification?: string;
+                        /** @description Awarding Body */
+                        readonly awarding_body?: string;
+                        /** @description Primary ID */
+                        readonly qualification_primary_code?: string;
+                        /** @description Secondary ID */
+                        readonly qualification_secondary_code?: string;
+                        /** @description Tertiary ID */
+                        readonly qualification_tertiary_code?: string;
+                        /** @description Description */
+                        description?: string;
+                        /**
+                         * @description Code
+                         *
+                         *     UK-based schools should enter the Component Code as provided by the relevant Exam Board&#39;s basedata.
+                         *
+                         *
+                         *
+                         *     Otherwise, this can be used as an Abbreviation field.
+                         */
+                        code?: string;
+                        /** @description Graded By */
+                        graded_by?: number;
+                        /** @description Notes */
+                        notes?: string;
+                    };
+                };
+            };
+        };
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    /** @description API Revision */
+                    "X-API-Revision": string;
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+        };
+    };
+    list_exams_qualifications: {
+        parameters: {
+            query?: {
+                /** @description Internal Awarding Body ID */
+                awarding_body_id?: number;
+                /** @description Awarding Body ID */
+                awarding_body_code?: string;
+                /** @description Description */
+                awarding_body?: string;
+                /** @description Country */
+                awarding_body_country?: number;
+                /** @description Description */
+                description?: string;
+                /** @description Primary ID */
+                primary_code?: string;
+                /** @description Secondary ID */
+                secondary_code?: string;
+                /** @description Tertiary ID */
+                tertiary_code?: string;
+                /** @description Qualification Type */
+                level?: number;
+                /**
+                 * @description Approval Status
+                 *
+                 *     Indicates that the Awarding Body has approved your school to offer this Qualification.
+                 */
+                approval_status?: number;
+                /** @description Notes */
+                notes?: string;
+                /** @description Obsolete? */
+                is_obsolete?: boolean;
+            };
+            header?: {
+                /** @description API Revision */
+                "X-API-Revision"?: components["parameters"]["api_revision"];
+                /** @description Page number */
+                "X-Page-Number"?: components["parameters"]["page_number"];
+                /** @description Number of records per page (for collection endpoints) */
+                "X-Page-Size"?: components["parameters"]["page_size"];
+                /** @description Include Value Lists in response */
+                "X-API-Value-Lists"?: components["parameters"]["value_lists"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description API Revision */
+                    "X-API-Revision": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            /** @description Qualification ID */
+                            readonly id: number;
+                            /** @description Internal Awarding Body ID */
+                            readonly awarding_body_id: number;
+                            /** @description Awarding Body ID */
+                            awarding_body_code: string;
+                            /** @description Description */
+                            awarding_body: string;
+                            /** @description Country */
+                            awarding_body_country: number;
+                            /** @description Description */
+                            description: string;
+                            /** @description Primary ID */
+                            primary_code: string;
+                            /** @description Secondary ID */
+                            secondary_code: string;
+                            /** @description Tertiary ID */
+                            tertiary_code: string;
+                            /** @description Qualification Type */
+                            level: number;
+                            /** @description Edition */
+                            edition: string;
+                            /**
+                             * @description Edition Year
+                             *
+                             *     The which calendar year the Qualification was released in. Supported years: 2000 to 2100, or 0 for unspecified.
+                             */
+                            edition_year: number;
+                            /**
+                             * @description Approval Status
+                             *
+                             *     Indicates that the Awarding Body has approved your school to offer this Qualification.
+                             */
+                            approval_status: number;
+                            /** @description Notes */
+                            notes: string;
+                            /** @description Obsolete? */
+                            is_obsolete: boolean;
+                        }[];
+                        /** @description Present only with header `X-API-Value-Lists = include` */
+                        readonly value_lists?: {
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
+                            fields: ("awarding_body_country" | "level" | "approval_status")[];
+                            /** @description An array of value list items whose `id` field matches the value in the response data */
+                            items: {
+                                id: string;
+                                description: string;
+                                category?: number;
+                                sort_key: number;
+                                obsolete?: boolean;
+                            }[];
+                            /** @description An array of "category" objects, which allow you to partition the value list items according to their category field */
+                            categories: {
+                                id: number;
+                                description: string;
+                                sort_key: number;
+                            }[];
+                        }[];
+                    };
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+        };
+    };
+    create_exams_qualifications: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description API Revision */
+                "X-API-Revision"?: components["parameters"]["api_revision"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": {
+                    data: {
+                        /** @description Qualification ID */
+                        readonly id?: number;
+                        /** @description Description */
+                        description: string;
+                        /** @description Awarding Body ID */
+                        awarding_body_id?: number;
+                        /** @description Awarding Body */
+                        readonly awarding_body?: string;
+                        /** @description Awarding Body ID */
+                        readonly awarding_body_code?: string;
+                        /** @description Country */
+                        readonly awarding_body_country?: number;
+                        /** @description Primary ID */
+                        primary_code?: string;
+                        /** @description Secondary ID */
+                        secondary_code?: string;
+                        /** @description Tertiary ID */
+                        tertiary_code?: string;
+                        /** @description Qualification Type */
+                        level?: number;
+                        /** @description Edition */
+                        edition?: string;
+                        /**
+                         * @description Edition Year
+                         *
+                         *     The which calendar year the Qualification was released in. Supported years: 2000 to 2100, or 0 for unspecified.
+                         */
+                        edition_year?: number;
+                        /**
+                         * @description Approval Status
+                         *
+                         *     Indicates that the Awarding Body has approved your school to offer this Qualification.
+                         */
+                        approval_status?: number;
+                        /** @description Notes */
+                        notes?: string;
+                        /** @description Obsolete? */
+                        is_obsolete?: boolean;
+                    };
+                };
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    /** @description API Revision */
+                    "X-API-Revision": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["post"];
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+        };
+    };
+    read_exams_qualifications: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description API Revision */
+                "X-API-Revision"?: components["parameters"]["api_revision"];
+                /** @description Include Value Lists in response */
+                "X-API-Value-Lists"?: components["parameters"]["value_lists"];
+            };
+            path: {
+                /** @description Qualification ID */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description API Revision */
+                    "X-API-Revision": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            /** @description Qualification ID */
+                            readonly id: number;
+                            /** @description Description */
+                            description: string;
+                            /** @description Awarding Body ID */
+                            awarding_body_id: number;
+                            /** @description Awarding Body */
+                            readonly awarding_body: string;
+                            /** @description Awarding Body ID */
+                            readonly awarding_body_code: string;
+                            /** @description Country */
+                            readonly awarding_body_country: number;
+                            /** @description Primary ID */
+                            primary_code: string;
+                            /** @description Secondary ID */
+                            secondary_code: string;
+                            /** @description Tertiary ID */
+                            tertiary_code: string;
+                            /** @description Qualification Type */
+                            level: number;
+                            /** @description Edition */
+                            edition: string;
+                            /**
+                             * @description Edition Year
+                             *
+                             *     The which calendar year the Qualification was released in. Supported years: 2000 to 2100, or 0 for unspecified.
+                             */
+                            edition_year: number;
+                            /**
+                             * @description Approval Status
+                             *
+                             *     Indicates that the Awarding Body has approved your school to offer this Qualification.
+                             */
+                            approval_status: number;
+                            /** @description Notes */
+                            notes: string;
+                            /** @description Obsolete? */
+                            is_obsolete: boolean;
+                        };
+                        /** @description Present only with header `X-API-Value-Lists = include` */
+                        readonly value_lists?: {
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
+                            fields: ("awarding_body_country" | "level" | "approval_status")[];
+                            /** @description An array of value list items whose `id` field matches the value in the response data */
+                            items: {
+                                id: string;
+                                description: string;
+                                category?: number;
+                                sort_key: number;
+                                obsolete?: boolean;
+                            }[];
+                            /** @description An array of "category" objects, which allow you to partition the value list items according to their category field */
+                            categories: {
+                                id: number;
+                                description: string;
+                                sort_key: number;
+                            }[];
+                        }[];
+                    };
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+        };
+    };
+    update_exams_qualifications: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description API Revision */
+                "X-API-Revision"?: components["parameters"]["api_revision"];
+            };
+            path: {
+                /** @description Qualification ID */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": {
+                    data: {
+                        /** @description Qualification ID */
+                        readonly id?: number;
+                        /** @description Description */
+                        description?: string;
+                        /** @description Awarding Body ID */
+                        awarding_body_id?: number;
+                        /** @description Awarding Body */
+                        readonly awarding_body?: string;
+                        /** @description Awarding Body ID */
+                        readonly awarding_body_code?: string;
+                        /** @description Country */
+                        readonly awarding_body_country?: number;
+                        /** @description Primary ID */
+                        primary_code?: string;
+                        /** @description Secondary ID */
+                        secondary_code?: string;
+                        /** @description Tertiary ID */
+                        tertiary_code?: string;
+                        /** @description Qualification Type */
+                        level?: number;
+                        /** @description Edition */
+                        edition?: string;
+                        /**
+                         * @description Edition Year
+                         *
+                         *     The which calendar year the Qualification was released in. Supported years: 2000 to 2100, or 0 for unspecified.
+                         */
+                        edition_year?: number;
+                        /**
+                         * @description Approval Status
+                         *
+                         *     Indicates that the Awarding Body has approved your school to offer this Qualification.
+                         */
+                        approval_status?: number;
+                        /** @description Notes */
+                        notes?: string;
+                        /** @description Obsolete? */
+                        is_obsolete?: boolean;
+                    };
+                };
+            };
+        };
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    /** @description API Revision */
+                    "X-API-Revision": string;
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+        };
+    };
+    list_exams_seasons: {
+        parameters: {
+            query?: {
+                /** @description Description */
+                description?: string;
+                /** @description School Year */
+                school_year?: number;
+                /** @description Start Date */
+                start_date?: string;
+                /** @description End Date */
+                end_date?: string;
+                /**
+                 * @description Display in Portal?
+                 *
+                 *     Setting this to &quot;Yes&quot; will display information about this Exam Season to students and families. Exam information will always display in the faculty portal.
+                 */
+                display_in_portal?: boolean;
+                /** @description Notes */
+                notes?: string;
+                /**
+                 * @description Posted?
+                 *
+                 *     Indicates that the data for this record are locked and cannot be changed.
+                 */
+                posted?: boolean;
+                /** @description Start Date */
+                on_or_after_start_date?: string;
+                /** @description Start Date */
+                on_or_before_start_date?: string;
+                /** @description End Date */
+                on_or_after_end_date?: string;
+                /** @description End Date */
+                on_or_before_end_date?: string;
+            };
+            header?: {
+                /** @description API Revision */
+                "X-API-Revision"?: components["parameters"]["api_revision"];
+                /** @description Page number */
+                "X-Page-Number"?: components["parameters"]["page_number"];
+                /** @description Number of records per page (for collection endpoints) */
+                "X-Page-Size"?: components["parameters"]["page_size"];
+                /** @description Include Value Lists in response */
+                "X-API-Value-Lists"?: components["parameters"]["value_lists"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description API Revision */
+                    "X-API-Revision": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            /** @description Exam Season ID */
+                            readonly id: number;
+                            /** @description Description */
+                            description: string;
+                            /** @description School Year */
+                            school_year: number;
+                            /**
+                             * Format: date
+                             * @description Start Date
+                             */
+                            start_date: string;
+                            /**
+                             * Format: date
+                             * @description End Date
+                             */
+                            end_date: string;
+                            /**
+                             * @description Display in Portal?
+                             *
+                             *     Setting this to &quot;Yes&quot; will display information about this Exam Season to students and families. Exam information will always display in the faculty portal.
+                             */
+                            display_in_portal: boolean;
+                            /** @description Notes */
+                            notes: string;
+                            /**
+                             * @description Posted?
+                             *
+                             *     Indicates that the data for this record are locked and cannot be changed.
+                             */
+                            posted: boolean;
+                        }[];
+                        /** @description Present only with header `X-API-Value-Lists = include` */
+                        readonly value_lists?: {
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
+                            fields: "school_year"[];
+                            /** @description An array of value list items whose `id` field matches the value in the response data */
+                            items: {
+                                id: string;
+                                description: string;
+                                category?: number;
+                                sort_key: number;
+                                obsolete?: boolean;
+                            }[];
+                            /** @description An array of "category" objects, which allow you to partition the value list items according to their category field */
+                            categories: {
+                                id: number;
+                                description: string;
+                                sort_key: number;
+                            }[];
+                        }[];
+                    };
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+        };
+    };
+    create_exams_seasons: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description API Revision */
+                "X-API-Revision"?: components["parameters"]["api_revision"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": {
+                    data: {
+                        /** @description Exam Season ID */
+                        readonly id?: number;
+                        /** @description Description */
+                        description: string;
+                        /** @description School Year */
+                        school_year?: number;
+                        /**
+                         * Format: date
+                         * @description Start Date
+                         */
+                        start_date: string;
+                        /**
+                         * Format: date
+                         * @description End Date
+                         */
+                        end_date: string;
+                        /**
+                         * @description Display in Portal?
+                         *
+                         *     Setting this to &quot;Yes&quot; will display information about this Exam Season to students and families. Exam information will always display in the faculty portal.
+                         */
+                        display_in_portal?: boolean;
+                        /** @description Notes */
+                        notes?: string;
+                        /**
+                         * @description Posted?
+                         *
+                         *     Indicates that the data for this record are locked and cannot be changed.
+                         */
+                        posted?: boolean;
+                    };
+                };
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    /** @description API Revision */
+                    "X-API-Revision": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["post"];
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+        };
+    };
+    read_exams_seasons: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description API Revision */
+                "X-API-Revision"?: components["parameters"]["api_revision"];
+                /** @description Include Value Lists in response */
+                "X-API-Value-Lists"?: components["parameters"]["value_lists"];
+            };
+            path: {
+                /** @description Exam Season ID */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description API Revision */
+                    "X-API-Revision": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            /** @description Exam Season ID */
+                            readonly id: number;
+                            /** @description Description */
+                            description: string;
+                            /** @description School Year */
+                            school_year: number;
+                            /**
+                             * Format: date
+                             * @description Start Date
+                             */
+                            start_date: string;
+                            /**
+                             * Format: date
+                             * @description End Date
+                             */
+                            end_date: string;
+                            /**
+                             * @description Display in Portal?
+                             *
+                             *     Setting this to &quot;Yes&quot; will display information about this Exam Season to students and families. Exam information will always display in the faculty portal.
+                             */
+                            display_in_portal: boolean;
+                            /** @description Notes */
+                            notes: string;
+                            /**
+                             * @description Posted?
+                             *
+                             *     Indicates that the data for this record are locked and cannot be changed.
+                             */
+                            posted: boolean;
+                        };
+                        /** @description Present only with header `X-API-Value-Lists = include` */
+                        readonly value_lists?: {
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
+                            fields: "school_year"[];
+                            /** @description An array of value list items whose `id` field matches the value in the response data */
+                            items: {
+                                id: string;
+                                description: string;
+                                category?: number;
+                                sort_key: number;
+                                obsolete?: boolean;
+                            }[];
+                            /** @description An array of "category" objects, which allow you to partition the value list items according to their category field */
+                            categories: {
+                                id: number;
+                                description: string;
+                                sort_key: number;
+                            }[];
+                        }[];
+                    };
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+        };
+    };
+    update_exams_seasons: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description API Revision */
+                "X-API-Revision"?: components["parameters"]["api_revision"];
+            };
+            path: {
+                /** @description Exam Season ID */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": {
+                    data: {
+                        /** @description Exam Season ID */
+                        readonly id?: number;
+                        /** @description Description */
+                        description?: string;
+                        /** @description School Year */
+                        school_year?: number;
+                        /**
+                         * Format: date
+                         * @description Start Date
+                         */
+                        start_date?: string;
+                        /**
+                         * Format: date
+                         * @description End Date
+                         */
+                        end_date?: string;
+                        /**
+                         * @description Display in Portal?
+                         *
+                         *     Setting this to &quot;Yes&quot; will display information about this Exam Season to students and families. Exam information will always display in the faculty portal.
+                         */
+                        display_in_portal?: boolean;
+                        /** @description Notes */
+                        notes?: string;
+                        /**
+                         * @description Posted?
+                         *
+                         *     Indicates that the data for this record are locked and cannot be changed.
+                         */
+                        posted?: boolean;
+                    };
+                };
+            };
+        };
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    /** @description API Revision */
+                    "X-API-Revision": string;
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+        };
+    };
+    list_exams_sessions: {
+        parameters: {
+            query?: {
+                /** @description Description */
+                description?: string;
+                /** @description Date */
+                date?: string;
+                /** @description Start Time */
+                start_time?: string;
+                /** @description End Time */
+                end_time?: string;
+                /** @description Room */
+                room?: string;
+                /** @description Room ID */
+                room_id?: number;
+                /** @description Number of Seats */
+                number_of_seats?: number;
+                /**
+                 * @description Seat Prefix
+                 *
+                 *     Prepend the provided text to the seat number when seats are created in bulk.
+                 *
+                 *
+                 *
+                 *     For example, enter &quot;Seat &quot; for &quot;Seat 1&quot;, &quot;Seat 2&quot;, etc. Make sure to include a trailing space or other separator if desired.
+                 *
+                 *
+                 *
+                 *     Note: This will only work when creating new seats in conjunction with the Number of Seats field.
+                 */
+                seat_prefix?: string;
+                /** @description Has Proctor Assigned? */
+                has_proctor_assigned?: boolean;
+                /** @description Date */
+                on_or_after_date?: string;
+                /** @description Date */
+                on_or_before_date?: string;
+                /** @description Start Time */
+                on_or_after_start_time?: string;
+                /** @description Start Time */
+                on_or_before_start_time?: string;
+                /** @description End Time */
+                on_or_after_end_time?: string;
+                /** @description End Time */
+                on_or_before_end_time?: string;
+            };
+            header?: {
+                /** @description API Revision */
+                "X-API-Revision"?: components["parameters"]["api_revision"];
+                /** @description Page number */
+                "X-Page-Number"?: components["parameters"]["page_number"];
+                /** @description Number of records per page (for collection endpoints) */
+                "X-Page-Size"?: components["parameters"]["page_size"];
+                /** @description Include Value Lists in response */
+                "X-API-Value-Lists"?: components["parameters"]["value_lists"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description API Revision */
+                    "X-API-Revision": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            /** @description Exam Session ID */
+                            readonly id: number;
+                            /** @description Description */
+                            description: string;
+                            /**
+                             * Format: date
+                             * @description Date
+                             */
+                            date: string;
+                            /**
+                             * Format: time-local
+                             * @description Start Time
+                             */
+                            start_time: string;
+                            /**
+                             * Format: time-local
+                             * @description End Time
+                             */
+                            end_time: string;
+                            /** @description Room */
+                            readonly room: string;
+                            /** @description Room ID */
+                            room_id: number;
+                            /** @description Number of Seats */
+                            number_of_seats: number;
+                            /**
+                             * @description Seat Prefix
+                             *
+                             *     Prepend the provided text to the seat number when seats are created in bulk.
+                             *
+                             *
+                             *
+                             *     For example, enter &quot;Seat &quot; for &quot;Seat 1&quot;, &quot;Seat 2&quot;, etc. Make sure to include a trailing space or other separator if desired.
+                             *
+                             *
+                             *
+                             *     Note: This will only work when creating new seats in conjunction with the Number of Seats field.
+                             */
+                            seat_prefix: string;
+                            /** @description Has Proctor Assigned? */
+                            readonly has_proctor_assigned: boolean;
+                        }[];
+                        /** @description Present only with header `X-API-Value-Lists = include` */
+                        readonly value_lists?: Record<string, never>[];
+                    };
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+        };
+    };
+    create_exams_sessions: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description API Revision */
+                "X-API-Revision"?: components["parameters"]["api_revision"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": {
+                    data: {
+                        /** @description Exam Session ID */
+                        readonly id?: number;
+                        /** @description Description */
+                        description: string;
+                        /**
+                         * Format: date
+                         * @description Date
+                         */
+                        date: string;
+                        /**
+                         * Format: time-local
+                         * @description Start Time
+                         */
+                        start_time: string;
+                        /**
+                         * Format: time-local
+                         * @description End Time
+                         */
+                        end_time: string;
+                        /** @description Room */
+                        readonly room?: string;
+                        /** @description Room ID */
+                        room_id?: number;
+                        /** @description Number of Seats */
+                        number_of_seats?: number;
+                        /**
+                         * @description Seat Prefix
+                         *
+                         *     Prepend the provided text to the seat number when seats are created in bulk.
+                         *
+                         *
+                         *
+                         *     For example, enter &quot;Seat &quot; for &quot;Seat 1&quot;, &quot;Seat 2&quot;, etc. Make sure to include a trailing space or other separator if desired.
+                         *
+                         *
+                         *
+                         *     Note: This will only work when creating new seats in conjunction with the Number of Seats field.
+                         */
+                        seat_prefix?: string;
+                        /** @description Has Proctor Assigned? */
+                        readonly has_proctor_assigned?: boolean;
+                    };
+                };
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    /** @description API Revision */
+                    "X-API-Revision": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["post"];
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+        };
+    };
+    read_exams_sessions: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description API Revision */
+                "X-API-Revision"?: components["parameters"]["api_revision"];
+                /** @description Include Value Lists in response */
+                "X-API-Value-Lists"?: components["parameters"]["value_lists"];
+            };
+            path: {
+                /** @description Exam Session ID */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description API Revision */
+                    "X-API-Revision": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            /** @description Exam Session ID */
+                            readonly id: number;
+                            /** @description Description */
+                            description: string;
+                            /**
+                             * Format: date
+                             * @description Date
+                             */
+                            date: string;
+                            /**
+                             * Format: time-local
+                             * @description Start Time
+                             */
+                            start_time: string;
+                            /**
+                             * Format: time-local
+                             * @description End Time
+                             */
+                            end_time: string;
+                            /** @description Room */
+                            readonly room: string;
+                            /** @description Room ID */
+                            room_id: number;
+                            /** @description Number of Seats */
+                            number_of_seats: number;
+                            /**
+                             * @description Seat Prefix
+                             *
+                             *     Prepend the provided text to the seat number when seats are created in bulk.
+                             *
+                             *
+                             *
+                             *     For example, enter &quot;Seat &quot; for &quot;Seat 1&quot;, &quot;Seat 2&quot;, etc. Make sure to include a trailing space or other separator if desired.
+                             *
+                             *
+                             *
+                             *     Note: This will only work when creating new seats in conjunction with the Number of Seats field.
+                             */
+                            seat_prefix: string;
+                            /** @description Has Proctor Assigned? */
+                            readonly has_proctor_assigned: boolean;
+                        };
+                        /** @description Present only with header `X-API-Value-Lists = include` */
+                        readonly value_lists?: Record<string, never>[];
+                    };
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+        };
+    };
+    delete_exams_sessions: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description API Revision */
+                "X-API-Revision"?: components["parameters"]["api_revision"];
+            };
+            path: {
+                /** @description Exam Session ID */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    /** @description API Revision */
+                    "X-API-Revision": string;
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+            /** @description > Note: Be sure to check the HTTP response code for these errors as well */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["error"];
+                };
+            };
+        };
+    };
+    update_exams_sessions: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description API Revision */
+                "X-API-Revision"?: components["parameters"]["api_revision"];
+            };
+            path: {
+                /** @description Exam Session ID */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": {
+                    data: {
+                        /** @description Exam Session ID */
+                        readonly id?: number;
+                        /** @description Description */
+                        description?: string;
+                        /**
+                         * Format: date
+                         * @description Date
+                         */
+                        date?: string;
+                        /**
+                         * Format: time-local
+                         * @description Start Time
+                         */
+                        start_time?: string;
+                        /**
+                         * Format: time-local
+                         * @description End Time
+                         */
+                        end_time?: string;
+                        /** @description Room */
+                        readonly room?: string;
+                        /** @description Room ID */
+                        room_id?: number;
+                        /** @description Number of Seats */
+                        number_of_seats?: number;
+                        /**
+                         * @description Seat Prefix
+                         *
+                         *     Prepend the provided text to the seat number when seats are created in bulk.
+                         *
+                         *
+                         *
+                         *     For example, enter &quot;Seat &quot; for &quot;Seat 1&quot;, &quot;Seat 2&quot;, etc. Make sure to include a trailing space or other separator if desired.
+                         *
+                         *
+                         *
+                         *     Note: This will only work when creating new seats in conjunction with the Number of Seats field.
+                         */
+                        seat_prefix?: string;
+                        /** @description Has Proctor Assigned? */
+                        readonly has_proctor_assigned?: boolean;
                     };
                 };
             };
@@ -30911,7 +38548,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("day.id" | "room.id")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -31026,7 +38663,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("day.id" | "room.id")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -31171,7 +38808,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("status" | "school_year" | "school_level_id")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -31397,7 +39034,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("status" | "school_year" | "school_level_id")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -31898,7 +39535,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: "day_of_week"[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -32009,7 +39646,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: "day_of_week"[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -32097,7 +39734,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("type" | "status")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -32237,7 +39874,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("type" | "status")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -32805,7 +40442,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("disbursement_category" | "disbursement_type")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -33012,7 +40649,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("disbursement_category" | "disbursement_type")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -33705,7 +41342,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("ap_gl_cost_center" | "fiscal_year" | "fiscal_period")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -33934,7 +41571,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("ap_gl_cost_center" | "fiscal_year" | "fiscal_period")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -34221,7 +41858,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("gl_cost_center" | "gl_sub_account" | "account_type_2" | "account_type" | "account_type_3" | "current_fiscal_year" | "accounting_period" | "posting_type")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -34368,7 +42005,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("gl_cost_center" | "gl_sub_account" | "account_type_2" | "account_type" | "account_type_3" | "current_fiscal_year" | "accounting_period" | "posting_type")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -34525,7 +42162,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: "project_type"[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -34617,7 +42254,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: "project_type"[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -34710,7 +42347,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: "cost_center"[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -34802,7 +42439,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: "cost_center"[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -34974,7 +42611,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("tax_category" | "inclusive_exclusive")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -35062,7 +42699,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("tax_category" | "inclusive_exclusive")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -35185,7 +42822,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: "country"[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -35423,7 +43060,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: "country"[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -35729,7 +43366,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("condition_code" | "intervention_code" | "patient_role")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -35841,7 +43478,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("condition_code" | "intervention_code")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -36037,7 +43674,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("condition_code" | "intervention_code")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -36239,7 +43876,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: "medication"[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -36426,7 +44063,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: "medication"[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -36678,7 +44315,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("blood_type" | "gender" | "pronouns" | "role")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -36834,7 +44471,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("blood_type" | "gender" | "pronouns" | "role")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -37078,7 +44715,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: "household_member_role"[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -37177,7 +44814,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: "household_member_role"[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -37348,7 +44985,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("country" | "active_address" | "primary_address_country" | "secondary_address_1_country" | "secondary_address_2_country")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -37623,7 +45260,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("country" | "active_address" | "primary_address_country" | "secondary_address_1_country" | "secondary_address_2_country")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -37902,7 +45539,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("attendance_category" | "student_attendance_status" | "faculty_attendance_status" | "school_year" | "grading_period" | "day_of_week")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -38025,7 +45662,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("attendance_category" | "student_attendance_status" | "faculty_attendance_status" | "school_year" | "grading_period" | "day_of_week")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -38261,7 +45898,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("composer_page_type" | "subscription_channel" | "subscription_channel_category" | "external_news_feed")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -38365,7 +46002,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("composer_page_type" | "subscription_channel" | "subscription_channel_category" | "external_news_feed")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -38590,7 +46227,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("status" | "school_year" | "school_level" | "course_type" | "subject_id" | "parent_portal_visibility" | "parent_portal_assignment_display" | "student_portal_visibility" | "student_portal_assignment_display")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -38872,7 +46509,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("status" | "school_year" | "school_level" | "subject_id" | "parent_portal_visibility" | "parent_portal_assignment_display" | "student_portal_visibility" | "student_portal_assignment_display")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -39117,7 +46754,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("classification" | "course_type" | "classification_not")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -39278,7 +46915,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("classification" | "course_type" | "classification_not")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -39485,7 +47122,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("name_prefix" | "name_suffix" | "gender")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -39648,7 +47285,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("name_prefix" | "name_suffix" | "gender" | "address.country" | "occupation")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -39757,7 +47394,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("account_type" | "status" | "mfa_status" | "role")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -40038,7 +47675,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("account_type" | "status" | "mfa_status" | "role")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -40222,7 +47859,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: "country"[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -40314,7 +47951,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: "country"[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -40490,7 +48127,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("school_year" | "grading_period_id" | "grade_level_id" | "campus_id" | "resident_status_id" | "student_group_id" | "status_id" | "withdraw_reason_id")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -40618,7 +48255,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("school_year" | "grading_period_id" | "grade_level_id" | "campus_id" | "resident_status_id" | "student_group_id" | "status_id" | "withdraw_reason_id")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -40698,7 +48335,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: "ethnicity_id"[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -40795,7 +48432,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: "role"[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -40873,7 +48510,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("profile_code_id" | "profile_code_category_id" | "role")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -41011,7 +48648,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("profile_code_id" | "profile_code_category_id" | "role")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -41114,6 +48751,8 @@ export interface operations {
                 person_id?: number;
                 /** @description Reference Type */
                 type?: number;
+                /** @description Status */
+                status?: number;
             };
             header?: {
                 /** @description API Revision */
@@ -41150,11 +48789,13 @@ export interface operations {
                             value: string;
                             /** @description Notes */
                             notes: string;
+                            /** @description Status */
+                            status: number;
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
-                            fields: "type"[];
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
+                            fields: ("type" | "status")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
                                 id: string;
@@ -41217,6 +48858,8 @@ export interface operations {
                         value?: string;
                         /** @description Notes */
                         notes?: string;
+                        /** @description Status */
+                        status?: number;
                     };
                 };
             };
@@ -41290,11 +48933,13 @@ export interface operations {
                             value: string;
                             /** @description Notes */
                             notes: string;
+                            /** @description Status */
+                            status: number;
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
-                            fields: "type"[];
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
+                            fields: ("type" | "status")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
                                 id: string;
@@ -41404,6 +49049,8 @@ export interface operations {
                         value?: string;
                         /** @description Notes */
                         notes?: string;
+                        /** @description Status */
+                        status?: number;
                     };
                 };
             };
@@ -41480,7 +49127,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: "role_id"[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -41612,7 +49259,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: "role_id"[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -41758,7 +49405,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("visa_category" | "role")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -41846,7 +49493,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("visa_category" | "role")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -42018,7 +49665,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("portal_status" | "portal_strategy_match" | "portal_membership_type")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -42115,7 +49762,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("portal_status" | "portal_strategy_match" | "portal_membership_type")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -42308,7 +49955,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: "status"[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -42418,7 +50065,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: "status"[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -42626,7 +50273,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("grading_period.id" | "day.id" | "block.id" | "room.id")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -42741,7 +50388,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("grading_period.id" | "day.id" | "block.id" | "room.id")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -42898,7 +50545,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("status" | "school_year")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -43124,7 +50771,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("status" | "school_year")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -43662,7 +51309,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("level" | "school_year")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -43886,7 +51533,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("level" | "school_year")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -44238,7 +51885,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("relationship" | "role" | "related_person_role")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -44413,7 +52060,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("relationship" | "role" | "related_person_role")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -44627,7 +52274,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: "relationship"[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -44756,7 +52403,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: "classification_level"[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -44878,7 +52525,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: "classification_level"[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -44985,7 +52632,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("school_year" | "grading_period_id")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -45261,7 +52908,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("name_prefix" | "name_suffix" | "role")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -45353,7 +53000,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("name_prefix" | "name_suffix" | "role")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -45578,7 +53225,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("name_prefix" | "name_suffix")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -45723,7 +53370,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("name_prefix" | "name_suffix" | "school_year.id")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -45939,7 +53586,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("class.school_year" | "class.grading_method" | "class.grading_system" | "class.status" | "course.course_type" | "enrollment_level")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -46145,7 +53792,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("class.school_year" | "class.grading_method" | "class.grading_system" | "class.status" | "course.course_type" | "enrollment_level")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -46260,7 +53907,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: "gpa.type"[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -46368,7 +54015,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: "gpa.type"[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -46490,7 +54137,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: "status"[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -46610,7 +54257,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: "status"[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -46756,7 +54403,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: "rubric_criteria.type"[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -46900,7 +54547,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: "rubric_criteria.type"[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -47098,7 +54745,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("resource_category" | "approval_status" | "event_type")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -47304,7 +54951,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("resource_category" | "approval_status" | "event_type")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -47541,7 +55188,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("resource_type" | "campus_id" | "building_id" | "school_level_id" | "allow_simultaneous_reservations")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -47777,7 +55424,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("resource_type" | "campus_id" | "building_id" | "school_level_id" | "allow_simultaneous_reservations")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -47968,7 +55615,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: "person_security_role"[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -48224,7 +55871,7 @@ export interface operations {
                              */
                             email_1: string;
                             /** @description Username */
-                            username: string;
+                            readonly username: string;
                             /**
                              * Format: date-time
                              * @description Last Modified Date
@@ -48233,7 +55880,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("name_prefix" | "name_suffix" | "gender" | "faculty_type" | "department" | "employee_code" | "campus" | "role" | "school_level")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -48502,7 +56149,7 @@ export interface operations {
                              */
                             email_1: string;
                             /** @description Username */
-                            username: string;
+                            readonly username: string;
                             /**
                              * Format: date-time
                              * @description Last Modified Date
@@ -48511,7 +56158,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("name_prefix" | "name_suffix" | "gender" | "faculty_type" | "department" | "employee_code" | "campus" | "role" | "school_level")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -48631,7 +56278,7 @@ export interface operations {
                          */
                         email_1?: string;
                         /** @description Username */
-                        username?: string;
+                        readonly username?: string;
                         /**
                          * Format: date-time
                          * @description Last Modified Date
@@ -48735,7 +56382,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("test_type" | "data_type")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -48895,7 +56542,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("test_type" | "data_type")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -49123,7 +56770,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("test_type" | "test_year" | "score_type")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -49242,7 +56889,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("test_type" | "test_year" | "score_type")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -49818,7 +57465,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("test_type" | "test_year" | "grade_level")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -50040,7 +57687,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("test_type" | "test_year" | "grade_level")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -50314,7 +57961,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("status" | "category" | "reason" | "attendance_type" | "transportation_method" | "am_pm" | "bus_stop" | "bus_route" | "extended_care_type")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -50614,7 +58261,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("status" | "category" | "reason" | "attendance_type" | "transportation_method" | "am_pm" | "bus_stop" | "bus_route" | "extended_care_type")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -50886,6 +58533,8 @@ export interface operations {
                             display_category: boolean;
                             /** @description Display Reasons? */
                             display_reasons: boolean;
+                            /** @description Notes Required? */
+                            notes_required: boolean;
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: Record<string, never>[];
@@ -51035,10 +58684,12 @@ export interface operations {
                             display_to_teachers: boolean;
                             /** @description Sort Key */
                             sort_key: number;
+                            /** @description Lock Attendance on Approval */
+                            lock_attendance_on_approval: boolean;
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("category" | "default_request_status" | "default_attendance_status_tardy" | "default_attendance_status_early_dismissal" | "default_attendance_status_absent" | "default_attendance_status_early_dismissal_return")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -51259,10 +58910,14 @@ export interface operations {
                             };
                             /** @description Student Group */
                             student_group: number;
+                            /** @description Spoken At Home Languages */
+                            readonly home_languages: string;
+                            /** @description Place of Birth */
+                            place_of_birth: string;
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("gender" | "grade_level" | "school_level" | "homeroom" | "campus.id" | "role" | "enrollment_status" | "student_group")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -51431,10 +59086,14 @@ export interface operations {
                             readonly last_modified_date: string;
                             /** @description Enrollment Status */
                             readonly enrollment_status: number;
+                            /** @description Spoken At Home Languages */
+                            readonly home_languages: string;
+                            /** @description Place of Birth */
+                            place_of_birth: string;
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("name_prefix" | "name_suffix" | "gender" | "school_level" | "grade_level" | "homeroom" | "campus" | "enrollment_status")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -51549,7 +59208,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: "status"[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -51651,7 +59310,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: "status"[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -51851,7 +59510,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("grading_period.id" | "day.id" | "block.id" | "room.id")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -51966,7 +59625,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("grading_period.id" | "day.id" | "block.id" | "room.id")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -52113,7 +59772,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("status" | "school_year" | "primary_grade_level" | "school_level")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -52339,7 +59998,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("status" | "school_year" | "primary_grade_level" | "school_level")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -52546,7 +60205,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: "classification"[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -52701,7 +60360,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: "classification"[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -52927,7 +60586,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("level" | "school_year" | "subject")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -53151,7 +60810,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("level" | "school_year" | "subject")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -53395,7 +61054,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: "classification_level"[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -53517,7 +61176,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: "classification_level"[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -53632,7 +61291,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: "gpa.type"[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -53740,7 +61399,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: "gpa.type"[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -53901,7 +61560,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("student_name.prefix" | "student_name.suffix" | "student_address.country" | "gender" | "current_grade")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -54084,7 +61743,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("student_name.prefix" | "student_name.suffix" | "student_address.country" | "gender" | "current_grade")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -54306,7 +61965,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("school_year" | "grading_period" | "enrollment_level" | "grade_level" | "grade_conversion_scale_id" | "grade_status" | "related_class.class_grade_conversion_scale")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -54424,7 +62083,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: "am_pm"[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -54536,7 +62195,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: "am_pm"[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -54623,7 +62282,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: "bus_route_id"[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -54706,7 +62365,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: "bus_route_id"[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -54815,7 +62474,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: "bus_route_id"[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -54912,7 +62571,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: "bus_route_id"[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -55064,7 +62723,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("current_grade" | "school_year" | "grading_period" | "day" | "am_pm" | "transportation_method" | "bus_route_id" | "after_school_activity_type")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -55202,7 +62861,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("name.suffix" | "current_grade" | "school_year" | "grading_period" | "day" | "am_pm" | "transportation_method" | "bus_route" | "after_school_activity_type")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -55359,7 +63018,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("transportation_method" | "normal_transportation_method" | "origination" | "destination" | "bus_route_id" | "normal_bus_route_id" | "normal_bus_stop_id" | "rider_status" | "attendance_status")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -55538,7 +63197,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("transportation_method" | "normal_transportation_method" | "origination" | "destination" | "bus_route_id" | "normal_bus_route_id" | "normal_bus_stop_id" | "rider_status" | "attendance_status")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -55638,7 +63297,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: "role"[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -55722,7 +63381,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: "role"[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {

@@ -14,10 +14,21 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Admissions: Applicant Files */
+        /**
+         * List Admissions: Applicant Files
+         * @description Default criteria:
+         *
+         *     - `classification` equal to Applicant File
+         *     - `role` is in (72, 6, 9, 5, 8)
+         */
         get: operations["list_admissions_applicant_files"];
         put?: never;
-        /** Create Admissions: Applicant Files */
+        /**
+         * Create Admissions: Applicant Files
+         * @description Default criteria:
+         *
+         *     - `role` is in (72,6,5,9,8)
+         */
         post: operations["create_admissions_applicant_files"];
         delete?: never;
         options?: never;
@@ -38,7 +49,13 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Admissions: Applicant Files */
+        /**
+         * Read Admissions: Applicant Files
+         * @description Default criteria:
+         *
+         *     - `classification` equal to Applicant File
+         *     - `role` is in (72, 6, 9, 5, 8)
+         */
         get: operations["read_admissions_applicant_files"];
         put?: never;
         post?: never;
@@ -61,10 +78,20 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** List Finance: AP Invoice Files */
+        /**
+         * List Finance: AP Invoice Files
+         * @description Default criteria:
+         *
+         *     - `Table Name` equal to AP_Invoice_Header
+         */
         get: operations["list_finance_ap_invoice_files"];
         put?: never;
-        /** Create Finance: AP Invoice Files */
+        /**
+         * Create Finance: AP Invoice Files
+         * @description Default criteria:
+         *
+         *     - `Table Name` equal to AP_Invoice_Header
+         */
         post: operations["create_finance_ap_invoice_files"];
         delete?: never;
         options?: never;
@@ -87,11 +114,21 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Finance: AP Invoice Files */
+        /**
+         * Read Finance: AP Invoice Files
+         * @description Default criteria:
+         *
+         *     - `Table Name` equal to AP_Invoice_Header
+         */
         get: operations["read_finance_ap_invoice_files"];
         put?: never;
         post?: never;
-        /** Delete Finance: AP Invoice Files */
+        /**
+         * Delete Finance: AP Invoice Files
+         * @description Default criteria:
+         *
+         *     - `Table Name` equal to AP_Invoice_Header
+         */
         delete: operations["delete_finance_ap_invoice_files"];
         options?: never;
         head?: never;
@@ -131,7 +168,12 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Read Person Photo */
+        /**
+         * Read Person Photo
+         * @description Default criteria:
+         *
+         *     - `Classification` equal to Person Photo
+         */
         get: operations["read_person_photo"];
         put?: never;
         post?: never;
@@ -241,7 +283,7 @@ export interface operations {
                         }[];
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("status" | "year_applying_for" | "school_year")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -417,7 +459,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: ("status" | "year_applying_for" | "school_year")[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {
@@ -845,7 +887,7 @@ export interface operations {
                         };
                         /** @description Present only with header `X-API-Value-Lists = include` */
                         readonly value_lists?: {
-                            /** @description An array of field names from `data` that this value list goes with */
+                            /** @description An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`) */
                             fields: "status"[];
                             /** @description An array of value list items whose `id` field matches the value in the response data */
                             items: {

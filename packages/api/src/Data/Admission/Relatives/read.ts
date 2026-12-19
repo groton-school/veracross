@@ -2,11 +2,11 @@ import { client } from '#Data/client.js';
 import { RequestError } from '#errors/RequestError.js';
 import { operations } from '#spec/Data-API.js';
 import { EndpointOptions } from '#types/EndpointOptions.js';
+import {  ResponseData } from '#types/ResponseData.js';
 import {
   expandValues,
-  ResponseData,
   ResponseDataValuesExpanded
-} from '#types/ResponseBody.js'
+} from '#types/ResponseValueLists.js'
 
 export const READ_SCOPE = 'admission.relatives:read';
 
