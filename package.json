@@ -23,7 +23,7 @@
   "devDependencies": {
     "@battis/commit": "^1.0.0",
     "@battis/eslint": "^3.0.10",
-    "@battis/monorepo": "^1.1.1",
+    "@battis/monorepo": "^1.1.2",
     "@battis/prettier": "^2.0.13",
     "@examples/dev-command": "workspace:*",
     "@groton/veracross-cli": "workspace:*",

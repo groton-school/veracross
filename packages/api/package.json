@@ -46,8 +46,7 @@
   },
   "dependencies": {
     "@battis/typescript-tricks": "catalog:",
-    "openapi-fetch": "^0.17.0",
-    "openapi-typescript": "^7.13.0"
+    "openapi-fetch": "^0.17.0"
   },
   "devDependencies": {
     "@battis/workspace": "^0.0.12",
@@ -63,6 +62,7 @@
     "download-cli": "^1.1.1",
     "handlebars": "^4.7.10",
     "npm-run-all": "catalog:",
+    "openapi-typescript": "^7.13.0",
     "ora": "^9.4.1",
     "pluralize": "^8.0.0",
     "typescript": "catalog:"

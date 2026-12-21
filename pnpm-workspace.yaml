@@ -18,6 +18,7 @@ packages:
 minimumReleaseAgeExclude:
   - '@battis/*'
   - '@groton/*'
+  - monorepo-package-paths@1.0.5
 catalog:
   '@battis/descriptive-types': ^0.3.4
   '@battis/typescript-tricks': ^0.8.12
@@ -27,4 +28,4 @@ catalog:
   del-cli: ^7.0.0
   express: ^5.2.1
   npm-run-all: ^4.1.5
-  typescript: ^5.9.3
+  typescript: ^6.0.3

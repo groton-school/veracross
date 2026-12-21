@@ -202,8 +202,8 @@ catalogs:
       specifier: ^4.1.5
       version: 4.1.5
     typescript:
-      specifier: ^5.9.3
-      version: 5.9.3
+      specifier: ^6.0.3
+      version: 6.0.3
 
 importers:
 
@@ -211,16 +211,16 @@ importers:
     devDependencies:
       '@battis/commit':
         specifier: ^1.0.0
-        version: 1.0.0(@qui-cli/log@4.0.5(@qui-cli/colors@3.2.6)(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))(@qui-cli/root@3.1.3(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))))(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))(@types/node@24.19.5)(commit-and-tag-version@13.6.1(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.4))(supports-color@10.2.2)(typescript@5.9.3)
+        version: 1.0.0(@qui-cli/log@4.0.5(@qui-cli/colors@3.2.6)(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))(@qui-cli/root@3.1.3(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))))(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))(@types/node@24.19.5)(commit-and-tag-version@13.6.1(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.4))(supports-color@10.2.2)(typescript@6.0.3)
       '@battis/eslint':
         specifier: ^3.0.10
-        version: 3.0.10(@eslint/js@10.0.1(eslint@10.17.0(supports-color@10.2.2)))(@eslint/markdown@9.0.0(supports-color@10.2.2))(@qui-cli/colors@3.2.6)(@qui-cli/log@4.0.5(@qui-cli/colors@3.2.6)(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))(@qui-cli/root@3.1.3(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))))(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))(@types/node@24.19.5)(eslint-config-prettier@10.2.0(eslint@10.17.0(supports-color@10.2.2)))(eslint-plugin-html@8.2.1)(eslint@10.17.0(supports-color@10.2.2))(globals@17.15.0)(supports-color@10.2.2)(typescript-eslint@8.76.0(eslint@10.17.0(supports-color@10.2.2))(supports-color@10.2.2)(typescript@5.9.3))(typescript@5.9.3)
+        version: 3.0.10(@eslint/js@10.0.1(eslint@10.17.0(supports-color@10.2.2)))(@eslint/markdown@9.0.0(supports-color@10.2.2))(@qui-cli/colors@3.2.6)(@qui-cli/log@4.0.5(@qui-cli/colors@3.2.6)(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))(@qui-cli/root@3.1.3(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))))(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))(@types/node@24.19.5)(eslint-config-prettier@10.2.0(eslint@10.17.0(supports-color@10.2.2)))(eslint-plugin-html@8.2.1)(eslint@10.17.0(supports-color@10.2.2))(globals@17.15.0)(supports-color@10.2.2)(typescript-eslint@8.76.0(eslint@10.17.0(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(typescript@6.0.3)
       '@battis/monorepo':
-        specifier: ^1.1.1
-        version: 1.1.1(@qui-cli/log@4.0.5(@qui-cli/colors@3.2.6)(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))(@qui-cli/root@3.1.3(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))))(@types/node@24.19.5)(lerna@10.1.3(@types/node@24.19.5)(supports-color@10.2.2)(typescript@5.9.3))(monorepo-package-paths@1.0.3(@qui-cli/log@4.0.5(@qui-cli/colors@3.2.6)(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))(@qui-cli/root@3.1.3(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))))(@types/node@24.19.5)(prettier@3.10.3)(supports-color@10.2.2)(typescript@5.9.3))(npm-run-all@4.1.5)(supports-color@10.2.2)(typescript@5.9.3)
+        specifier: ^1.1.2
+        version: 1.1.2(@qui-cli/log@4.0.5(@qui-cli/colors@3.2.6)(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))(@qui-cli/root@3.1.3(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))))(@types/node@24.19.5)(lerna@10.1.3(@types/node@24.19.5)(supports-color@10.2.2)(typescript@6.0.3))(monorepo-package-paths@1.0.5(@qui-cli/log@4.0.5(@qui-cli/colors@3.2.6)(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))(@qui-cli/root@3.1.3(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))))(@types/node@24.19.5)(prettier@3.10.3)(supports-color@10.2.2)(typescript@6.0.3))(npm-run-all@4.1.5)(supports-color@10.2.2)(typescript@6.0.3)
       '@battis/prettier':
         specifier: ^2.0.13
-        version: 2.0.13(@ianvs/prettier-plugin-sort-imports@4.7.1(prettier@3.10.3)(supports-color@10.2.2))(@prettier/plugin-xml@3.4.2(prettier@3.10.3))(@qui-cli/colors@3.2.6)(@qui-cli/log@4.0.5(@qui-cli/colors@3.2.6)(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))(@qui-cli/root@3.1.3(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))))(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))(@types/node@24.19.5)(prettier-plugin-ejs@1.0.4(prettier@3.10.3))(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3)(supports-color@10.2.2))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier@3.10.3)(supports-color@10.2.2)(typescript@5.9.3)
+        version: 2.0.13(@ianvs/prettier-plugin-sort-imports@4.7.1(prettier@3.10.3)(supports-color@10.2.2))(@prettier/plugin-xml@3.4.2(prettier@3.10.3))(@qui-cli/colors@3.2.6)(@qui-cli/log@4.0.5(@qui-cli/colors@3.2.6)(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))(@qui-cli/root@3.1.3(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))))(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))(@types/node@24.19.5)(prettier-plugin-ejs@1.0.4(prettier@3.10.3))(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3)(supports-color@10.2.2))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier@3.10.3)(supports-color@10.2.2)(typescript@6.0.3)
       '@examples/dev-command':
         specifier: workspace:*
         version: link:examples/dev-command
@@ -263,7 +263,7 @@ importers:
         version: 4.1.5
       typescript:
         specifier: 'catalog:'
-        version: 5.9.3
+        version: 6.0.3
 
   packages/api:
     dependencies:
@@ -273,13 +273,10 @@ importers:
       openapi-fetch:
         specifier: ^0.17.0
         version: 0.17.0
-      openapi-typescript:
-        specifier: ^7.13.0
-        version: 7.13.0(typescript@5.9.3)
     devDependencies:
       '@battis/workspace':
         specifier: ^0.0.12
-        version: 0.0.12(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))(@qui-cli/root@3.1.3(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6)))(@types/node@24.19.5)(commit-and-tag-version@13.1.2(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.5))(supports-color@10.2.2)(typescript@5.9.3)
+        version: 0.0.12(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))(@qui-cli/root@3.1.3(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6)))(@types/node@24.19.5)(commit-and-tag-version@13.1.2(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.6))(supports-color@10.2.2)(typescript@6.0.3)
       '@qui-cli/colors':
         specifier: ^3.2.6
         version: 3.2.6
@@ -316,6 +313,9 @@ importers:
       npm-run-all:
         specifier: 'catalog:'
         version: 4.1.5
+      openapi-typescript:
+        specifier: ^7.13.0
+        version: 7.13.0(typescript@6.0.3)
       ora:
         specifier: ^9.4.1
         version: 9.4.1
@@ -324,7 +324,7 @@ importers:
         version: 8.0.0
       typescript:
         specifier: 'catalog:'
-        version: 5.9.3
+        version: 6.0.3
 
   packages/cli:
     dependencies:
@@ -397,7 +397,7 @@ importers:
         version: 4.1.5
       typescript:
         specifier: 'catalog:'
-        version: 5.9.3
+        version: 6.0.3
 
   packages/oauth2-cli/veracross:
     dependencies:
@@ -443,7 +443,7 @@ importers:
         version: 4.1.5
       typescript:
         specifier: 'catalog:'
-        version: 5.9.3
+        version: 6.0.3
 
 packages:
 
@@ -527,12 +527,12 @@ packages:
   '@battis/import-package-json@0.1.13':
     resolution: {integrity: sha512-CK0GSBPVOFIBdgyNzYhnjXcrBTSJnXP/hMeVlpTR8Jo51FC1gg9QCQJceRNc8S0qzNavg+LzxGd6mOjqraU/xQ==}
 
-  '@battis/monorepo@1.1.1':
-    resolution: {integrity: sha512-cmO/s6uu2gFMcDqbH5YSSZCwpWS1WlKr1iI0uLOLd4FT1NiYzDu5F4cArFoc6v/Tzh/BJ+NJ/UX8ziQXxd5I0A==}
+  '@battis/monorepo@1.1.2':
+    resolution: {integrity: sha512-tx33etliT3EK5L1f9/+yOQvd3tszIx9NyRaZGE0fYQjTYTENy+HhpJZz3x4RORpQuyCcMfgg6+zMAvV2RzkOVQ==}
     hasBin: true
     peerDependencies:
       lerna: 10.x
-      monorepo-package-paths: 1.0.3
+      monorepo-package-paths: 1.0.5
       npm-run-all: 4.x
 
   '@battis/prettier@2.0.13':
@@ -604,8 +604,24 @@ packages:
       conventional-commits-parser:
         optional: true
 
+  '@conventional-changelog/git-client@3.2.1':
+    resolution: {integrity: sha512-g1CPcBO0NroS+gKeVqdFsLBwc4CJ2R8h9ZF8QgJi1Ou4UA3WDrSe6X/lc++YAlg+plU8NYSWPqXFambHZGvIVw==}
+    engines: {node: '>=22'}
+    peerDependencies:
+      conventional-commits-filter: ^6.0.1
+      conventional-commits-parser: ^7.1.6
+    peerDependenciesMeta:
+      conventional-commits-filter:
+        optional: true
+      conventional-commits-parser:
+        optional: true
+
   '@conventional-changelog/template@1.4.1':
     resolution: {integrity: sha512-mHyyEL0eIEqJ6+aF24+AdZRo4bu4W5GdUiCiCx5X7kfDY51ye8GQJ264uOINObrRSKxtSRCOWPpl9hbOy4UzxQ==}
+    engines: {node: '>=22'}
+
+  '@conventional-changelog/template@1.4.2':
+    resolution: {integrity: sha512-yi7WlxTPq/SzXDCAKAo5IaaacwUh7qiWyosGKbnBrSUIs3gh/ygQ4kV1AQ7OoVDQBF9qmwGxpfvyEosws9abKQ==}
     engines: {node: '>=22'}
 
   '@dabh/diagnostics@2.0.9':
@@ -1190,12 +1206,6 @@ packages:
       '@qui-cli/core': '>=4'
       '@qui-cli/plugin': '>=3'
 
-  '@qui-cli/validators@3.0.6':
-    resolution: {integrity: sha512-kxr4yWbQrg7ffilp1NRhCG7OjIx47FY8TkXGvZixZ3HclVpVvDTCzsRk/xCdHoWjzEIxyE6Jq16VPZk8Xm2hcQ==}
-    deprecated: Package no longer supported. Contact Support at https://www.npmjs.com/support for more info.
-    peerDependencies:
-      '@qui-cli/root': '>=3'
-
   '@redocly/ajv@8.11.2':
     resolution: {integrity: sha512-io1JpnwtIcvojV7QKDUSIuMN/ikdOUd1ReEnUnMKGfDVridQZ31J0MmIuqwuRjWDZfmvr+Q0MqCcfHM2gTivOg==}
 
@@ -1255,8 +1265,8 @@ packages:
     resolution: {integrity: sha512-/EOmFBekV9tGee8gac/k+5Ox3twkypNqh5TfxA9vTkmcJkjm6f1xqrlstDNOrEhTvnYyVtU6Du2ZhY/IV1+9GA==}
     engines: {node: '>=22'}
 
-  '@simple-libs/stream-utils@2.0.0':
-    resolution: {integrity: sha512-fCTuZK4QBa+39Oz9l4OGfJfz+GpwCp3AqO7Zch3to99xHPgstVsRFpeQ8LNd2o1Gv8raL2mCFwiaHh7bFSp5DQ==}
+  '@simple-libs/stream-utils@2.0.1':
+    resolution: {integrity: sha512-9UmAXNphfTtCuaecuE3TSfLxRL2v5Tc2N9DrAtGP0Zr/y6z3m3F/LytrO+8OvuxgV+W0vMrp2y7cOQEHmJAq3g==}
     engines: {node: '>=22'}
 
   '@sindresorhus/merge-streams@2.3.0':
@@ -1269,13 +1279,6 @@ packages:
 
   '@so-ric/colorspace@1.1.6':
     resolution: {integrity: sha512-/KiKkpHNOBgkFJwu9sh48LkHSMYGyuTcSFK/qMBdnOAlrRJzRSXAOFB5qwzaVQuDl8wAvHVMkaASQDReTahxuw==}
-
-  '@tahul/is-valid-domain@1.0.5':
-    resolution: {integrity: sha512-v3SnS3ntddd0kSodBDnybqg9QgijM+0En4IcyX1sH3lteBwewhk4eHMYx5DSdAyodcp7PclkJCAy8Ar+q5+ltg==}
-
-  '@tahul/punycode@2.3.4':
-    resolution: {integrity: sha512-W3jmrdOGSWCpUIfrtrew8vUVdH0hnntZSKqBHKxZXTEVugGtbY337GCbeWIrmEi/lSwa/u00zKUYNKRJv/0Dsw==}
-    engines: {node: '>=6'}
 
   '@tsconfig/node-lts@24.0.1':
     resolution: {integrity: sha512-xo+1KtV5zVb90fyyeglG1n5cqg3cQXLlCkEpLptYlZUNk28xmwhuD5GmxoXwmrVtUTvaMyclun9kAd0TK7H+Pg==}
@@ -1849,8 +1852,8 @@ packages:
     engines: {node: '>=22'}
     hasBin: true
 
-  conventional-commits-parser@7.1.5:
-    resolution: {integrity: sha512-k+KGBaz5+kLad1LGWR2QbmOnFAX66AmKYfsmm4fXUjpVSFI6c6WgL9Vr8P71OXZyXpWPXS0yxKvrSPGNDCFchw==}
+  conventional-commits-parser@7.1.6:
+    resolution: {integrity: sha512-24xPCpLfsfrvxODfeEQAWy075a3+3hmi2ROWTk8yTS9vM61gI2xhjDJzWAf/gfMG1dp+s9YipCbKAewD+QjBVA==}
     engines: {node: '>=22'}
     hasBin: true
 
@@ -1883,9 +1886,6 @@ packages:
     peerDependenciesMeta:
       typescript:
         optional: true
-
-  cron-validate@1.5.3:
-    resolution: {integrity: sha512-jcu8g/3wZL8OBr4MkEcbeIdLpM8pp5Y6UoOlRktcJG3WjgpifijR0s26Yac7ywR0gC2ABtevOsz5mlD3l3gzwA==}
 
   cross-spawn@6.0.10:
     resolution: {integrity: sha512-mnRI2snHxN8nPvnqtsrVOngbIkcUnyary9aVcA7+tlvMDPRMo0Uo5zqrQl6AvuIdzlbiXGyOTvQ+meGTYaTi4A==}
@@ -2515,8 +2515,8 @@ packages:
     resolution: {integrity: sha512-b/6Wnp44YaDWEjgsUduPeOq2X/1/ZvhRpSOwKI5+QpCtLKGpCydMXuQDcmiqFOVosTOoI+g7vXwZrmpz9bU9Lw==}
     engines: {node: 18 || 20 || >=22}
 
-  glob@15.0.8:
-    resolution: {integrity: sha512-7VD35dP9lPgD6E8QIlQcFxUv28cu04HE7EsLOzb4fvbJmdy3NazgLGMd+SGrZWjob0ZPYubRz95Am9M7bH/RDQ==}
+  glob@15.0.9:
+    resolution: {integrity: sha512-EhPyXcDQZ2vj4bNPJp4+W69z70+i0WgA5CwgQhvGfJ7liP7r2hFHBC3n9W6eS/dxWqOgvWLHDw26W/PO7LVsAA==}
     engines: {node: 20 || >=22}
 
   globals@17.15.0:
@@ -2973,8 +2973,8 @@ packages:
     resolution: {integrity: sha512-paNr4LFIFPjeeSmwNYdrb8FafLLG/Cr2Af3GjbsHJ5CxIjH4r0c2emlmRdAtpPAieP1gRVzk6buBbVP5gBMGAg==}
     hasBin: true
 
-  js-yaml@5.6.0:
-    resolution: {integrity: sha512-fF1WnlbTX3gxmLf3gjj8qXnXFVMA1E7UcYQeUhI+FwyvAVE5kxaGqJWBIqBVyyxItIGfo3wU3xRzBJxR6iSG1g==}
+  js-yaml@5.6.1:
+    resolution: {integrity: sha512-4JvNA7WykflevZVCbqF7eXF6rlAf6MJnjaHtglP4ZL5IILblKtqDvlrQPoGZ9UayRXn+C8SRMCMj7YV7YJlPrw==}
     hasBin: true
 
   jsesc@3.1.0:
@@ -3124,8 +3124,8 @@ packages:
     resolution: {integrity: sha512-G2Lj61tXDnVFFOi8VZds+SoQjtQC3dgokKdDG2mTm1tx4m50NUHBOZSBwQQHyy0V12A0JTG4icfZQH+xPyh8VA==}
     engines: {node: '>=0.10.0'}
 
-  lru-cache@11.6.2:
-    resolution: {integrity: sha512-dc+TJW5SVJQK/tHLKO5WjtqdXQi0VJkBrBHAqC14pcPGlVO1XT5XXv7YhXJfJD+vz6ZLtALz4DHgoj7CfSkLBw==}
+  lru-cache@11.6.3:
+    resolution: {integrity: sha512-bRx0MIfLd1NVOLmgnbTRw81pAj6UkXquFg2M3n6e2f8Bsw2C3Woh0gNMIgYdeZ8pbiPCEGAMBC1iy1FOjVLosg==}
     engines: {node: 20 || >=22}
 
   make-dir@1.3.0:
@@ -3338,8 +3338,8 @@ packages:
     resolution: {integrity: sha512-vpLQEs+VLCr1nU0BXS07maYoFwlDAH0gngQuuttxIwutDFEMHq2blX+8vpgxDdK3J1PwjCJiep77OitTZ4Ll1A==}
     engines: {node: 18 || 20 || >=22}
 
-  minimatch@11.0.18:
-    resolution: {integrity: sha512-sL8R+gWZvASkF/qbV/71se5RXpyx5SkNvOZbJUVQX5fHHVnuMKJ5nm3l+pAyr+nlaYuKdRJLikWQDD4w324DvA==}
+  minimatch@11.0.19:
+    resolution: {integrity: sha512-k74Kq8GIMPEh/ygepGxIYNv/AMT1lf98ckFRB9HnSAkGdEjyXih2Y+kb/jGLU8myZtadZa2ldDunKROH4rEn6Q==}
     engines: {node: 20 || >=22}
 
   minimatch@11.0.8:
@@ -3395,11 +3395,11 @@ packages:
     resolution: {integrity: sha512-q17gyzLiCw2wf/Rcl5c3EA5ynB2hOHb5+qMpbaILOQBaTiBx9bumfXC5sMk0wQrVoLtlBhW77dJTnLArlczsGg==}
     engines: {node: '>=18.0.0'}
 
-  monorepo-package-paths@1.0.3:
-    resolution: {integrity: sha512-XzI9i2zjWvJ3uMLmXcEMiMbSglmDKYSD1ENOZ0G2x7h4Ibv2QBmSAtOHvIpKemSYubwA1LGT/O+bvrEijc9JEQ==}
+  monorepo-package-paths@1.0.5:
+    resolution: {integrity: sha512-UmQfwpa3WpKnzZMZZ6jJWOzHAFFs3Uas3v1gDD4gNcQHdJ1jJYrQwbXaGmLnQ8Bz4PjFBtfm1I9HtPXJaOxqaA==}
     hasBin: true
     peerDependencies:
-      prettier: ^3.10.2
+      prettier: ^3.10.3
     peerDependenciesMeta:
       prettier:
         optional: true
@@ -3898,9 +3898,6 @@ packages:
     resolution: {integrity: sha512-zqf38XGznB+ECFHQPGt0RNQCh0YF+r5iac0EZloSQlEWDxt0vCS39PEtUShBJOZU0tcJ+USPvmnyGo+3CEFwcQ==}
     engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
 
-  property-expr@2.0.6:
-    resolution: {integrity: sha512-SVtmxhRE/CGkn3eZY1T6pC8Nln6Fr/lu1mKSgRud0eC73whjGfoAogbn78LkD8aFL0zz3bAFerKSnOl7NlErBA==}
-
   proto-list@1.2.4:
     resolution: {integrity: sha512-vtK/94akxsTMhe0/cbfpR+syPuszcuwhqVjJq26CuNDgFGj682oRBXOP5MJpv2r7JtE8MsiepGIqvvOTBwn2vA==}
 
@@ -4372,9 +4369,6 @@ packages:
     resolution: {integrity: sha512-G7r3AhovYtr5YKOWQkta8RKAPb+J9IsO4uVmzjl8AZwfhs8UcUwTiD6gcJYSgOtzyjvQKrKYn41syHbUWMkafA==}
     engines: {node: '>=0.10.0'}
 
-  tiny-case@1.0.3:
-    resolution: {integrity: sha512-Eet/eeMhkO6TX8mnUteS9zgPbUMQa4I6Kkp5ORiBD5476/m+PIRiumP5tmh5ioJpH7k51Kehawy2UDfsnxxY8Q==}
-
   tinyglobby@0.2.17:
     resolution: {integrity: sha512-wXR/dYpcqKmfWpEdZjiKJOwCNFndD0DMnrW/cYjVGttEkBfVgcLFHoNrlj47mjOVic9yyNu65alsgF4NQyTa2g==}
     engines: {node: '>=12.0.0'}
@@ -4394,9 +4388,6 @@ packages:
   toidentifier@1.0.1:
     resolution: {integrity: sha512-o5sSPKEkg/DIQNmH43V0/uerLrpzVedkUh8tGNvaeXpfpuwjKenlSox/2O/BTlZUtEe+JG7s5YhEz608PlAHRA==}
     engines: {node: '>=0.6'}
-
-  toposort@2.0.2:
-    resolution: {integrity: sha512-0a5EOkAUp8D4moMi2W8ZF8jcga7BgZd91O/yabJCFY8az+XSzeGyTKs0Aoo897iV1Nj6guFq8orWDS96z91oGg==}
 
   treeverse@3.0.0:
     resolution: {integrity: sha512-gcANaAnd2QDZFmHFEOF4k7uc1J/6a6z3DJMd/QwEyxLoKGiptJRwid582r7QIsFlFMIZ3SnxfS52S4hm2DHkuQ==}
@@ -4441,10 +4432,6 @@ packages:
     resolution: {integrity: sha512-XleUoc9uwGXqjWwXaUTZAmzMcFZ5858QA2vvx1Ur5xIcixXIP+8LnFDgRplU30us6teqdlskFfu+ae4K79Ooew==}
     engines: {node: '>= 0.8.0'}
 
-  type-fest@2.19.0:
-    resolution: {integrity: sha512-RAH822pAdBgcNMAfWnCBU3CFZcfZ/i1eZjwFU/dsLKumyuuP3niueg2UAukXYF0E2AAoc82ZSSf9J0WQBinzHA==}
-    engines: {node: '>=12.20'}
-
   type-fest@4.41.0:
     resolution: {integrity: sha512-TeTSQ6H5YHvpqVwBRcnLDCBnDOHWYu7IvGbHT6N8AOymcr9PJGjc1GTtiWZTYg0NCgYwvnYWEkVChQAr9bjfwA==}
     engines: {node: '>=16'}
@@ -4479,8 +4466,8 @@ packages:
       eslint: ^8.57.0 || ^9.0.0 || ^10.0.0
       typescript: '>=4.8.4 <6.1.0'
 
-  typescript@5.9.3:
-    resolution: {integrity: sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw==}
+  typescript@6.0.3:
+    resolution: {integrity: sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw==}
     engines: {node: '>=14.17'}
     hasBin: true
 
@@ -4744,9 +4731,6 @@ packages:
     resolution: {integrity: sha512-xYqdZFUK/VYazNl/oCDYN+3WloWQwMfZxBoiNt6qNyk+xfOdi598muWE42rNZFp1kNOiqW936q5RhUdnpqElSg==}
     engines: {node: '>=18'}
 
-  yup@1.7.1:
-    resolution: {integrity: sha512-GKHFX2nXul2/4Dtfxhozv701jLQHdf6J34YDh2cEkpqoo8le5Mg6/LrdseVLrFarmFygZTlfIhHx/QKfb/QWXw==}
-
   zod@4.6.7:
     resolution: {integrity: sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg==}
 
@@ -4816,11 +4800,11 @@ snapshots:
       '@babel/helper-string-parser': 7.29.20
       '@babel/helper-validator-identifier': 7.29.20
 
-  '@battis/commit@1.0.0(@qui-cli/log@4.0.5(@qui-cli/colors@3.2.6)(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))(@qui-cli/root@3.1.3(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))))(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))(@types/node@24.19.5)(commit-and-tag-version@13.6.1(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.4))(supports-color@10.2.2)(typescript@5.9.3)':
+  '@battis/commit@1.0.0(@qui-cli/log@4.0.5(@qui-cli/colors@3.2.6)(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))(@qui-cli/root@3.1.3(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))))(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))(@types/node@24.19.5)(commit-and-tag-version@13.6.1(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.4))(supports-color@10.2.2)(typescript@6.0.3)':
     dependencies:
       '@qui-cli/colors': 3.2.6
       '@qui-cli/core': 7.2.0(@qui-cli/colors@3.2.6)(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))
-      '@qui-cli/init': 2.0.2(@qui-cli/colors@3.2.6)(@qui-cli/core@7.2.0(@qui-cli/colors@3.2.6)(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6)))(@qui-cli/log@4.0.5(@qui-cli/colors@3.2.6)(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))(@qui-cli/root@3.1.3(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))))(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))(@types/node@24.19.5)(supports-color@10.2.2)(typescript@5.9.3)
+      '@qui-cli/init': 2.0.2(@qui-cli/colors@3.2.6)(@qui-cli/core@7.2.0(@qui-cli/colors@3.2.6)(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6)))(@qui-cli/log@4.0.5(@qui-cli/colors@3.2.6)(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))(@qui-cli/root@3.1.3(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))))(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))(@types/node@24.19.5)(supports-color@10.2.2)(typescript@6.0.3)
       '@qui-cli/shell': 3.1.5(@qui-cli/colors@3.2.6)(@qui-cli/log@4.0.5(@qui-cli/colors@3.2.6)(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))(@qui-cli/root@3.1.3(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))))(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))
       commit-and-tag-version: 13.6.1(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.4)
       ora: 9.4.1
@@ -4842,17 +4826,17 @@ snapshots:
       is-valid-path: 0.1.1
       zod: 4.6.7
 
-  '@battis/eslint@3.0.10(@eslint/js@10.0.1(eslint@10.17.0(supports-color@10.2.2)))(@eslint/markdown@9.0.0(supports-color@10.2.2))(@qui-cli/colors@3.2.6)(@qui-cli/log@4.0.5(@qui-cli/colors@3.2.6)(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))(@qui-cli/root@3.1.3(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))))(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))(@types/node@24.19.5)(eslint-config-prettier@10.2.0(eslint@10.17.0(supports-color@10.2.2)))(eslint-plugin-html@8.2.1)(eslint@10.17.0(supports-color@10.2.2))(globals@17.15.0)(supports-color@10.2.2)(typescript-eslint@8.76.0(eslint@10.17.0(supports-color@10.2.2))(supports-color@10.2.2)(typescript@5.9.3))(typescript@5.9.3)':
+  '@battis/eslint@3.0.10(@eslint/js@10.0.1(eslint@10.17.0(supports-color@10.2.2)))(@eslint/markdown@9.0.0(supports-color@10.2.2))(@qui-cli/colors@3.2.6)(@qui-cli/log@4.0.5(@qui-cli/colors@3.2.6)(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))(@qui-cli/root@3.1.3(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))))(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))(@types/node@24.19.5)(eslint-config-prettier@10.2.0(eslint@10.17.0(supports-color@10.2.2)))(eslint-plugin-html@8.2.1)(eslint@10.17.0(supports-color@10.2.2))(globals@17.15.0)(supports-color@10.2.2)(typescript-eslint@8.76.0(eslint@10.17.0(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(typescript@6.0.3)':
     dependencies:
       '@eslint/js': 10.0.1(eslint@10.17.0(supports-color@10.2.2))
       '@eslint/markdown': 9.0.0(supports-color@10.2.2)
       '@qui-cli/core': 7.2.0(@qui-cli/colors@3.2.6)(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))
-      '@qui-cli/init': 2.0.2(@qui-cli/colors@3.2.6)(@qui-cli/core@7.2.0(@qui-cli/colors@3.2.6)(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6)))(@qui-cli/log@4.0.5(@qui-cli/colors@3.2.6)(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))(@qui-cli/root@3.1.3(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))))(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))(@types/node@24.19.5)(supports-color@10.2.2)(typescript@5.9.3)
+      '@qui-cli/init': 2.0.2(@qui-cli/colors@3.2.6)(@qui-cli/core@7.2.0(@qui-cli/colors@3.2.6)(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6)))(@qui-cli/log@4.0.5(@qui-cli/colors@3.2.6)(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))(@qui-cli/root@3.1.3(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))))(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))(@types/node@24.19.5)(supports-color@10.2.2)(typescript@6.0.3)
       eslint: 10.17.0(supports-color@10.2.2)
       eslint-config-prettier: 10.2.0(eslint@10.17.0(supports-color@10.2.2))
       eslint-plugin-html: 8.2.1
       globals: 17.15.0
-      typescript-eslint: 8.76.0(eslint@10.17.0(supports-color@10.2.2))(supports-color@10.2.2)(typescript@5.9.3)
+      typescript-eslint: 8.76.0(eslint@10.17.0(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3)
     transitivePeerDependencies:
       - '@qui-cli/colors'
       - '@qui-cli/log'
@@ -4869,15 +4853,15 @@ snapshots:
       package-json-type: 1.1.2
       semver: 7.8.6
 
-  '@battis/monorepo@1.1.1(@qui-cli/log@4.0.5(@qui-cli/colors@3.2.6)(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))(@qui-cli/root@3.1.3(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))))(@types/node@24.19.5)(lerna@10.1.3(@types/node@24.19.5)(supports-color@10.2.2)(typescript@5.9.3))(monorepo-package-paths@1.0.3(@qui-cli/log@4.0.5(@qui-cli/colors@3.2.6)(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))(@qui-cli/root@3.1.3(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))))(@types/node@24.19.5)(prettier@3.10.3)(supports-color@10.2.2)(typescript@5.9.3))(npm-run-all@4.1.5)(supports-color@10.2.2)(typescript@5.9.3)':
+  '@battis/monorepo@1.1.2(@qui-cli/log@4.0.5(@qui-cli/colors@3.2.6)(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))(@qui-cli/root@3.1.3(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))))(@types/node@24.19.5)(lerna@10.1.3(@types/node@24.19.5)(supports-color@10.2.2)(typescript@6.0.3))(monorepo-package-paths@1.0.5(@qui-cli/log@4.0.5(@qui-cli/colors@3.2.6)(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))(@qui-cli/root@3.1.3(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))))(@types/node@24.19.5)(prettier@3.10.3)(supports-color@10.2.2)(typescript@6.0.3))(npm-run-all@4.1.5)(supports-color@10.2.2)(typescript@6.0.3)':
     dependencies:
       '@qui-cli/colors': 3.2.6
       '@qui-cli/core': 7.2.0(@qui-cli/colors@3.2.6)(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))
-      '@qui-cli/init': 2.0.2(@qui-cli/colors@3.2.6)(@qui-cli/core@7.2.0(@qui-cli/colors@3.2.6)(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6)))(@qui-cli/log@4.0.5(@qui-cli/colors@3.2.6)(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))(@qui-cli/root@3.1.3(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))))(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))(@types/node@24.19.5)(supports-color@10.2.2)(typescript@5.9.3)
+      '@qui-cli/init': 2.0.2(@qui-cli/colors@3.2.6)(@qui-cli/core@7.2.0(@qui-cli/colors@3.2.6)(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6)))(@qui-cli/log@4.0.5(@qui-cli/colors@3.2.6)(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))(@qui-cli/root@3.1.3(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))))(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))(@types/node@24.19.5)(supports-color@10.2.2)(typescript@6.0.3)
       '@qui-cli/plugin': 4.2.1(@qui-cli/colors@3.2.6)
       '@qui-cli/shell': 3.1.5(@qui-cli/colors@3.2.6)(@qui-cli/log@4.0.5(@qui-cli/colors@3.2.6)(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))(@qui-cli/root@3.1.3(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))))(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))
-      lerna: 10.1.3(@types/node@24.19.5)(supports-color@10.2.2)(typescript@5.9.3)
-      monorepo-package-paths: 1.0.3(@qui-cli/log@4.0.5(@qui-cli/colors@3.2.6)(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))(@qui-cli/root@3.1.3(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))))(@types/node@24.19.5)(prettier@3.10.3)(supports-color@10.2.2)(typescript@5.9.3)
+      lerna: 10.1.3(@types/node@24.19.5)(supports-color@10.2.2)(typescript@6.0.3)
+      monorepo-package-paths: 1.0.5(@qui-cli/log@4.0.5(@qui-cli/colors@3.2.6)(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))(@qui-cli/root@3.1.3(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))))(@types/node@24.19.5)(prettier@3.10.3)(supports-color@10.2.2)(typescript@6.0.3)
       npm-run-all: 4.1.5
       ora: 9.4.1
     transitivePeerDependencies:
@@ -4887,12 +4871,12 @@ snapshots:
       - typescript
       - vue-tsc
 
-  '@battis/prettier@2.0.13(@ianvs/prettier-plugin-sort-imports@4.7.1(prettier@3.10.3)(supports-color@10.2.2))(@prettier/plugin-xml@3.4.2(prettier@3.10.3))(@qui-cli/colors@3.2.6)(@qui-cli/log@4.0.5(@qui-cli/colors@3.2.6)(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))(@qui-cli/root@3.1.3(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))))(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))(@types/node@24.19.5)(prettier-plugin-ejs@1.0.4(prettier@3.10.3))(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3)(supports-color@10.2.2))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier@3.10.3)(supports-color@10.2.2)(typescript@5.9.3)':
+  '@battis/prettier@2.0.13(@ianvs/prettier-plugin-sort-imports@4.7.1(prettier@3.10.3)(supports-color@10.2.2))(@prettier/plugin-xml@3.4.2(prettier@3.10.3))(@qui-cli/colors@3.2.6)(@qui-cli/log@4.0.5(@qui-cli/colors@3.2.6)(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))(@qui-cli/root@3.1.3(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))))(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))(@types/node@24.19.5)(prettier-plugin-ejs@1.0.4(prettier@3.10.3))(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3)(supports-color@10.2.2))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier@3.10.3)(supports-color@10.2.2)(typescript@6.0.3)':
     dependencies:
       '@ianvs/prettier-plugin-sort-imports': 4.7.1(prettier@3.10.3)(supports-color@10.2.2)
       '@prettier/plugin-xml': 3.4.2(prettier@3.10.3)
       '@qui-cli/core': 7.2.0(@qui-cli/colors@3.2.6)(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))
-      '@qui-cli/init': 2.0.2(@qui-cli/colors@3.2.6)(@qui-cli/core@7.2.0(@qui-cli/colors@3.2.6)(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6)))(@qui-cli/log@4.0.5(@qui-cli/colors@3.2.6)(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))(@qui-cli/root@3.1.3(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))))(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))(@types/node@24.19.5)(supports-color@10.2.2)(typescript@5.9.3)
+      '@qui-cli/init': 2.0.2(@qui-cli/colors@3.2.6)(@qui-cli/core@7.2.0(@qui-cli/colors@3.2.6)(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6)))(@qui-cli/log@4.0.5(@qui-cli/colors@3.2.6)(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))(@qui-cli/root@3.1.3(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))))(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))(@types/node@24.19.5)(supports-color@10.2.2)(typescript@6.0.3)
       prettier: 3.10.3
       prettier-plugin-ejs: 1.0.4(prettier@3.10.3)
       prettier-plugin-jsdoc: 1.8.1(prettier@3.10.3)(supports-color@10.2.2)
@@ -4910,14 +4894,14 @@ snapshots:
 
   '@battis/typescript-tricks@0.8.12': {}
 
-  '@battis/workspace@0.0.12(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))(@qui-cli/root@3.1.3(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6)))(@types/node@24.19.5)(commit-and-tag-version@13.1.2(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.5))(supports-color@10.2.2)(typescript@5.9.3)':
+  '@battis/workspace@0.0.12(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))(@qui-cli/root@3.1.3(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6)))(@types/node@24.19.5)(commit-and-tag-version@13.1.2(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.6))(supports-color@10.2.2)(typescript@6.0.3)':
     dependencies:
       '@qui-cli/colors': 3.2.6
       '@qui-cli/core': 7.2.0(@qui-cli/colors@3.2.6)(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))
-      '@qui-cli/init': 2.0.2(@qui-cli/colors@3.2.6)(@qui-cli/core@7.2.0(@qui-cli/colors@3.2.6)(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6)))(@qui-cli/log@4.0.5(@qui-cli/colors@3.2.6)(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))(@qui-cli/root@3.1.3(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))))(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))(@types/node@24.19.5)(supports-color@10.2.2)(typescript@5.9.3)
+      '@qui-cli/init': 2.0.2(@qui-cli/colors@3.2.6)(@qui-cli/core@7.2.0(@qui-cli/colors@3.2.6)(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6)))(@qui-cli/log@4.0.5(@qui-cli/colors@3.2.6)(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))(@qui-cli/root@3.1.3(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))))(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))(@types/node@24.19.5)(supports-color@10.2.2)(typescript@6.0.3)
       '@qui-cli/log': 4.0.5(@qui-cli/colors@3.2.6)(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))(@qui-cli/root@3.1.3(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6)))
       app-root-path: 3.1.0
-      commit-and-tag-version: 13.1.2(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.5)
+      commit-and-tag-version: 13.1.2(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.6)
     transitivePeerDependencies:
       - '@qui-cli/plugin'
       - '@qui-cli/root'
@@ -4954,34 +4938,45 @@ snapshots:
 
   '@colors/colors@1.6.1': {}
 
-  '@conventional-changelog/git-client@3.1.0(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.5)':
+  '@conventional-changelog/git-client@3.1.0(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.6)':
     dependencies:
       '@simple-libs/child-process-utils': 2.0.0
-      '@simple-libs/stream-utils': 2.0.0
+      '@simple-libs/stream-utils': 2.0.1
       semver: 7.8.6
     optionalDependencies:
       conventional-commits-filter: 6.0.1
-      conventional-commits-parser: 7.1.5
+      conventional-commits-parser: 7.1.6
 
   '@conventional-changelog/git-client@3.2.0(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.4)':
     dependencies:
       '@simple-libs/child-process-utils': 2.0.0
-      '@simple-libs/stream-utils': 2.0.0
+      '@simple-libs/stream-utils': 2.0.1
       verkit: 0.5.0
     optionalDependencies:
       conventional-commits-filter: 6.0.1
       conventional-commits-parser: 7.1.4
 
-  '@conventional-changelog/git-client@3.2.0(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.5)':
+  '@conventional-changelog/git-client@3.2.0(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.6)':
     dependencies:
       '@simple-libs/child-process-utils': 2.0.0
-      '@simple-libs/stream-utils': 2.0.0
+      '@simple-libs/stream-utils': 2.0.1
       verkit: 0.5.0
     optionalDependencies:
       conventional-commits-filter: 6.0.1
-      conventional-commits-parser: 7.1.5
+      conventional-commits-parser: 7.1.6
+
+  '@conventional-changelog/git-client@3.2.1(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.4)':
+    dependencies:
+      '@simple-libs/child-process-utils': 2.0.0
+      '@simple-libs/stream-utils': 2.0.1
+      verkit: 0.5.0
+    optionalDependencies:
+      conventional-commits-filter: 6.0.1
+      conventional-commits-parser: 7.1.4
 
   '@conventional-changelog/template@1.4.1': {}
+
+  '@conventional-changelog/template@1.4.2': {}
 
   '@dabh/diagnostics@2.0.9':
     dependencies:
@@ -5013,7 +5008,7 @@ snapshots:
     dependencies:
       '@eslint/object-schema': 3.0.5
       debug: 4.4.3(supports-color@10.2.2)
-      minimatch: 11.0.18
+      minimatch: 11.0.19
     transitivePeerDependencies:
       - supports-color
 
@@ -5266,7 +5261,7 @@ snapshots:
       agent-base: 9.0.0
       http-proxy-agent: 9.1.0(supports-color@10.2.2)
       https-proxy-agent: 9.1.0(supports-color@10.2.2)
-      lru-cache: 11.6.2
+      lru-cache: 11.6.3
       socks-proxy-agent: 10.1.0(supports-color@10.2.2)
     transitivePeerDependencies:
       - kerberos
@@ -5292,7 +5287,7 @@ snapshots:
       diff: 8.0.4
       hosted-git-info: 10.1.1
       json-stringify-nice: 1.1.4
-      lru-cache: 11.6.2
+      lru-cache: 11.6.3
       minimatch: 10.2.6
       nopt: 10.0.1
       npm-install-checks: 9.0.0
@@ -5323,7 +5318,7 @@ snapshots:
       '@gar/promise-retry': 1.0.3
       '@npmcli/promise-spawn': 10.0.2
       ini: 7.0.0
-      lru-cache: 11.6.2
+      lru-cache: 11.6.3
       npm-pick-manifest: 12.0.0
       proc-log: 7.0.0
       semver: 7.8.5
@@ -5392,11 +5387,11 @@ snapshots:
       node-gyp: 13.2.0
       proc-log: 7.0.0
 
-  '@nx/devkit@24.1.1(nx@24.1.1(typescript@5.9.3))':
+  '@nx/devkit@24.1.1(nx@24.1.1(typescript@6.0.3))':
     dependencies:
       ejs: 5.0.1
       minimatch: 11.0.8
-      nx: 24.1.1(typescript@5.9.3)
+      nx: 24.1.1(typescript@6.0.3)
       semver: 7.8.5
       tslib: 2.9.1
       yargs-parser: 21.1.1
@@ -5560,7 +5555,7 @@ snapshots:
     optionalDependencies:
       '@1password/sdk': 0.4.1
 
-  '@qui-cli/init@2.0.2(@qui-cli/colors@3.2.6)(@qui-cli/core@7.2.0(@qui-cli/colors@3.2.6)(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6)))(@qui-cli/log@4.0.5(@qui-cli/colors@3.2.6)(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))(@qui-cli/root@3.1.3(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))))(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))(@types/node@24.19.5)(supports-color@10.2.2)(typescript@5.9.3)':
+  '@qui-cli/init@2.0.2(@qui-cli/colors@3.2.6)(@qui-cli/core@7.2.0(@qui-cli/colors@3.2.6)(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6)))(@qui-cli/log@4.0.5(@qui-cli/colors@3.2.6)(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))(@qui-cli/root@3.1.3(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))))(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))(@types/node@24.19.5)(supports-color@10.2.2)(typescript@6.0.3)':
     dependencies:
       '@battis/descriptive-types': 0.3.4
       '@inquirer/confirm': 6.4.2(@types/node@24.19.5)
@@ -5575,7 +5570,7 @@ snapshots:
       package-json-type: 1.1.2
       prettier: 3.10.3
       prettier-plugin-jsdoc: 1.8.1(prettier@3.10.3)(supports-color@10.2.2)
-      prettier-plugin-organize-imports: 4.3.0(prettier@3.10.3)(typescript@5.9.3)
+      prettier-plugin-organize-imports: 4.3.0(prettier@3.10.3)(typescript@6.0.3)
       prettier-plugin-packagejson: 3.1.0(prettier@3.10.3)
       yaml: 2.9.1
     transitivePeerDependencies:
@@ -5625,14 +5620,6 @@ snapshots:
       '@qui-cli/plugin': 4.2.1(@qui-cli/colors@3.2.6)
       change-case: 5.4.4
 
-  '@qui-cli/validators@3.0.6(@qui-cli/root@3.1.3(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6)))':
-    dependencies:
-      '@qui-cli/root': 3.1.3(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))
-      '@tahul/is-valid-domain': 1.0.5
-      cron-validate: 1.5.3
-      email-validator: 2.0.4
-      is-valid-path: 0.1.1
-
   '@redocly/ajv@8.11.2':
     dependencies:
       fast-deep-equal: 3.1.3
@@ -5676,7 +5663,7 @@ snapshots:
       colorette: 2.0.20
       fastest-levenshtein: 1.0.16
       graphql: 16.15.0
-      js-yaml: 5.6.0
+      js-yaml: 5.6.1
       json-schema-to-ts: 3.1.1
       jsonpath-rfc9535: 1.3.0
       picomatch: 4.0.7
@@ -5720,7 +5707,7 @@ snapshots:
 
   '@simple-libs/child-process-utils@2.0.0':
     dependencies:
-      '@simple-libs/stream-utils': 2.0.0
+      '@simple-libs/stream-utils': 2.0.1
 
   '@simple-libs/hosted-git-info@2.0.1': {}
 
@@ -5729,7 +5716,7 @@ snapshots:
       '@simple-libs/hosted-git-info': 2.0.1
       semver: 7.8.6
 
-  '@simple-libs/stream-utils@2.0.0': {}
+  '@simple-libs/stream-utils@2.0.1': {}
 
   '@sindresorhus/merge-streams@2.3.0': {}
 
@@ -5740,12 +5727,6 @@ snapshots:
       color: 5.0.3
       text-hex: 1.0.0
 
-  '@tahul/is-valid-domain@1.0.5':
-    dependencies:
-      '@tahul/punycode': 2.3.4
-
-  '@tahul/punycode@2.3.4': {}
-
   '@tsconfig/node-lts@24.0.1': {}
 
   '@tufjs/canonical-json@2.0.0': {}
@@ -5753,7 +5734,7 @@ snapshots:
   '@tufjs/models@5.0.3':
     dependencies:
       '@tufjs/canonical-json': 2.0.0
-      minimatch: 11.0.18
+      minimatch: 11.0.19
 
   '@tybys/wasm-util@0.9.0':
     dependencies:
@@ -5803,44 +5784,44 @@ snapshots:
 
   '@types/unist@3.0.3': {}
 
-  '@typescript-eslint/eslint-plugin@8.76.0(@typescript-eslint/parser@8.76.0(eslint@10.17.0(supports-color@10.2.2))(supports-color@10.2.2)(typescript@5.9.3))(eslint@10.17.0(supports-color@10.2.2))(supports-color@10.2.2)(typescript@5.9.3)':
+  '@typescript-eslint/eslint-plugin@8.76.0(@typescript-eslint/parser@8.76.0(eslint@10.17.0(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(eslint@10.17.0(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3)':
     dependencies:
       '@eslint-community/regexpp': 4.12.4
-      '@typescript-eslint/parser': 8.76.0(eslint@10.17.0(supports-color@10.2.2))(supports-color@10.2.2)(typescript@5.9.3)
+      '@typescript-eslint/parser': 8.76.0(eslint@10.17.0(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3)
       '@typescript-eslint/scope-manager': 8.76.0
-      '@typescript-eslint/type-utils': 8.76.0(eslint@10.17.0(supports-color@10.2.2))(supports-color@10.2.2)(typescript@5.9.3)
-      '@typescript-eslint/utils': 8.76.0(eslint@10.17.0(supports-color@10.2.2))(supports-color@10.2.2)(typescript@5.9.3)
+      '@typescript-eslint/type-utils': 8.76.0(eslint@10.17.0(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3)
+      '@typescript-eslint/utils': 8.76.0(eslint@10.17.0(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3)
       '@typescript-eslint/visitor-keys': 8.76.0
       eslint: 10.17.0(supports-color@10.2.2)
       ignore: 7.0.18
       natural-compare: 1.4.0
-      ts-api-utils: 2.5.0(typescript@5.9.3)
-      typescript: 5.9.3
+      ts-api-utils: 2.5.0(typescript@6.0.3)
+      typescript: 6.0.3
     transitivePeerDependencies:
       - '@typescript/native'
       - supports-color
       - tsrs
 
-  '@typescript-eslint/parser@8.76.0(eslint@10.17.0(supports-color@10.2.2))(supports-color@10.2.2)(typescript@5.9.3)':
+  '@typescript-eslint/parser@8.76.0(eslint@10.17.0(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3)':
     dependencies:
       '@typescript-eslint/scope-manager': 8.76.0
       '@typescript-eslint/types': 8.76.0
-      '@typescript-eslint/typescript-estree': 8.76.0(supports-color@10.2.2)(typescript@5.9.3)
+      '@typescript-eslint/typescript-estree': 8.76.0(supports-color@10.2.2)(typescript@6.0.3)
       '@typescript-eslint/visitor-keys': 8.76.0
       debug: 4.4.3(supports-color@10.2.2)
       eslint: 10.17.0(supports-color@10.2.2)
-      typescript: 5.9.3
+      typescript: 6.0.3
     transitivePeerDependencies:
       - '@typescript/native'
       - supports-color
       - tsrs
 
-  '@typescript-eslint/project-service@8.76.0(supports-color@10.2.2)(typescript@5.9.3)':
+  '@typescript-eslint/project-service@8.76.0(supports-color@10.2.2)(typescript@6.0.3)':
     dependencies:
-      '@typescript-eslint/tsconfig-utils': 8.76.0(typescript@5.9.3)
+      '@typescript-eslint/tsconfig-utils': 8.76.0(typescript@6.0.3)
       '@typescript-eslint/types': 8.76.0
       debug: 4.4.3(supports-color@10.2.2)
-      typescript: 5.9.3
+      typescript: 6.0.3
     transitivePeerDependencies:
       - supports-color
 
@@ -5849,19 +5830,19 @@ snapshots:
       '@typescript-eslint/types': 8.76.0
       '@typescript-eslint/visitor-keys': 8.76.0
 
-  '@typescript-eslint/tsconfig-utils@8.76.0(typescript@5.9.3)':
+  '@typescript-eslint/tsconfig-utils@8.76.0(typescript@6.0.3)':
     dependencies:
-      typescript: 5.9.3
+      typescript: 6.0.3
 
-  '@typescript-eslint/type-utils@8.76.0(eslint@10.17.0(supports-color@10.2.2))(supports-color@10.2.2)(typescript@5.9.3)':
+  '@typescript-eslint/type-utils@8.76.0(eslint@10.17.0(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3)':
     dependencies:
       '@typescript-eslint/types': 8.76.0
-      '@typescript-eslint/typescript-estree': 8.76.0(supports-color@10.2.2)(typescript@5.9.3)
-      '@typescript-eslint/utils': 8.76.0(eslint@10.17.0(supports-color@10.2.2))(supports-color@10.2.2)(typescript@5.9.3)
+      '@typescript-eslint/typescript-estree': 8.76.0(supports-color@10.2.2)(typescript@6.0.3)
+      '@typescript-eslint/utils': 8.76.0(eslint@10.17.0(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3)
       debug: 4.4.3(supports-color@10.2.2)
       eslint: 10.17.0(supports-color@10.2.2)
-      ts-api-utils: 2.5.0(typescript@5.9.3)
-      typescript: 5.9.3
+      ts-api-utils: 2.5.0(typescript@6.0.3)
+      typescript: 6.0.3
     transitivePeerDependencies:
       - '@typescript/native'
       - supports-color
@@ -5869,29 +5850,29 @@ snapshots:
 
   '@typescript-eslint/types@8.76.0': {}
 
-  '@typescript-eslint/typescript-estree@8.76.0(supports-color@10.2.2)(typescript@5.9.3)':
+  '@typescript-eslint/typescript-estree@8.76.0(supports-color@10.2.2)(typescript@6.0.3)':
     dependencies:
-      '@typescript-eslint/project-service': 8.76.0(supports-color@10.2.2)(typescript@5.9.3)
-      '@typescript-eslint/tsconfig-utils': 8.76.0(typescript@5.9.3)
+      '@typescript-eslint/project-service': 8.76.0(supports-color@10.2.2)(typescript@6.0.3)
+      '@typescript-eslint/tsconfig-utils': 8.76.0(typescript@6.0.3)
       '@typescript-eslint/types': 8.76.0
       '@typescript-eslint/visitor-keys': 8.76.0
       debug: 4.4.3(supports-color@10.2.2)
-      minimatch: 11.0.18
+      minimatch: 11.0.19
       semver: 7.8.6
       tinyglobby: 0.2.17
-      ts-api-utils: 2.5.0(typescript@5.9.3)
-      typescript: 5.9.3
+      ts-api-utils: 2.5.0(typescript@6.0.3)
+      typescript: 6.0.3
     transitivePeerDependencies:
       - supports-color
 
-  '@typescript-eslint/utils@8.76.0(eslint@10.17.0(supports-color@10.2.2))(supports-color@10.2.2)(typescript@5.9.3)':
+  '@typescript-eslint/utils@8.76.0(eslint@10.17.0(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3)':
     dependencies:
       '@eslint-community/eslint-utils': 4.10.1(eslint@10.17.0(supports-color@10.2.2))
       '@typescript-eslint/scope-manager': 8.76.0
       '@typescript-eslint/types': 8.76.0
-      '@typescript-eslint/typescript-estree': 8.76.0(supports-color@10.2.2)(typescript@5.9.3)
+      '@typescript-eslint/typescript-estree': 8.76.0(supports-color@10.2.2)(typescript@6.0.3)
       eslint: 10.17.0(supports-color@10.2.2)
-      typescript: 5.9.3
+      typescript: 6.0.3
     transitivePeerDependencies:
       - '@typescript/native'
       - supports-color
@@ -6097,7 +6078,7 @@ snapshots:
       '@npmcli/fs': 6.0.0
       fs-minipass: 3.0.3
       glob: 14.0.9
-      lru-cache: 11.6.2
+      lru-cache: 11.6.3
       minipass: 7.1.3
       minipass-collect: 2.0.1
       minipass-flush: 1.0.7
@@ -6259,9 +6240,9 @@ snapshots:
 
   comment-parser@1.4.11: {}
 
-  commit-and-tag-version@13.1.2(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.5):
+  commit-and-tag-version@13.1.2(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.6):
     dependencies:
-      '@conventional-changelog/git-client': 3.1.0(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.5)
+      '@conventional-changelog/git-client': 3.1.0(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.6)
       chalk: 5.6.2
       conventional-changelog: 8.1.0(conventional-commits-filter@6.0.1)
       conventional-changelog-config-spec: 2.1.0
@@ -6323,13 +6304,13 @@ snapshots:
 
   conventional-changelog-angular@9.4.0:
     dependencies:
-      '@conventional-changelog/template': 1.4.1
+      '@conventional-changelog/template': 1.4.2
 
   conventional-changelog-config-spec@2.1.0: {}
 
   conventional-changelog-conventionalcommits@10.2.1:
     dependencies:
-      '@conventional-changelog/template': 1.4.1
+      '@conventional-changelog/template': 1.4.2
 
   conventional-changelog-conventionalcommits@10.4.1:
     dependencies:
@@ -6340,51 +6321,51 @@ snapshots:
   conventional-changelog-writer@9.3.0:
     dependencies:
       '@conventional-changelog/template': 1.4.1
-      '@simple-libs/stream-utils': 2.0.0
+      '@simple-libs/stream-utils': 2.0.1
       argue-cli: 3.2.1
       conventional-commits-filter: 6.0.1
       verkit: 0.5.0
 
   conventional-changelog@8.1.0(conventional-commits-filter@6.0.1):
     dependencies:
-      '@conventional-changelog/git-client': 3.1.0(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.5)
+      '@conventional-changelog/git-client': 3.1.0(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.6)
       '@simple-libs/hosted-git-info': 2.0.1
       '@simple-libs/normalize-package-data': 1.0.0
       argue-cli: 3.2.1
       conventional-changelog-preset-loader: 6.0.1
       conventional-changelog-writer: 9.3.0
-      conventional-commits-parser: 7.1.5
+      conventional-commits-parser: 7.1.6
       fd-package-json: 2.0.0
     transitivePeerDependencies:
       - conventional-commits-filter
 
   conventional-changelog@8.1.3:
     dependencies:
-      '@conventional-changelog/git-client': 3.2.0(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.5)
+      '@conventional-changelog/git-client': 3.2.0(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.6)
       '@simple-libs/hosted-git-info': 2.0.1
       '@simple-libs/normalize-package-data': 1.0.0
       argue-cli: 3.2.1
       conventional-changelog-preset-loader: 6.0.1
       conventional-changelog-writer: 9.3.0
       conventional-commits-filter: 6.0.1
-      conventional-commits-parser: 7.1.5
+      conventional-commits-parser: 7.1.6
       fd-package-json: 2.0.0
 
   conventional-commits-filter@6.0.1: {}
 
   conventional-commits-parser@7.1.4:
     dependencies:
-      '@simple-libs/stream-utils': 2.0.0
+      '@simple-libs/stream-utils': 2.0.1
       argue-cli: 3.2.1
 
-  conventional-commits-parser@7.1.5:
+  conventional-commits-parser@7.1.6:
     dependencies:
-      '@simple-libs/stream-utils': 2.0.0
+      '@simple-libs/stream-utils': 2.0.1
       argue-cli: 3.2.1
 
   conventional-recommended-bump@12.1.0:
     dependencies:
-      '@conventional-changelog/git-client': 3.2.0(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.4)
+      '@conventional-changelog/git-client': 3.2.1(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.4)
       argue-cli: 3.2.1
       conventional-changelog-preset-loader: 6.0.1
       conventional-commits-filter: 6.0.1
@@ -6392,11 +6373,11 @@ snapshots:
 
   conventional-recommended-bump@12.1.1:
     dependencies:
-      '@conventional-changelog/git-client': 3.2.0(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.5)
+      '@conventional-changelog/git-client': 3.2.0(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.6)
       argue-cli: 3.2.1
       conventional-changelog-preset-loader: 6.0.1
       conventional-commits-filter: 6.0.1
-      conventional-commits-parser: 7.1.5
+      conventional-commits-parser: 7.1.6
 
   cookie-signature@1.2.2: {}
 
@@ -6404,18 +6385,14 @@ snapshots:
 
   core-util-is@1.0.3: {}
 
-  cosmiconfig@9.0.2(typescript@5.9.3):
+  cosmiconfig@9.0.2(typescript@6.0.3):
     dependencies:
       env-paths: 2.2.1
       import-fresh: 3.3.1
       js-yaml: 4.3.3
       parse-json: 5.2.0
     optionalDependencies:
-      typescript: 5.9.3
-
-  cron-validate@1.5.3:
-    dependencies:
-      yup: 1.7.1
+      typescript: 6.0.3
 
   cross-spawn@6.0.10:
     dependencies:
@@ -6817,7 +6794,7 @@ snapshots:
       imurmurhash: 0.1.4
       is-glob: 4.0.3
       json-stable-stringify-without-jsonify: 1.0.1
-      minimatch: 11.0.18
+      minimatch: 11.0.19
       natural-compare: 1.4.0
       optionator: 0.9.4
     transitivePeerDependencies:
@@ -7189,9 +7166,9 @@ snapshots:
       minipass: 7.1.3
       path-scurry: 3.0.3
 
-  glob@15.0.8:
+  glob@15.0.9:
     dependencies:
-      minimatch: 11.0.18
+      minimatch: 11.0.19
       path-scurry: 4.1.4
 
   globals@17.15.0: {}
@@ -7288,7 +7265,7 @@ snapshots:
 
   hosted-git-info@10.1.1:
     dependencies:
-      lru-cache: 11.6.2
+      lru-cache: 11.6.3
 
   hosted-git-info@2.8.9: {}
 
@@ -7621,7 +7598,7 @@ snapshots:
     dependencies:
       argparse: 3.0.5
 
-  js-yaml@5.6.0:
+  js-yaml@5.6.1:
     dependencies:
       argparse: 3.0.5
 
@@ -7676,12 +7653,12 @@ snapshots:
 
   kuler@2.0.0: {}
 
-  lerna@10.1.3(@types/node@24.19.5)(supports-color@10.2.2)(typescript@5.9.3):
+  lerna@10.1.3(@types/node@24.19.5)(supports-color@10.2.2)(typescript@6.0.3):
     dependencies:
       '@npmcli/arborist': 10.0.4(supports-color@10.2.2)
       '@npmcli/package-json': 8.0.1
       '@npmcli/run-script': 11.0.0
-      '@nx/devkit': 24.1.1(nx@24.1.1(typescript@5.9.3))
+      '@nx/devkit': 24.1.1(nx@24.1.1(typescript@6.0.3))
       '@octokit/plugin-enterprise-rest': 6.0.1
       '@octokit/rest': 22.0.1
       ci-info: 4.4.0
@@ -7691,7 +7668,7 @@ snapshots:
       conventional-commits-filter: 6.0.1
       conventional-commits-parser: 7.1.4
       conventional-recommended-bump: 12.1.0
-      cosmiconfig: 9.0.2(typescript@5.9.3)
+      cosmiconfig: 9.0.2(typescript@6.0.3)
       dedent: 1.7.2
       envinfo: 7.21.0
       execa: 10.2.1
@@ -7711,7 +7688,7 @@ snapshots:
       npm-package-arg: 14.0.0
       npm-packlist: 11.3.0
       npm-registry-fetch: 20.0.1(supports-color@10.2.2)
-      nx: 24.1.1(typescript@5.9.3)
+      nx: 24.1.1(typescript@6.0.3)
       p-map: 7.0.8
       p-queue: 9.3.5
       pacote: 22.0.1(supports-color@10.2.2)
@@ -7828,7 +7805,7 @@ snapshots:
 
   lowercase-keys@1.0.1: {}
 
-  lru-cache@11.6.2: {}
+  lru-cache@11.6.3: {}
 
   make-dir@1.3.0:
     dependencies:
@@ -8265,7 +8242,7 @@ snapshots:
     dependencies:
       brace-expansion: 5.1.6
 
-  minimatch@11.0.18:
+  minimatch@11.0.19:
     dependencies:
       '@isaacs/nonrecursive-glob-match': 1.1.9
       brace-expansion: 5.1.6
@@ -8323,17 +8300,16 @@ snapshots:
 
   modern-tar@0.8.7: {}
 
-  monorepo-package-paths@1.0.3(@qui-cli/log@4.0.5(@qui-cli/colors@3.2.6)(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))(@qui-cli/root@3.1.3(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))))(@types/node@24.19.5)(prettier@3.10.3)(supports-color@10.2.2)(typescript@5.9.3):
+  monorepo-package-paths@1.0.5(@qui-cli/log@4.0.5(@qui-cli/colors@3.2.6)(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))(@qui-cli/root@3.1.3(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))))(@types/node@24.19.5)(prettier@3.10.3)(supports-color@10.2.2)(typescript@6.0.3):
     dependencies:
       '@battis/import-package-json': 0.1.13
       '@inquirer/input': 5.2.2(@types/node@24.19.5)
       '@qui-cli/colors': 3.2.6
       '@qui-cli/core': 7.2.0(@qui-cli/colors@3.2.6)(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))
-      '@qui-cli/init': 2.0.2(@qui-cli/colors@3.2.6)(@qui-cli/core@7.2.0(@qui-cli/colors@3.2.6)(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6)))(@qui-cli/log@4.0.5(@qui-cli/colors@3.2.6)(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))(@qui-cli/root@3.1.3(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))))(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))(@types/node@24.19.5)(supports-color@10.2.2)(typescript@5.9.3)
+      '@qui-cli/init': 2.0.2(@qui-cli/colors@3.2.6)(@qui-cli/core@7.2.0(@qui-cli/colors@3.2.6)(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6)))(@qui-cli/log@4.0.5(@qui-cli/colors@3.2.6)(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))(@qui-cli/root@3.1.3(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))))(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))(@types/node@24.19.5)(supports-color@10.2.2)(typescript@6.0.3)
       '@qui-cli/plugin': 4.2.1(@qui-cli/colors@3.2.6)
       '@qui-cli/root': 3.1.3(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))
-      '@qui-cli/validators': 3.0.6(@qui-cli/root@3.1.3(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6)))
-      glob: 15.0.8
+      glob: 15.0.9
       ora: 9.4.1
       package-json-type: 1.1.2
       yaml: 2.9.1
@@ -8484,7 +8460,7 @@ snapshots:
       path-key: 4.0.0
       unicorn-magic: 0.3.0
 
-  nx@24.1.1(typescript@5.9.3):
+  nx@24.1.1(typescript@6.0.3):
     dependencies:
       '@clack/core': 1.4.3
       '@clack/prompts': 1.7.0
@@ -8586,7 +8562,7 @@ snapshots:
       '@nx/nx-linux-x64-musl': 24.1.1
       '@nx/nx-win32-arm64-msvc': 24.1.1
       '@nx/nx-win32-x64-msvc': 24.1.1
-      typescript: 5.9.3
+      typescript: 6.0.3
 
   oauth2-cli@2.0.6(@qui-cli/colors@3.2.6)(@types/ejs@3.1.5)(ejs@5.0.1)(supports-color@10.2.2):
     dependencies:
@@ -8657,14 +8633,14 @@ snapshots:
 
   openapi-typescript-helpers@0.1.0: {}
 
-  openapi-typescript@7.13.0(typescript@5.9.3):
+  openapi-typescript@7.13.0(typescript@6.0.3):
     dependencies:
       '@redocly/openapi-core': 1.34.25(supports-color@10.2.2)
       ansi-colors: 4.1.3
       change-case: 5.4.4
       parse-json: 8.3.0
       supports-color: 10.2.2
-      typescript: 5.9.3
+      typescript: 6.0.3
       yargs-parser: 21.1.1
 
   openid-client@6.9.1:
@@ -8877,12 +8853,12 @@ snapshots:
 
   path-scurry@2.0.2:
     dependencies:
-      lru-cache: 11.6.2
+      lru-cache: 11.6.3
       minipass: 7.1.3
 
   path-scurry@3.0.3:
     dependencies:
-      lru-cache: 11.6.2
+      lru-cache: 11.6.3
       minipass: 7.1.3
 
   path-scurry@4.1.4: {}
@@ -8954,10 +8930,10 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@5.9.3):
+  prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3):
     dependencies:
       prettier: 3.10.3
-      typescript: 5.9.3
+      typescript: 6.0.3
 
   prettier-plugin-packagejson@3.1.0(prettier@3.10.3):
     dependencies:
@@ -8984,8 +8960,6 @@ snapshots:
   promzard@4.0.0:
     dependencies:
       read: 6.0.0
-
-  property-expr@2.0.6: {}
 
   proto-list@1.2.4: {}
 
@@ -9542,8 +9516,6 @@ snapshots:
 
   timed-out@4.0.1: {}
 
-  tiny-case@1.0.3: {}
-
   tinyglobby@0.2.17:
     dependencies:
       fdir: 6.5.0(picomatch@4.0.7)
@@ -9563,8 +9535,6 @@ snapshots:
 
   toidentifier@1.0.1: {}
 
-  toposort@2.0.2: {}
-
   treeverse@3.0.0: {}
 
   trim-newlines@1.0.0: {}
@@ -9577,9 +9547,9 @@ snapshots:
 
   ts-algebra@2.0.0: {}
 
-  ts-api-utils@2.5.0(typescript@5.9.3):
+  ts-api-utils@2.5.0(typescript@6.0.3):
     dependencies:
-      typescript: 5.9.3
+      typescript: 6.0.3
 
   tsconfig-paths@4.2.0:
     dependencies:
@@ -9604,8 +9574,6 @@ snapshots:
   type-check@0.4.0:
     dependencies:
       prelude-ls: 1.2.1
-
-  type-fest@2.19.0: {}
 
   type-fest@4.41.0: {}
 
@@ -9649,20 +9617,20 @@ snapshots:
 
   typed-query-selector@2.12.4: {}
 
-  typescript-eslint@8.76.0(eslint@10.17.0(supports-color@10.2.2))(supports-color@10.2.2)(typescript@5.9.3):
+  typescript-eslint@8.76.0(eslint@10.17.0(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3):
     dependencies:
-      '@typescript-eslint/eslint-plugin': 8.76.0(@typescript-eslint/parser@8.76.0(eslint@10.17.0(supports-color@10.2.2))(supports-color@10.2.2)(typescript@5.9.3))(eslint@10.17.0(supports-color@10.2.2))(supports-color@10.2.2)(typescript@5.9.3)
-      '@typescript-eslint/parser': 8.76.0(eslint@10.17.0(supports-color@10.2.2))(supports-color@10.2.2)(typescript@5.9.3)
-      '@typescript-eslint/typescript-estree': 8.76.0(supports-color@10.2.2)(typescript@5.9.3)
-      '@typescript-eslint/utils': 8.76.0(eslint@10.17.0(supports-color@10.2.2))(supports-color@10.2.2)(typescript@5.9.3)
+      '@typescript-eslint/eslint-plugin': 8.76.0(@typescript-eslint/parser@8.76.0(eslint@10.17.0(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(eslint@10.17.0(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3)
+      '@typescript-eslint/parser': 8.76.0(eslint@10.17.0(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3)
+      '@typescript-eslint/typescript-estree': 8.76.0(supports-color@10.2.2)(typescript@6.0.3)
+      '@typescript-eslint/utils': 8.76.0(eslint@10.17.0(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3)
       eslint: 10.17.0(supports-color@10.2.2)
-      typescript: 5.9.3
+      typescript: 6.0.3
     transitivePeerDependencies:
       - '@typescript/native'
       - supports-color
       - tsrs
 
-  typescript@5.9.3: {}
+  typescript@6.0.3: {}
 
   uglify-js@3.19.3:
     optional: true
@@ -9933,13 +9901,6 @@ snapshots:
   yocto-queue@1.2.2: {}
 
   yoctocolors@2.2.0: {}
-
-  yup@1.7.1:
-    dependencies:
-      property-expr: 2.0.6
-      tiny-case: 1.0.3
-      toposort: 2.0.2
-      type-fest: 2.19.0
 
   zod@4.6.7: {}
 
