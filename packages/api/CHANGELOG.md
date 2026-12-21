@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.0.0](https://github.com/groton-school/veracross-cli/compare/veracross-api/0.0.16...veracross-api/1.0.0) (2026-12-21)
+
+### Bug Fixes
+
+* move openapi-typecript to dev dependency ([8cdc649](https://github.com/groton-school/veracross-cli/commit/8cdc6498d76ae4fb9aba77ed171e2ec9be7245c1))
 ## [0.0.16](https://github.com/groton-school/veracross-cli/compare/veracross-api/0.0.15...veracross-api/0.0.16) (2026-12-08)
 
 ### Bug Fixes
