@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.0.1](https://github.com/groton-school/veracross-cli/compare/veracross-api/1.0.0...veracross-api/1.0.1) (2026-12-24)
+
+### Bug Fixes
+
+* update dependencies ([47473b6](https://github.com/groton-school/veracross-cli/commit/47473b679447cedc1b9deb21f762ef96005b917c))
 ## [1.0.0](https://github.com/groton-school/veracross-cli/compare/veracross-api/0.0.16...veracross-api/1.0.0) (2026-12-21)
 
 This bump to 1.x does _not_ represent a breaking change, but simply a move to easier-to-track semantic versioning protocols.
